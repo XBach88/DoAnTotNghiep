@@ -54,6 +54,7 @@ class App(ctk.CTk):
         self.minsize(900, 600)
 
         self.folder_path = tk.StringVar(value="")
+        self.folder_display = tk.StringVar(value="Chưa chọn thư mục")
         self.output_folder = tk.StringVar(value="")
         # Format ten file: bat/tat tung thanh phan
         self.fmt_date = tk.BooleanVar(value=True)
@@ -65,183 +66,167 @@ class App(ctk.CTk):
 
     # ──────────────────────────────────────
     def _build_ui(self):
-        # Header
-        header = ctk.CTkFrame(self, fg_color="#0F172A", corner_radius=0, height=60)
+        self.configure(fg_color="#080D18")
+
+        # Header toi gian
+        header = ctk.CTkFrame(self, fg_color="#0B1220", corner_radius=0, height=72)
         header.pack(fill="x")
         header.pack_propagate(False)
-        ctk.CTkLabel(header, text="⛓  ChainageTag",
-                     font=ctk.CTkFont(family="Segoe UI", size=22, weight="bold"),
-                     text_color=ACCENT).pack(side="left", padx=20, pady=10)
-        ctk.CTkLabel(header,
-                     text="Đổi tên ảnh hiện trường cầu đường tự động bằng OCR",
-                     font=ctk.CTkFont(size=12), text_color="#94A3B8").pack(side="left", pady=10)
+        title_box = ctk.CTkFrame(header, fg_color="transparent")
+        title_box.pack(side="left", padx=24, pady=12)
+        ctk.CTkLabel(title_box, text="ChainageTag",
+                     font=ctk.CTkFont(family="Segoe UI", size=23, weight="bold"),
+                     text_color="#F8FAFC").pack(anchor="w")
+        ctk.CTkLabel(title_box, text="Đổi tên ảnh hiện trường bằng OCR",
+                     font=ctk.CTkFont(size=11), text_color="#64748B").pack(anchor="w")
+        ctk.CTkLabel(header, text="OCR WORKSPACE", fg_color="#172554",
+                     text_color="#93C5FD", corner_radius=8,
+                     font=ctk.CTkFont(size=10, weight="bold"),
+                     padx=12, pady=6).pack(side="right", padx=24)
 
-        # Toolbar
-        toolbar = ctk.CTkFrame(self, fg_color=BG_CARD, corner_radius=0, height=56)
-        toolbar.pack(fill="x")
-        toolbar.pack_propagate(False)
+        # Khung lam viec hai cot
+        workspace = ctk.CTkFrame(self, fg_color="transparent", corner_radius=0)
+        workspace.pack(fill="both", expand=True, padx=16, pady=(16, 10))
+        workspace.grid_rowconfigure(0, weight=1)
+        workspace.grid_columnconfigure(1, weight=1)
 
-        ctk.CTkButton(toolbar, text="📂  Chọn thư mục ảnh",
-                      command=self._pick_folder,
-                      fg_color=ACCENT, hover_color="#2563EB",
-                      font=ctk.CTkFont(size=13, weight="bold"),
-                      width=200, height=36).pack(side="left", padx=12, pady=10)
+        sidebar = ctk.CTkFrame(workspace, width=286, fg_color="#111827", corner_radius=12)
+        sidebar.grid(row=0, column=0, sticky="nsew", padx=(0, 14))
+        sidebar.grid_propagate(False)
+        sidebar.grid_columnconfigure(0, weight=1)
 
-        self.lbl_folder = ctk.CTkLabel(toolbar, textvariable=self.folder_path,
-                                       text_color="#94A3B8",
-                                       font=ctk.CTkFont(size=11))
-        self.lbl_folder.pack(side="left", padx=6)
+        ctk.CTkLabel(sidebar, text="THIẾT LẬP",
+                     font=ctk.CTkFont(size=11, weight="bold"),
+                     text_color="#64748B").grid(row=0, column=0, sticky="w", padx=18, pady=(18, 10))
 
-        self.btn_scan = ctk.CTkButton(toolbar, text="🔍  Quét OCR",
-                                      command=self._start_scan,
-                                      fg_color="#7C3AED", hover_color="#6D28D9",
-                                      font=ctk.CTkFont(size=13, weight="bold"),
-                                      width=140, height=36, state="disabled")
-        self.btn_scan.pack(side="right", padx=6, pady=10)
+        # Nguon anh
+        source_card = ctk.CTkFrame(sidebar, fg_color="#172033", corner_radius=10)
+        source_card.grid(row=1, column=0, sticky="ew", padx=12, pady=5)
+        ctk.CTkLabel(source_card, text="1  Ảnh nguồn",
+                     font=ctk.CTkFont(size=13, weight="bold"),
+                     text_color="#E2E8F0").pack(anchor="w", padx=14, pady=(12, 6))
+        self.lbl_folder = ctk.CTkLabel(source_card, textvariable=self.folder_display,
+                                       anchor="w",
+                                       wraplength=230, justify="left",
+                                       text_color="#64748B", font=ctk.CTkFont(size=10))
+        self.lbl_folder.pack(fill="x", padx=14, pady=(0, 8))
+        ctk.CTkButton(source_card, text="Chọn thư mục ảnh",
+                      command=self._pick_folder, fg_color=ACCENT, hover_color="#2563EB",
+                      font=ctk.CTkFont(size=12, weight="bold"), height=36
+                      ).pack(fill="x", padx=12, pady=(0, 12))
 
-        # Huong dan
-        hint = ctk.CTkFrame(self, fg_color="#1E3A5F", corner_radius=0, height=30)
-        hint.pack(fill="x")
-        hint.pack_propagate(False)
-        ctk.CTkLabel(hint,
-                     text="💡  Click tên file để xem ảnh  |  Nhập lý trình vào ô trống → tên mới tự cập nhật  |  Chấp nhận số không có 'km' (VD: 45+500)",
-                     font=ctk.CTkFont(size=11), text_color="#93C5FD").pack(side="left", padx=12)
-
-        # Dong chon thu muc dau ra
-        out_bar = ctk.CTkFrame(self, fg_color="#1A2744", corner_radius=0, height=40)
-        out_bar.pack(fill="x")
-        out_bar.pack_propagate(False)
-        ctk.CTkLabel(out_bar, text="📂  Lưu vào:",
-                     font=ctk.CTkFont(size=12, weight="bold"),
-                     text_color="#93C5FD").pack(side="left", padx=12, pady=8)
-        self.entry_out = ctk.CTkEntry(out_bar, textvariable=self.output_folder,
-                                     width=520, height=26,
-                                     font=ctk.CTkFont(size=11),
-                                     placeholder_text="Chọn thư mục ảnh nguồn trước...",
+        # Thu muc dich
+        output_card = ctk.CTkFrame(sidebar, fg_color="#172033", corner_radius=10)
+        output_card.grid(row=2, column=0, sticky="ew", padx=12, pady=5)
+        ctk.CTkLabel(output_card, text="2  Nơi lưu kết quả",
+                     font=ctk.CTkFont(size=13, weight="bold"),
+                     text_color="#E2E8F0").pack(anchor="w", padx=14, pady=(12, 7))
+        self.entry_out = ctk.CTkEntry(output_card, textvariable=self.output_folder,
+                                     height=32, font=ctk.CTkFont(size=10),
+                                     placeholder_text="Tự tạo theo thư mục nguồn",
                                      fg_color="#0F172A", border_color="#334155")
-        self.entry_out.pack(side="left", padx=6, pady=7)
-        ctk.CTkButton(out_bar, text="📂  Thay đổi",
-                      command=self._pick_output_folder,
+        self.entry_out.pack(fill="x", padx=12, pady=(0, 7))
+        ctk.CTkButton(output_card, text="Thay đổi", command=self._pick_output_folder,
                       fg_color="#334155", hover_color="#475569",
-                      font=ctk.CTkFont(size=11), width=100, height=26
-                      ).pack(side="left", padx=4)
+                      font=ctk.CTkFont(size=11), height=30
+                      ).pack(fill="x", padx=12, pady=(0, 12))
 
-        # ── Format ten file ──
-        fmt_bar = ctk.CTkFrame(self, fg_color="#1A2234", corner_radius=0, height=44)
-        fmt_bar.pack(fill="x")
-        fmt_bar.pack_propagate(False)
-
-        ctk.CTkLabel(fmt_bar, text="🏷️  Format tên:",
-                     font=ctk.CTkFont(size=12, weight="bold"),
-                     text_color="#94A3B8").pack(side="left", padx=12, pady=10)
-
-        # Ly trinh - luon co (khong cho tat)
-        ctk.CTkLabel(fmt_bar,
-                     text="✅ Lý trình (km)",
-                     font=ctk.CTkFont(size=12, weight="bold"),
-                     text_color=ACCENT).pack(side="left", padx=8)
-
-        ctk.CTkLabel(fmt_bar, text="+", text_color="#475569",
-                     font=ctk.CTkFont(size=14)).pack(side="left", padx=2)
-
-        # Ngay
-        self.chk_date = ctk.CTkCheckBox(
-            fmt_bar, text="Ngày",
-            variable=self.fmt_date,
-            font=ctk.CTkFont(size=12),
-            text_color="#94A3B8",
-            fg_color=ACCENT, hover_color="#2563EB",
-            checkmark_color="#fff",
-            width=80
-        )
-        self.chk_date.pack(side="left", padx=4)
-
-        ctk.CTkLabel(fmt_bar, text="+", text_color="#475569",
-                     font=ctk.CTkFont(size=14)).pack(side="left", padx=2)
-
-        # Lan
-        self.chk_lane = ctk.CTkCheckBox(
-            fmt_bar, text="Làn",
-            variable=self.fmt_lane,
-            font=ctk.CTkFont(size=12),
-            text_color="#94A3B8",
-            fg_color="#7C3AED", hover_color="#6D28D9",
-            checkmark_color="#fff",
-            width=70
-        )
-        self.chk_lane.pack(side="left", padx=4)
+        # Dinh dang ten
+        fmt_card = ctk.CTkFrame(sidebar, fg_color="#172033", corner_radius=10)
+        fmt_card.grid(row=3, column=0, sticky="ew", padx=12, pady=5)
+        ctk.CTkLabel(fmt_card, text="3  Thành phần tên file",
+                     font=ctk.CTkFont(size=13, weight="bold"),
+                     text_color="#E2E8F0").pack(anchor="w", padx=14, pady=(12, 8))
+        ctk.CTkLabel(fmt_card, text="✓  Lý trình (bắt buộc)", text_color="#60A5FA",
+                     font=ctk.CTkFont(size=11, weight="bold")).pack(anchor="w", padx=14, pady=3)
+        self.chk_date = ctk.CTkCheckBox(fmt_card, text="Ngày chụp", variable=self.fmt_date,
+                                       font=ctk.CTkFont(size=11), text_color="#CBD5E1",
+                                       fg_color=ACCENT, hover_color="#2563EB", height=24)
+        self.chk_date.pack(anchor="w", padx=14, pady=3)
+        self.chk_lane = ctk.CTkCheckBox(fmt_card, text="Làn đường", variable=self.fmt_lane,
+                                       font=ctk.CTkFont(size=11), text_color="#CBD5E1",
+                                       fg_color=ACCENT, hover_color="#2563EB", height=24)
+        self.chk_lane.pack(anchor="w", padx=14, pady=3)
 
         # Dung trace thay vi command de dam bao variable da cap nhat truoc khi goi rebuild
         self.fmt_date.trace_add("write", lambda *_: self.after(10, self._rebuild_names))
         self.fmt_lane.trace_add("write", lambda *_: self.after(10, self._rebuild_names))
 
-        # Preview
         self.lbl_fmt_preview = ctk.CTkLabel(
-            fmt_bar, text="  ⇒  km45+500_28-07-2026_L1TT.jpg",
-            font=ctk.CTkFont(size=11, slant="italic"),
-            text_color="#64748B"
+            fmt_card, text="km45+500_28-07-2026_L1TT.jpg", anchor="w",
+            font=ctk.CTkFont(size=10), text_color="#94A3B8",
+            fg_color="#0F172A", corner_radius=6, padx=9, pady=7
         )
-        self.lbl_fmt_preview.pack(side="left", padx=16)
+        self.lbl_fmt_preview.pack(fill="x", padx=12, pady=(8, 12))
 
-        # Status bar (day cung)
-        self.status_var = tk.StringVar(value="Chọn thư mục ảnh để bắt đầu...")
-        status_bar = ctk.CTkFrame(self, fg_color="#020617", corner_radius=0, height=28)
-        status_bar.pack(fill="x", side="bottom")
-        status_bar.pack_propagate(False)
-        ctk.CTkLabel(status_bar, textvariable=self.status_var,
-                     text_color="#64748B", font=ctk.CTkFont(size=11)).pack(side="left", padx=12)
-        self.progress = ctk.CTkProgressBar(status_bar, width=200, height=10)
-        self.progress.set(0)
-        self.progress.pack(side="right", padx=12, pady=8)
+        sidebar.grid_rowconfigure(4, weight=1)
+        self.btn_scan = ctk.CTkButton(sidebar, text="Quét ảnh bằng OCR", command=self._start_scan,
+                                      fg_color="#7C3AED", hover_color="#6D28D9",
+                                      font=ctk.CTkFont(size=13, weight="bold"),
+                                      height=42, state="disabled")
+        self.btn_scan.grid(row=5, column=0, sticky="ew", padx=12, pady=(10, 14))
 
-        # ── Thanh hanh dong cuoi (HOAN TAT) ──
-        action_bar = ctk.CTkFrame(self, fg_color="#0D2137", corner_radius=0, height=62)
-        action_bar.pack(fill="x", side="bottom")
+        # Khu vuc ket qua
+        content = ctk.CTkFrame(workspace, fg_color="#0F172A", corner_radius=12)
+        content.grid(row=0, column=1, sticky="nsew")
+        content.grid_rowconfigure(2, weight=1)
+        content.grid_columnconfigure(0, weight=1)
+
+        result_head = ctk.CTkFrame(content, fg_color="transparent", height=66)
+        result_head.grid(row=0, column=0, sticky="ew", padx=18, pady=(10, 0))
+        ctk.CTkLabel(result_head, text="Kết quả nhận dạng",
+                     font=ctk.CTkFont(size=18, weight="bold"),
+                     text_color="#F1F5F9").pack(anchor="w")
+        ctk.CTkLabel(result_head,
+                     text="Nhấp tên file để xem ảnh · Có thể sửa lý trình và tên mới trực tiếp",
+                     font=ctk.CTkFont(size=10), text_color="#64748B").pack(anchor="w", pady=(2, 0))
+
+        self._build_table(content)
+
+        self.status_var = tk.StringVar(value="Chọn thư mục ảnh để bắt đầu")
+        action_bar = ctk.CTkFrame(content, fg_color="#111827", corner_radius=10, height=68)
+        action_bar.grid(row=3, column=0, sticky="ew", padx=10, pady=10)
         action_bar.pack_propagate(False)
+        status_box = ctk.CTkFrame(action_bar, fg_color="transparent")
+        status_box.pack(side="left", fill="both", expand=True, padx=14, pady=10)
+        self.lbl_count = ctk.CTkLabel(status_box, text="Chưa có dữ liệu",
+                                      font=ctk.CTkFont(size=11, weight="bold"),
+                                      text_color="#94A3B8")
+        self.lbl_count.pack(anchor="w")
+        ctk.CTkLabel(status_box, textvariable=self.status_var, anchor="w",
+                     font=ctk.CTkFont(size=10), text_color="#64748B").pack(fill="x", anchor="w")
+        self.progress = ctk.CTkProgressBar(status_box, height=5, progress_color=ACCENT)
+        self.progress.set(0)
+        self.progress.pack(fill="x", pady=(6, 0))
+        self.btn_rename = ctk.CTkButton(action_bar, text="Lưu ảnh đã đổi tên",
+                                        command=self._rename_all,
+                                        fg_color="#15803D", hover_color="#166534",
+                                        font=ctk.CTkFont(size=13, weight="bold"),
+                                        width=190, height=42, state="disabled")
+        self.btn_rename.pack(side="right", padx=12, pady=12)
 
-        self.lbl_count = ctk.CTkLabel(
-            action_bar,
-            text="── Quét ảnh để bắt đầu ──",
-            font=ctk.CTkFont(size=12), text_color="#64748B"
-        )
-        self.lbl_count.pack(side="left", padx=20)
+    def _configure_table_columns(self, frame):
+        sizes = (36, 100, 80, 65, 40, 120, 58)
+        weights = (0, 3, 2, 1, 1, 4, 1)
+        for col, (size, weight) in enumerate(zip(sizes, weights)):
+            frame.grid_columnconfigure(col, minsize=size, weight=weight)
 
-        self.btn_rename = ctk.CTkButton(
-            action_bar,
-            text="💾  HOÀN TẤT – ĐỔI TÊN TẤT CẢ",
-            command=self._rename_all,
-            fg_color="#15803D", hover_color="#166534",
-            text_color="#FFFFFF",
-            font=ctk.CTkFont(size=15, weight="bold"),
-            width=320, height=44,
-            state="disabled"
-        )
-        self.btn_rename.pack(side="right", padx=20, pady=9)
-
-        self._build_table()
-
-    def _build_table(self):
+    def _build_table(self, parent):
         # Column headers
-        col_frame = ctk.CTkFrame(self, fg_color="#0F172A", corner_radius=0, height=36)
-        col_frame.pack(fill="x")
-        col_frame.pack_propagate(False)
+        col_frame = ctk.CTkFrame(parent, fg_color="#162033", corner_radius=7, height=38)
+        col_frame.grid(row=1, column=0, sticky="ew", padx=10, pady=(6, 4))
+        col_frame.grid_propagate(False)
+        self._configure_table_columns(col_frame)
+        headers = ("STT", "TÊN FILE GỐC", "LÝ TRÌNH", "NGÀY", "LÀN", "TÊN MỚI", "TRẠNG THÁI")
+        for col, title in enumerate(headers):
+            ctk.CTkLabel(col_frame, text=title,
+                         font=ctk.CTkFont(size=9, weight="bold"),
+                         text_color="#94A3B8", anchor="w" if col in (1, 5) else "center"
+                         ).grid(row=0, column=col, sticky="ew", padx=5, pady=9)
 
-        headers = [
-            ("STT",          45),
-            ("Tên file gốc (click để xem ảnh)", 255),
-            ("Lý trình ✏️",  145),
-            ("Ngày",         105),
-            ("Làn",           80),
-            ("Tên mới (tự cập nhật)",  295),
-            ("KQ",            75),
-        ]
-        for h, w in headers:
-            ctk.CTkLabel(col_frame, text=h, width=w,
-                         font=ctk.CTkFont(size=11, weight="bold"),
-                         text_color="#94A3B8").pack(side="left", padx=3, pady=6)
-
-        self.scroll_frame = ctk.CTkScrollableFrame(self, fg_color="#020617", corner_radius=0)
-        self.scroll_frame.pack(fill="both", expand=True)
+        self.scroll_frame = ctk.CTkScrollableFrame(parent, fg_color="#0B1220", corner_radius=8)
+        self.scroll_frame.grid(row=2, column=0, sticky="nsew", padx=10)
+        self.scroll_frame.grid_columnconfigure(0, weight=1)
 
     def _clear_table(self):
         for w in self.scroll_frame.winfo_children():
@@ -253,6 +238,7 @@ class App(ctk.CTk):
         folder = filedialog.askdirectory(title="Chọn thư mục chứa ảnh hiện trường")
         if folder:
             self.folder_path.set(folder)
+            self.folder_display.set(folder)
             # Mac dinh: luu vao subfolder "da_doi_ten" bên trong thu muc nguon
             default_out = os.path.join(folder, "đã_đổi_tên")
             self.output_folder.set(default_out)
@@ -315,22 +301,24 @@ class App(ctk.CTk):
 
     def _add_row(self, idx, data):
         bg = BG_CARD if idx % 2 == 0 else BG_ROW_ALT
-        row = ctk.CTkFrame(self.scroll_frame, fg_color=bg, corner_radius=6, height=40)
-        row.pack(fill="x", pady=1, padx=4)
-        row.pack_propagate(False)
+        row = ctk.CTkFrame(self.scroll_frame, fg_color=bg, corner_radius=7, height=44)
+        row.grid(row=idx, column=0, sticky="ew", pady=2, padx=2)
+        row.grid_propagate(False)
+        self._configure_table_columns(row)
 
         ext = data["ext"]
 
         # --- STT ---
-        ctk.CTkLabel(row, text=str(idx+1), width=45,
-                     text_color=HINT, font=ctk.CTkFont(size=11)).pack(side="left", padx=3)
+        ctk.CTkLabel(row, text=str(idx+1),
+                     text_color=HINT, font=ctk.CTkFont(size=10)
+                     ).grid(row=0, column=0, sticky="ew", padx=4)
 
         # --- Ten file (click de mo anh) ---
-        name_lbl = ctk.CTkLabel(row, text=data["old_name"], width=255, anchor="w",
+        name_lbl = ctk.CTkLabel(row, text=data["old_name"], anchor="w",
                                 text_color="#93C5FD",
                                 font=ctk.CTkFont(size=10),
                                 cursor="hand2")
-        name_lbl.pack(side="left", padx=3)
+        name_lbl.grid(row=0, column=1, sticky="ew", padx=5)
         img_path = data["img_path"]
         name_lbl.bind("<Button-1>", lambda e, p=img_path: self._open_image(p))
         name_lbl.bind("<Enter>", lambda e, l=name_lbl: l.configure(text_color="#FFFFFF"))
@@ -339,34 +327,34 @@ class App(ctk.CTk):
         # --- Ly trinh (EDITABLE) ---
         var_ch = tk.StringVar(value=data["chainage"])
         data["var_chainage"] = var_ch
-        entry_ch = ctk.CTkEntry(row, textvariable=var_ch, width=140, height=28,
+        entry_ch = ctk.CTkEntry(row, textvariable=var_ch, height=28,
                                 font=ctk.CTkFont(size=11),
                                 placeholder_text="VD: 45+500",
                                 fg_color="#0F172A",
                                 border_color=ACCENT if data["chainage"] else WARNING)
-        entry_ch.pack(side="left", padx=3)
+        entry_ch.grid(row=0, column=2, sticky="ew", padx=5)
 
         # --- Ngay (hien thi) ---
         date_text = data["date"] if data["date"] else "❌"
         date_color = "#94A3B8" if data["date"] else DANGER
-        ctk.CTkLabel(row, text=date_text, width=105,
+        ctk.CTkLabel(row, text=date_text,
                      text_color=date_color,
-                     font=ctk.CTkFont(size=11)).pack(side="left", padx=3)
+                     font=ctk.CTkFont(size=10)).grid(row=0, column=3, sticky="ew", padx=4)
 
         # --- Lan (hien thi) ---
         lane_text = data["lane"] if data["lane"] else "—"
-        ctk.CTkLabel(row, text=lane_text, width=80,
+        ctk.CTkLabel(row, text=lane_text,
                      text_color="#A78BFA",
-                     font=ctk.CTkFont(size=11)).pack(side="left", padx=3)
+                     font=ctk.CTkFont(size=10)).grid(row=0, column=4, sticky="ew", padx=4)
 
         # --- Ten moi (tu dong cap nhat khi ly trinh thay doi) ---
         var_new = tk.StringVar(value=data["new_name"])
         data["var_new_name"] = var_new
-        entry_new = ctk.CTkEntry(row, textvariable=var_new, width=295, height=28,
+        entry_new = ctk.CTkEntry(row, textvariable=var_new, height=28,
                                  font=ctk.CTkFont(size=10),
                                  fg_color="#1E293B",
                                  border_color="#334155")
-        entry_new.pack(side="left", padx=3)
+        entry_new.grid(row=0, column=5, sticky="ew", padx=5)
 
         # Auto-update ten moi khi chainage thay doi (theo format hien tai)
         def _on_ch_change(*args, d=data, e=entry_ch, v=var_new):
@@ -378,10 +366,11 @@ class App(ctk.CTk):
 
         # --- Ket qua ---
         status_color = SUCCESS if data["status"] == "ok" else WARNING
-        status_text = "✔ Sẵn sàng" if data["status"] == "ok" else "⚠ Nhập LT"
-        ctk.CTkLabel(row, text=status_text, width=75,
+        status_text = "Sẵn sàng" if data["status"] == "ok" else "Nhập LT"
+        ctk.CTkLabel(row, text=status_text,
                      text_color=status_color,
-                     font=ctk.CTkFont(size=10)).pack(side="left", padx=3)
+                     font=ctk.CTkFont(size=9, weight="bold")
+                     ).grid(row=0, column=6, sticky="ew", padx=4)
 
     # ─── Helper: tinh ten file theo format hien tai ────────────────
     def _compute_name(self, data, var_new, entry_ch=None):
