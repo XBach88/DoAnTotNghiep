@@ -1,0 +1,18 @@
+{
+  "note": "12 additional photos, outside the original 80. Chainages manually transcribed from holdout_sheet.jpg on 2026-10-16. Date and lane are not scored in this holdout.",
+  "fields_by_prefix": {},
+  "chainage": {
+    "1785241874863": "km41+750",
+    "1785241874871": "km42+000",
+    "1785241874879": "km41+800",
+    "1785241874887": "km41+950",
+    "1785241874895": "km42+250",
+    "1785241874904": "km42+200",
+    "1785336074038": "km50+650",
+    "1785336074046": "km50+800",
+    "1785336074054": "km51+250",
+    "1785336074062": "km50+900",
+    "1785336074070": "km51+150",
+    "1785336074078": "km51+100"
+  }
+}

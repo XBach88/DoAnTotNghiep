@@ -1,5 +1,13 @@
 {
   "_comment": "Bảng viết tắt làn đường - thêm/sửa tùy theo dự án",
+  "1pt": "L1PT",
+  "2pt": "L2PT",
+  "1tt": "L1TT",
+  "2tt": "L2TT",
+  "Phải tuyến": "PT",
+  "Trái tuyến": "TT",
+  "PhaiTuyen": "PT",
+  "TraiTuyen": "TT",
   "Lan 1 trai Tuyen": "L1TT",
   "Làn 1 trái tuyến": "L1TT",
   "Lan 1 Trai Tuyen": "L1TT",

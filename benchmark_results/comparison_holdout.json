@@ -1,0 +1,546 @@
+{
+  "model_load_seconds": 7.643399699998554,
+  "threads": 12,
+  "method": "Alternating engines per image, shared loaded model, independent scan sessions.",
+  "before": {
+    "source_sha256": "34c4a967512eee11449dd11911a01f13afb6034ebfcdfb753cc510713d7cacd6",
+    "images": 12,
+    "labelled_count": 12,
+    "scan_seconds": 28.885870000005525,
+    "correct": 7,
+    "wrong": 1,
+    "blank": 4,
+    "errors": 0,
+    "seconds_per_image": 2.407155833333794,
+    "field_labelled_count": 0,
+    "date_correct": 0,
+    "lane_abbr_correct": 0,
+    "all_fields_correct": 0,
+    "rows": [
+      {
+        "index": 0,
+        "seconds": 4.697169800005213,
+        "image_path": "C:\\Users\\Admin\\Desktop\\biên tập lại\\13. Ngay 28-7\\13. Ngay 28-7\\1\\1785241874863_8147058971698230930_8147058971698230930_c76132ca38f385618f297a7474a7ce88.jpg",
+        "lines": [
+          "28 Jul 2026 at 15.44.18",
+          "Nội Bài Lào Cai",
+          "Phú Thọ",
+          "X Tiên Lữ",
+          "Việt Nar",
+          "Sửa chữa nộj bai-lào cai",
+          "Làr 1 trái tuyér",
+          "Kr4-+750",
+          "R0"
+        ],
+        "chainage": "km4+750",
+        "date": "28-07-2026",
+        "lane_raw": "Làr 1 trái tuyér",
+        "lane_abbr": "L1TT",
+        "error": null,
+        "review_reason": null,
+        "chainage_candidates": [
+          "km4+750",
+          "km41+750"
+        ]
+      },
+      {
+        "index": 1,
+        "seconds": 1.6425868000005721,
+        "image_path": "C:\\Users\\Admin\\Desktop\\biên tập lại\\13. Ngay 28-7\\13. Ngay 28-7\\1\\1785241874871_8147058971698230930_8147058971698230930_c38c4b519624ab8ab6d6d68bdcad9d86.jpg",
+        "lines": [
+          "28 Jul 2026 at 15.40.53",
+          "Làr 1 tráj tuyến",
+          "Krn42+00"
+        ],
+        "chainage": "km42+000",
+        "date": "28-07-2026",
+        "lane_raw": "Làr 1 tráj tuyến",
+        "lane_abbr": "L1TT",
+        "error": null,
+        "review_reason": null,
+        "chainage_candidates": [
+          "km42+000"
+        ]
+      },
+      {
+        "index": 2,
+        "seconds": 1.5669439999983297,
+        "image_path": "C:\\Users\\Admin\\Desktop\\biên tập lại\\13. Ngay 28-7\\13. Ngay 28-7\\1\\1785241874879_8147058971698230930_8147058971698230930_d60863cd9f47d4ab1403723fac5f53d6.jpg",
+        "lines": [
+          "28 Jul 2026 at 15.43.36",
+          "Làn 1 trái tuyến",
+          "Krr4+800"
+        ],
+        "chainage": null,
+        "date": "28-07-2026",
+        "lane_raw": "Làn 1 trái tuyến",
+        "lane_abbr": "L1TT",
+        "error": null,
+        "review_reason": "Dòng lý trình chưa đủ rõ; cần đối chiếu ảnh.",
+        "chainage_candidates": [
+          "km4+800",
+          "km41+800"
+        ]
+      },
+      {
+        "index": 3,
+        "seconds": 1.4438318999964395,
+        "image_path": "C:\\Users\\Admin\\Desktop\\biên tập lại\\13. Ngay 28-7\\13. Ngay 28-7\\1\\1785241874887_8147058971698230930_8147058971698230930_17fb0232d743844f0e330ad2274ed900.jpg",
+        "lines": [
+          "28 Jul 2026 at 15.41.35",
+          "Làn 1 trái tuyến",
+          "Km41+950"
+        ],
+        "chainage": "km41+950",
+        "date": "28-07-2026",
+        "lane_raw": "Làn 1 trái tuyến",
+        "lane_abbr": "L1TT",
+        "error": null,
+        "review_reason": null,
+        "chainage_candidates": [
+          "km41+950"
+        ]
+      },
+      {
+        "index": 4,
+        "seconds": 1.3106995999987703,
+        "image_path": "C:\\Users\\Admin\\Desktop\\biên tập lại\\13. Ngay 28-7\\13. Ngay 28-7\\1\\1785241874895_8147058971698230930_8147058971698230930_03c2f82878570cf51422acefa3408d7c.jpg",
+        "lines": [
+          "28 Jul 2026 at 15.38.20",
+          "Làn 1 trái tuyến",
+          "Km42+250"
+        ],
+        "chainage": "km42+250",
+        "date": "28-07-2026",
+        "lane_raw": "Làn 1 trái tuyến",
+        "lane_abbr": "L1TT",
+        "error": null,
+        "review_reason": null,
+        "chainage_candidates": [
+          "km42+250"
+        ]
+      },
+      {
+        "index": 5,
+        "seconds": 1.440472400005092,
+        "image_path": "C:\\Users\\Admin\\Desktop\\biên tập lại\\13. Ngay 28-7\\13. Ngay 28-7\\1\\1785241874904_8147058971698230930_8147058971698230930_d7a77dcd196423b4187ee5064855f757.jpg",
+        "lines": [
+          "28 Jul 2026 at 15.38.26",
+          "'Làn 1 trái tuyến",
+          "Km42+200"
+        ],
+        "chainage": "km42+200",
+        "date": "28-07-2026",
+        "lane_raw": "Làn 1 trái tuyến",
+        "lane_abbr": "L1TT",
+        "error": null,
+        "review_reason": null,
+        "chainage_candidates": [
+          "km42+200"
+        ]
+      },
+      {
+        "index": 6,
+        "seconds": 1.4225771999990684,
+        "image_path": "C:\\Users\\Admin\\Desktop\\biên tập lại\\14. Ngay 29-7\\14. Ngay 29-7\\1\\1785336074038_8147058971698230930_8147058971698230930_90451839eea6b2801ec5efb64261f0f1.jpg",
+        "lines": [
+          "29 Jul 2026 at 16.24.42",
+          "Lar 2 tráj tuyér",
+          "Krn50-650"
+        ],
+        "chainage": "km50+650",
+        "date": "29-07-2026",
+        "lane_raw": "Lar 2 tráj tuyér",
+        "lane_abbr": "L2TT",
+        "error": null,
+        "review_reason": null,
+        "chainage_candidates": [
+          "km50+650"
+        ]
+      },
+      {
+        "index": 7,
+        "seconds": 1.527827600002638,
+        "image_path": "C:\\Users\\Admin\\Desktop\\biên tập lại\\14. Ngay 29-7\\14. Ngay 29-7\\1\\1785336074046_8147058971698230930_8147058971698230930_49351caf8fa17d08c3958f1129ad87bc.jpg",
+        "lines": [
+          "29 Jul 2026 at 16.23.4",
+          "Lar 2 trái tuyén",
+          "Krn50-800"
+        ],
+        "chainage": "km50+800",
+        "date": "29-07-2026",
+        "lane_raw": "Lar 2 trái tuyén",
+        "lane_abbr": "L2TT",
+        "error": null,
+        "review_reason": null,
+        "chainage_candidates": [
+          "km50+800"
+        ]
+      },
+      {
+        "index": 8,
+        "seconds": 9.27831910000532,
+        "image_path": "C:\\Users\\Admin\\Desktop\\biên tập lại\\14. Ngay 29-7\\14. Ngay 29-7\\1\\1785336074054_8147058971698230930_8147058971698230930_45d148ddc871e4642b72f769761494dd.jpg",
+        "lines": [
+          "29 Jul 2026 at 16.8.53",
+          "Jỡi Bai Lao Cai",
+          "Phú Thìọ",
+          "P Var Phú",
+          "Vjệt Narf",
+          "Sửa chữanội bai-lao cai",
+          "Làn 2 tráiltuyén",
+          "XE 0O KIEII Tlr61+250",
+          "pôMẶT DUÒNG",
+          "CU",
+          "29 Jul 2026 at 16.18.53",
+          "Mội Bàj Lêo Cai",
+          "PhÚ Tkọ",
+          "P Var Phú",
+          "Việt Narr",
+          "Sửa chữanội baj-lao caj",
+          "tráiltuye",
+          "an",
+          "XE 0O KIEII Tlm5",
+          "spỘ IIẶT DUÒNG",
+          "CUL"
+        ],
+        "chainage": null,
+        "date": "29-07-2026",
+        "lane_raw": "Làn 2 tráiltuyén",
+        "lane_abbr": "L2TT",
+        "error": null,
+        "review_reason": "Không tìm thấy dòng lý trình rõ.",
+        "chainage_candidates": []
+      },
+      {
+        "index": 9,
+        "seconds": 1.4388340000004973,
+        "image_path": "C:\\Users\\Admin\\Desktop\\biên tập lại\\14. Ngay 29-7\\14. Ngay 29-7\\1\\1785336074062_8147058971698230930_8147058971698230930_54d4f8c05acaed80121374ed5bde4b4a.jpg",
+        "lines": [
+          "29 Jul 2026 at 16.22.17",
+          "Làn 2 trái tuyến",
+          "Krn5o-900"
+        ],
+        "chainage": "km50+900",
+        "date": "29-07-2026",
+        "lane_raw": "Làn 2 trái tuyến",
+        "lane_abbr": "L2TT",
+        "error": null,
+        "review_reason": null,
+        "chainage_candidates": [
+          "km50+900"
+        ]
+      },
+      {
+        "index": 10,
+        "seconds": 1.589601199993922,
+        "image_path": "C:\\Users\\Admin\\Desktop\\biên tập lại\\14. Ngay 29-7\\14. Ngay 29-7\\1\\1785336074070_8147058971698230930_8147058971698230930_7d12e554ed79999713a171f3f184c1da.jpg",
+        "lines": [
+          "29 Jul 2026 at 16.20.28",
+          "Lar 2 trái tuyén",
+          "Krn5-]+150"
+        ],
+        "chainage": null,
+        "date": "29-07-2026",
+        "lane_raw": "Lar 2 trái tuyén",
+        "lane_abbr": "L2TT",
+        "error": null,
+        "review_reason": "Dòng lý trình chưa đủ rõ; cần đối chiếu ảnh.",
+        "chainage_candidates": [
+          "km5+150",
+          "km51+150"
+        ]
+      },
+      {
+        "index": 11,
+        "seconds": 1.5270063999996637,
+        "image_path": "C:\\Users\\Admin\\Desktop\\biên tập lại\\14. Ngay 29-7\\14. Ngay 29-7\\1\\1785336074078_8147058971698230930_8147058971698230930_46fd8ab6634f96950b4b0d18546b9ed2.jpg",
+        "lines": [
+          "29 Jul 2026 at 16.20.33",
+          "Lar 2 trái tuyến",
+          "Krn51+100"
+        ],
+        "chainage": null,
+        "date": "29-07-2026",
+        "lane_raw": "Lar 2 trái tuyến",
+        "lane_abbr": "L2TT",
+        "error": null,
+        "review_reason": "Dòng lý trình chưa đủ rõ; cần đối chiếu ảnh.",
+        "chainage_candidates": [
+          "km5+100",
+          "km51+100"
+        ]
+      }
+    ]
+  },
+  "after": {
+    "source_sha256": "92f44315b39f30e4710d7ee8fb78870dda9fbbe5c973c2d6ec3882772c056fdd",
+    "images": 12,
+    "labelled_count": 12,
+    "scan_seconds": 26.958046699997794,
+    "correct": 10,
+    "wrong": 0,
+    "blank": 2,
+    "errors": 0,
+    "seconds_per_image": 2.246503891666483,
+    "field_labelled_count": 0,
+    "date_correct": 0,
+    "lane_abbr_correct": 0,
+    "all_fields_correct": 0,
+    "rows": [
+      {
+        "index": 0,
+        "seconds": 4.276552800001809,
+        "image_path": "C:\\Users\\Admin\\Desktop\\biên tập lại\\13. Ngay 28-7\\13. Ngay 28-7\\1\\1785241874863_8147058971698230930_8147058971698230930_c76132ca38f385618f297a7474a7ce88.jpg",
+        "lines": [
+          "28 Jul 2026 at 15.44.18",
+          "Nội Bài Lào Cai",
+          "Phú Thọ",
+          "X Tiên Lữ",
+          "Việt Nar",
+          "Sửa chữa nộj bai-lào cai",
+          "Làr 1 trái tuyér",
+          "Kr4-+750",
+          "R0"
+        ],
+        "chainage": "km41+750",
+        "date": "28-07-2026",
+        "lane_raw": "Làr 1 trái tuyér",
+        "lane_abbr": "L1TT",
+        "error": null,
+        "review_reason": null,
+        "chainage_candidates": [
+          "km41+750"
+        ]
+      },
+      {
+        "index": 1,
+        "seconds": 1.532431200001156,
+        "image_path": "C:\\Users\\Admin\\Desktop\\biên tập lại\\13. Ngay 28-7\\13. Ngay 28-7\\1\\1785241874871_8147058971698230930_8147058971698230930_c38c4b519624ab8ab6d6d68bdcad9d86.jpg",
+        "lines": [
+          "28 Jul 2026 at 15.40.53",
+          "Làr 1 tráj tuyến",
+          "Krn42+00"
+        ],
+        "chainage": "km42+000",
+        "date": "28-07-2026",
+        "lane_raw": "Làr 1 tráj tuyến",
+        "lane_abbr": "L1TT",
+        "error": null,
+        "review_reason": null,
+        "chainage_candidates": [
+          "km42+000"
+        ]
+      },
+      {
+        "index": 2,
+        "seconds": 1.4914788999958546,
+        "image_path": "C:\\Users\\Admin\\Desktop\\biên tập lại\\13. Ngay 28-7\\13. Ngay 28-7\\1\\1785241874879_8147058971698230930_8147058971698230930_d60863cd9f47d4ab1403723fac5f53d6.jpg",
+        "lines": [
+          "28 Jul 2026 at 15.43.36",
+          "Làn 1 trái tuyến",
+          "Krr4+800"
+        ],
+        "chainage": null,
+        "date": "28-07-2026",
+        "lane_raw": "Làn 1 trái tuyến",
+        "lane_abbr": "L1TT",
+        "error": null,
+        "review_reason": "Dòng lý trình chưa đủ rõ; cần đối chiếu ảnh.",
+        "chainage_candidates": [
+          "km4+800",
+          "km41+800"
+        ]
+      },
+      {
+        "index": 3,
+        "seconds": 1.0556870000000345,
+        "image_path": "C:\\Users\\Admin\\Desktop\\biên tập lại\\13. Ngay 28-7\\13. Ngay 28-7\\1\\1785241874887_8147058971698230930_8147058971698230930_17fb0232d743844f0e330ad2274ed900.jpg",
+        "lines": [
+          "28 Jul 2026 at 15.41.35",
+          "Làn 1 trái tuyến",
+          "Km41+950"
+        ],
+        "chainage": "km41+950",
+        "date": "28-07-2026",
+        "lane_raw": "Làn 1 trái tuyến",
+        "lane_abbr": "L1TT",
+        "error": null,
+        "review_reason": null,
+        "chainage_candidates": [
+          "km41+950"
+        ]
+      },
+      {
+        "index": 4,
+        "seconds": 1.1411561999993864,
+        "image_path": "C:\\Users\\Admin\\Desktop\\biên tập lại\\13. Ngay 28-7\\13. Ngay 28-7\\1\\1785241874895_8147058971698230930_8147058971698230930_03c2f82878570cf51422acefa3408d7c.jpg",
+        "lines": [
+          "28 Jul 2026 at 15.38.20",
+          "Làn 1 trái tuyến",
+          "Km42+250"
+        ],
+        "chainage": "km42+250",
+        "date": "28-07-2026",
+        "lane_raw": "Làn 1 trái tuyến",
+        "lane_abbr": "L1TT",
+        "error": null,
+        "review_reason": null,
+        "chainage_candidates": [
+          "km42+250"
+        ]
+      },
+      {
+        "index": 5,
+        "seconds": 1.3223451999947429,
+        "image_path": "C:\\Users\\Admin\\Desktop\\biên tập lại\\13. Ngay 28-7\\13. Ngay 28-7\\1\\1785241874904_8147058971698230930_8147058971698230930_d7a77dcd196423b4187ee5064855f757.jpg",
+        "lines": [
+          "28 Jul 2026 at 15.38.26",
+          "'Làn 1 trái tuyến",
+          "Km42+200"
+        ],
+        "chainage": "km42+200",
+        "date": "28-07-2026",
+        "lane_raw": "Làn 1 trái tuyến",
+        "lane_abbr": "L1TT",
+        "error": null,
+        "review_reason": null,
+        "chainage_candidates": [
+          "km42+200"
+        ]
+      },
+      {
+        "index": 6,
+        "seconds": 1.416121700000076,
+        "image_path": "C:\\Users\\Admin\\Desktop\\biên tập lại\\14. Ngay 29-7\\14. Ngay 29-7\\1\\1785336074038_8147058971698230930_8147058971698230930_90451839eea6b2801ec5efb64261f0f1.jpg",
+        "lines": [
+          "29 Jul 2026 at 16.24.42",
+          "Lar 2 tráj tuyér",
+          "Krn50-650"
+        ],
+        "chainage": "km50+650",
+        "date": "29-07-2026",
+        "lane_raw": "Lar 2 tráj tuyér",
+        "lane_abbr": "L2TT",
+        "error": null,
+        "review_reason": null,
+        "chainage_candidates": [
+          "km50+650"
+        ]
+      },
+      {
+        "index": 7,
+        "seconds": 1.370985200002906,
+        "image_path": "C:\\Users\\Admin\\Desktop\\biên tập lại\\14. Ngay 29-7\\14. Ngay 29-7\\1\\1785336074046_8147058971698230930_8147058971698230930_49351caf8fa17d08c3958f1129ad87bc.jpg",
+        "lines": [
+          "29 Jul 2026 at 16.23.4",
+          "Lar 2 trái tuyén",
+          "Krn50-800"
+        ],
+        "chainage": "km50+800",
+        "date": "29-07-2026",
+        "lane_raw": "Lar 2 trái tuyén",
+        "lane_abbr": "L2TT",
+        "error": null,
+        "review_reason": null,
+        "chainage_candidates": [
+          "km50+800",
+          "km650+800"
+        ]
+      },
+      {
+        "index": 8,
+        "seconds": 9.169944300003408,
+        "image_path": "C:\\Users\\Admin\\Desktop\\biên tập lại\\14. Ngay 29-7\\14. Ngay 29-7\\1\\1785336074054_8147058971698230930_8147058971698230930_45d148ddc871e4642b72f769761494dd.jpg",
+        "lines": [
+          "29 Jul 2026 at 16.8.53",
+          "Jỡi Bai Lao Cai",
+          "Phú Thìọ",
+          "P Var Phú",
+          "Vjệt Narf",
+          "Sửa chữanội bai-lao cai",
+          "Làn 2 tráiltuyén",
+          "XE 0O KIEII Tlr61+250",
+          "pôMẶT DUÒNG",
+          "CU",
+          "29 Jul 2026 at 16.18.53",
+          "Mội Bàj Lêo Cai",
+          "PhÚ Tkọ",
+          "P Var Phú",
+          "Việt Narr",
+          "Sửa chữanội baj-lao caj",
+          "tráiltuye",
+          "an",
+          "XE 0O KIEII Tlm5",
+          "spỘ IIẶT DUÒNG",
+          "CUL"
+        ],
+        "chainage": null,
+        "date": "29-07-2026",
+        "lane_raw": "Làn 2 tráiltuyén",
+        "lane_abbr": "L2TT",
+        "error": null,
+        "review_reason": "Không tìm thấy dòng lý trình rõ.",
+        "chainage_candidates": []
+      },
+      {
+        "index": 9,
+        "seconds": 1.3431694000028074,
+        "image_path": "C:\\Users\\Admin\\Desktop\\biên tập lại\\14. Ngay 29-7\\14. Ngay 29-7\\1\\1785336074062_8147058971698230930_8147058971698230930_54d4f8c05acaed80121374ed5bde4b4a.jpg",
+        "lines": [
+          "29 Jul 2026 at 16.22.17",
+          "Làn 2 trái tuyến",
+          "Krn5o-900"
+        ],
+        "chainage": "km50+900",
+        "date": "29-07-2026",
+        "lane_raw": "Làn 2 trái tuyến",
+        "lane_abbr": "L2TT",
+        "error": null,
+        "review_reason": null,
+        "chainage_candidates": [
+          "km50+900"
+        ]
+      },
+      {
+        "index": 10,
+        "seconds": 1.4325448999952641,
+        "image_path": "C:\\Users\\Admin\\Desktop\\biên tập lại\\14. Ngay 29-7\\14. Ngay 29-7\\1\\1785336074070_8147058971698230930_8147058971698230930_7d12e554ed79999713a171f3f184c1da.jpg",
+        "lines": [
+          "29 Jul 2026 at 16.20.28",
+          "Lar 2 trái tuyén",
+          "Krn5-]+150"
+        ],
+        "chainage": "km51+150",
+        "date": "29-07-2026",
+        "lane_raw": "Lar 2 trái tuyén",
+        "lane_abbr": "L2TT",
+        "error": null,
+        "review_reason": null,
+        "chainage_candidates": [
+          "km51+150",
+          "km6+150"
+        ]
+      },
+      {
+        "index": 11,
+        "seconds": 1.4056299000003492,
+        "image_path": "C:\\Users\\Admin\\Desktop\\biên tập lại\\14. Ngay 29-7\\14. Ngay 29-7\\1\\1785336074078_8147058971698230930_8147058971698230930_46fd8ab6634f96950b4b0d18546b9ed2.jpg",
+        "lines": [
+          "29 Jul 2026 at 16.20.33",
+          "Lar 2 trái tuyến",
+          "Krn51+100"
+        ],
+        "chainage": "km51+100",
+        "date": "29-07-2026",
+        "lane_raw": "Lar 2 trái tuyến",
+        "lane_abbr": "L2TT",
+        "error": null,
+        "review_reason": null,
+        "chainage_candidates": [
+          "km51+100"
+        ]
+      }
+    ]
+  }
+}

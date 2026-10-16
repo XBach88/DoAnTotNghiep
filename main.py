@@ -10,11 +10,13 @@ import customtkinter as ctk
 import threading
 import json
 import re
+import time
 from tkinter import filedialog, messagebox
 import tkinter as tk
 
-from ocr_engine import extract_all, build_new_filename
+from ocr_engine import extract_all, build_new_filename, OCRSession
 from file_renamer import get_image_files, rename_file, copy_to_folder
+from adaptive_table import AdaptiveTable
 
 # ─────────────────────────────────────────
 ABBR_PATH = os.path.join(os.path.dirname(__file__), "abbreviations.json")
@@ -179,7 +181,7 @@ class App(ctk.CTk):
                      font=ctk.CTkFont(size=18, weight="bold"),
                      text_color="#0F172A").pack(anchor="w")
         ctk.CTkLabel(result_head,
-                     text="Nhấp tên file để xem ảnh · Có thể sửa lý trình và tên mới trực tiếp",
+                     text="Nhấp tên file để xem ảnh · Rê chuột xem tên đầy đủ · Sửa lý trình và tên mới trực tiếp",
                      font=ctk.CTkFont(size=10), text_color="#64748B").pack(anchor="w", pady=(2, 0))
 
         self._build_table(content)
@@ -206,32 +208,13 @@ class App(ctk.CTk):
                                         width=190, height=42, state="disabled")
         self.btn_rename.pack(side="right", padx=12, pady=12)
 
-    def _configure_table_columns(self, frame):
-        sizes = (36, 100, 80, 65, 40, 120, 58)
-        weights = (0, 3, 2, 1, 1, 4, 1)
-        for col, (size, weight) in enumerate(zip(sizes, weights)):
-            frame.grid_columnconfigure(col, minsize=size, weight=weight)
-
     def _build_table(self, parent):
-        # Column headers
-        col_frame = ctk.CTkFrame(parent, fg_color="#E2E8F0", corner_radius=7, height=38)
-        col_frame.grid(row=1, column=0, sticky="ew", padx=10, pady=(6, 4))
-        col_frame.grid_propagate(False)
-        self._configure_table_columns(col_frame)
-        headers = ("STT", "TÊN FILE GỐC", "LÝ TRÌNH", "NGÀY", "LÀN", "TÊN MỚI", "TRẠNG THÁI")
-        for col, title in enumerate(headers):
-            ctk.CTkLabel(col_frame, text=title,
-                         font=ctk.CTkFont(size=9, weight="bold"),
-                         text_color="#475569", anchor="w" if col in (1, 5) else "center"
-                         ).grid(row=0, column=col, sticky="ew", padx=5, pady=9)
-
-        self.scroll_frame = ctk.CTkScrollableFrame(parent, fg_color="#F8FAFC", corner_radius=8)
-        self.scroll_frame.grid(row=2, column=0, sticky="nsew", padx=10)
-        self.scroll_frame.grid_columnconfigure(0, weight=1)
+        self.table = AdaptiveTable(parent)
+        self.table.grid(row=1, column=0, rowspan=2, sticky="nsew", padx=10, pady=(6, 0))
+        self.scroll_frame = self.table.body
 
     def _clear_table(self):
-        for w in self.scroll_frame.winfo_children():
-            w.destroy()
+        self.table.clear()
         self.rows = []
 
     # ──────────────────────────────────────
@@ -269,17 +252,23 @@ class App(ctk.CTk):
         self.btn_scan.configure(state="disabled")
         self.btn_rename.configure(state="disabled")
         self.processing = True
+        self.scan_started = time.perf_counter()
         self.status_var.set(f"Đang quét {len(files)} ảnh...")
         threading.Thread(target=self._scan_worker, args=(files,), daemon=True).start()
 
     def _scan_worker(self, files):
         total = len(files)
+        session = OCRSession()
         for i, img_path in enumerate(files):
             self.after(0, self.status_var.set,
                        f"Đang OCR ảnh {i+1}/{total}: {os.path.basename(img_path)}")
             self.after(0, self.progress.set, i / total)
 
-            info = extract_all(img_path, ABBREVIATIONS)
+            info = extract_all(img_path, ABBREVIATIONS, session=session)
+            elapsed = time.perf_counter() - self.scan_started
+            self.after(0, self.status_var.set,
+                       f"Đã quét {i+1}/{total} ảnh | {elapsed:.1f} giây | "
+                       f"TB {elapsed / (i+1):.2f} giây/ảnh")
             ext = os.path.splitext(img_path)[1].lower()
             new_name = build_new_filename(info["chainage"], info["date"], info["lane_abbr"], ext)
 
@@ -292,6 +281,9 @@ class App(ctk.CTk):
                 "ext":        ext,
                 "new_name":   new_name or "",
                 "status":     "ok" if new_name else "warn",
+                "ocr_lines":  info["lines"],
+                "review_reason": info.get("review_reason") or info.get("error"),
+                "candidates": info.get("chainage_candidates", []),
                 "var_chainage":  None,
                 "var_new_name":  None,
             }
@@ -303,16 +295,13 @@ class App(ctk.CTk):
     def _add_row(self, idx, data):
         bg = BG_CARD if idx % 2 == 0 else BG_ROW_ALT
         row = ctk.CTkFrame(self.scroll_frame, fg_color=bg, corner_radius=7, height=44)
-        row.grid(row=idx, column=0, sticky="ew", pady=2, padx=2)
+        row.grid(row=idx, column=0, sticky="ew", pady=2)
         row.grid_propagate(False)
-        self._configure_table_columns(row)
-
-        ext = data["ext"]
 
         # --- STT ---
-        ctk.CTkLabel(row, text=str(idx+1),
+        index_label = ctk.CTkLabel(row, text=str(idx+1),
                      text_color=HINT, font=ctk.CTkFont(size=10)
-                     ).grid(row=0, column=0, sticky="ew", padx=4)
+                     )
 
         # --- Ten file (click de mo anh) ---
         name_lbl = ctk.CTkLabel(row, text=data["old_name"], anchor="w",
@@ -338,15 +327,15 @@ class App(ctk.CTk):
         # --- Ngay (hien thi) ---
         date_text = data["date"] if data["date"] else "❌"
         date_color = "#94A3B8" if data["date"] else DANGER
-        ctk.CTkLabel(row, text=date_text,
+        date_label = ctk.CTkLabel(row, text=date_text,
                      text_color=date_color,
-                     font=ctk.CTkFont(size=10)).grid(row=0, column=3, sticky="ew", padx=4)
+                     font=ctk.CTkFont(size=10))
 
         # --- Lan (hien thi) ---
         lane_text = data["lane"] if data["lane"] else "—"
-        ctk.CTkLabel(row, text=lane_text,
+        lane_label = ctk.CTkLabel(row, text=lane_text,
                      text_color="#7C3AED",
-                     font=ctk.CTkFont(size=10)).grid(row=0, column=4, sticky="ew", padx=4)
+                     font=ctk.CTkFont(size=10))
 
         # --- Ten moi (tu dong cap nhat khi ly trinh thay doi) ---
         var_new = tk.StringVar(value=data["new_name"])
@@ -367,11 +356,27 @@ class App(ctk.CTk):
 
         # --- Ket qua ---
         status_color = SUCCESS if data["status"] == "ok" else WARNING
-        status_text = "Sẵn sàng" if data["status"] == "ok" else "Nhập LT"
-        ctk.CTkLabel(row, text=status_text,
+        status_text = "Có kết quả" if data["status"] == "ok" else "Kiểm tra"
+        status_label = ctk.CTkLabel(row, text=status_text, cursor="hand2",
                      text_color=status_color,
-                     font=ctk.CTkFont(size=9, weight="bold")
-                     ).grid(row=0, column=6, sticky="ew", padx=4)
+                     font=ctk.CTkFont(size=9, weight="bold"))
+        status_label.grid(row=0, column=6, sticky="ew", padx=4)
+        status_label.bind("<Button-1>", lambda event, d=data: self._show_ocr_details(d))
+        self.table.add_row(
+            row, [index_label, name_lbl, entry_ch, date_label, lane_label, entry_new, status_label],
+            [lambda: str(idx + 1), lambda: data["old_name"], var_ch.get,
+             lambda: date_text, lambda: lane_text, var_new.get, lambda: status_text],
+        )
+        var_new.trace_add("write", lambda *_: self.table.schedule_layout())
+
+    def _show_ocr_details(self, data):
+        reason = data.get("review_reason") or "Đã nhận được lý trình. Có thể mở ảnh để đối chiếu."
+        candidates = ", ".join(data.get("candidates", [])) or "Không có"
+        raw = "\n".join(data.get("ocr_lines", [])) or "Không đọc được chữ."
+        messagebox.showinfo("Chi tiết OCR",
+                            f"{data['old_name']}\n\n{reason}\n\n"
+                            f"Các kết quả đọc được: {candidates}\n\nChữ gốc OCR:\n{raw}",
+                            parent=self)
 
     # ─── Helper: tinh ten file theo format hien tai ────────────────
     def _compute_name(self, data, var_new, entry_ch=None):
@@ -427,6 +432,7 @@ class App(ctk.CTk):
     def _scan_done(self, total):
         self.processing = False
         self.progress.set(1)
+        elapsed = time.perf_counter() - self.scan_started
 
         # Ap dung format dang chon (date/lane checkbox) cho toan bo bang
         self._rebuild_names()
@@ -437,7 +443,8 @@ class App(ctk.CTk):
         self.status_var.set(
             f"✅ Quét xong {total} ảnh  |  "
             f"{ok_count} sẵn sàng  |  "
-            f"{need_input} cần nhập lý trình thủ công"
+            f"{need_input} cần kiểm tra | {elapsed:.1f} giây "
+            f"({elapsed / max(total, 1):.2f} giây/ảnh)"
         )
         self.lbl_count.configure(
             text=f"🟢 {ok_count} sẵn sàng đổi tên    🟡 {need_input} cần nhập lý trình thủ công",

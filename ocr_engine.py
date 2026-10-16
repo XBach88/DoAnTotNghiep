@@ -38,7 +38,10 @@ _fix_torchvision_import()
 # ─────────────────────────────────────────────────────────────────────────────
 
 import re
-from PIL import Image
+import unicodedata
+from difflib import SequenceMatcher
+from datetime import datetime
+from PIL import Image, ImageOps
 
 # Mapping thang
 MONTH_MAP = {
@@ -61,6 +64,121 @@ MONTH_MAP = {
 }
 
 _reader = None
+
+
+class OCRLines(list):
+    """Text retained for date/lane extraction, with an explicit Km decision."""
+
+    def __init__(self, lines=(), chainage=None, candidates=(), reason=None):
+        super().__init__(lines)
+        self.chainage = chainage
+        self.candidates = sorted(set(candidates))
+        self.reason = reason
+
+
+class OCRSession:
+    """Reuse verified text locations within one scan, never previous values."""
+
+    def __init__(self):
+        self.size = None
+        self.boxes = None
+        self.layout_hits = 0
+        self.layout_misses = {}
+
+    def learn(self, img, items, offset, km_item):
+        date_items = [item for item in items if extract_date([item[1]])]
+        lane_items = [item for item in items if re.search(r'(?i)\bl[a-z]{1,4}\s*\d', _fold_text(item[1]))]
+        if len(date_items) != 1:
+            return
+        if len(lane_items) != 1:
+            # A detector may split "Lan 1" and "trai tuyen" into separate
+            # boxes. Locate the aligned row immediately above Km, then merge
+            # its pieces; the next photo must still pass the text checks.
+            km_box = km_item[0]
+            ky = sum(p[1] for p in km_box) / 4
+            kh = max(p[1] for p in km_box)-min(p[1] for p in km_box)
+            kr = max(p[0] for p in km_box)
+            above = [item for item in items
+                     if .5*kh < ky-sum(p[1] for p in item[0])/4 < 2.5*kh
+                     and abs(max(p[0] for p in item[0])-kr) < img.width*.12]
+            if not above:
+                return
+            anchor = max(above, key=lambda item: sum(p[1] for p in item[0])/4)
+            ay = sum(p[1] for p in anchor[0])/4
+            pieces = [item for item in items
+                      if abs(sum(p[1] for p in item[0])/4-ay) < kh*.4
+                      and min(p[0] for p in item[0]) > kr-img.width*.65]
+            points = [p for item in pieces for p in item[0]]
+            if not points:
+                return
+            left, right = min(p[0] for p in points), max(p[0] for p in points)
+            top, bottom = min(p[1] for p in points), max(p[1] for p in points)
+            lane_items = [([[left, top], [right, top], [right, bottom], [left, bottom]], '', 0)]
+        ox, oy = offset
+        rectangles = []
+        for item in (date_items[0], lane_items[0], km_item):
+            box = item[0]
+            x0, x1 = min(p[0] for p in box), max(p[0] for p in box)
+            y0, y1 = min(p[1] for p in box), max(p[1] for p in box)
+            height = y1-y0
+            # Right-aligned overlays: reserve room for an extra kilometre digit.
+            left = x0 - (height * .8 if item is km_item else height * .15)
+            rectangles.append([max(0, int(left+ox)), min(img.width, int(x1+ox+2)),
+                               max(0, int(y0+oy)), min(img.height, int(y1+oy))])
+        # The three fields must belong to one compact, aligned overlay.
+        right_edges = [rect[1] for rect in rectangles]
+        if max(right_edges)-min(right_edges) > img.width*.12:
+            return
+        self.size, self.boxes = img.size, rectangles
+
+    def read(self, img):
+        def miss(reason):
+            self.layout_misses[reason] = self.layout_misses.get(reason, 0) + 1
+            return None
+
+        if self.boxes is None or img.size != self.size:
+            return miss('no_layout')
+        import numpy as np
+        gray = np.array(img.convert('L'))
+        items = get_reader().recognize(gray, horizontal_list=self.boxes[:2],
+                                       free_list=[], detail=1)
+        if len(items) != 2:
+            return miss('box_count')
+        date, lane = items
+        # An OCR error in the lane digit does not imply that the layout moved.
+        if not extract_date([date[1]]) or not re.search(r'(?i)\bl[a-z]{1,4}\b', _fold_text(lane[1])):
+            return miss('anchors')
+        if extract_lane([lane[1]], {})[0] is None:
+            x0, x1, y0, y1 = self.boxes[1]
+            trim = max(1, (y1-y0)//12)
+            reread = get_reader().recognize(
+                gray, horizontal_list=[[x0,x1,y0+trim,y1-trim]], free_list=[],
+                detail=1, decoder='beamsearch', blocklist='|$[]{}',
+            )
+            if reread and extract_lane([reread[0][1]], {})[0] is not None:
+                lane = reread[0]
+
+        # Fit the current glyphs within the learned row, not the surrounding
+        # background. The cache contains coordinates only, never field values.
+        x0, x1, y0, y1 = self.boxes[2]
+        margin = max(2, (y1-y0)//4)
+        region = img.crop((max(0,x0-margin), max(0,y0-margin),
+                           min(img.width,x1+margin), min(img.height,y1+margin)))
+        detected = [item for item in _read_region(region) if _looks_like_chainage(item[1])]
+        if not detected or len(detected) > 2:
+            return miss('km_position')
+        accepted, alternatives = set(), set()
+        for item in detected:
+            value, guesses = _verify_chainage(region, item)
+            alternatives.update(guesses)
+            if value:
+                accepted.add(value)
+        value = next(iter(accepted)) if len(accepted) == 1 else None
+        self.layout_hits += 1
+        lines = [date[1], lane[1]] + [item[1] for item in detected]
+        return OCRLines(lines, value, alternatives,
+                        None if value else 'Dòng lý trình chưa đủ rõ; cần đối chiếu ảnh.')
+
 
 def get_reader():
     global _reader
@@ -89,102 +207,153 @@ def crop_region(image_path, region="bottom", width_pct=1.0, height_pct=0.25):
         return img.crop((left, 0, w, bottom))
 
 
-def _ocr_image(img):
-    """Chay EasyOCR tren doi tuong Image. Tra ve list (y_pos, text, conf)."""
+def _read_region(img):
+    """Locate text at a capped resolution; recognize using original pixels."""
     import numpy as np
-    reader = get_reader()
-    # EasyOCR can numpy array, khong nhan PIL Image truc tiep
-    img_np = np.array(img.convert("RGB"))
-    results = reader.readtext(image=img_np, detail=1, paragraph=False,
-                              width_ths=0.7, height_ths=0.5)
-    # Sap xep theo vi tri Y tu tren xuong
-    results.sort(key=lambda r: r[0][0][1])
-    return [(r[0][0][1], r[1].strip(), r[2]) for r in results if r[2] > 0.05]
+    results = get_reader().readtext(
+        np.array(img.convert("RGB")), detail=1, paragraph=False,
+        width_ths=0.7, height_ths=0.5, canvas_size=640,
+    )
+    return sorted(results, key=lambda item: (min(p[1] for p in item[0]), min(p[0] for p in item[0])))
 
 
-def run_ocr(image_path):
-    """
-    Tu dong thu nhieu vung crop, gop ket qua.
-    Tra ve danh sach cac dong text nhan dien duoc.
-    """
-    all_lines = []
-    seen = set()
+def _ocr_image(img, allowlist=None):
+    """Compatibility helper for the diagnostic scripts."""
+    import numpy as np
+    if allowlist is None:
+        results = _read_region(img)
+    else:
+        results = get_reader().readtext(np.array(img.convert("RGB")), detail=1,
+                                        allowlist=allowlist, canvas_size=640)
+    return [(min(p[1] for p in box), text.strip(), float(conf))
+            for box, text, conf in results if text.strip()]
 
-    def _collect(items):
-        added = 0
-        for _, text, conf in items:
-            if text and text not in seen:
-                seen.add(text)
-                all_lines.append(text)
-                added += 1
-        return added
 
-    # --- Thu vung TREN (full width, 35%) ---
-    # Mot so app dat text o tren (ung dung chup anh he thong)
-    crop_top = crop_region(image_path, region="top_right", width_pct=1.0, height_pct=0.35)
-    _collect(_ocr_image(crop_top))
+def _looks_like_chainage(text):
+    # Do not reinterpret years, addresses or vehicle plates as kilometre values.
+    return bool(_chainage_candidates([text])) or bool(re.search(
+        r"(?i)(?<!\w)[ky][a-z]{0,3}\s*\d.{2,}", text
+    ))
 
-    # --- Thu vung DUOI (full width, 35%) ---
-    # Mot so app dat text o duoi (Google Camera, Timestamp)
-    crop_bot = crop_region(image_path, region="bottom", width_pct=1.0, height_pct=0.35)
-    _collect(_ocr_image(crop_bot))
 
-    # Neu van it hon 2 dong co ich, OCR toan bo anh
-    if len(all_lines) < 2:
-        img = Image.open(image_path)
-        _collect(_ocr_image(img))
+def _verify_chainage(img, item):
+    """Separate bright overlay strokes from shadows without forcing digits."""
+    import numpy as np
+    box, original_text, original_conf = item
+    x0, y0 = min(p[0] for p in box), min(p[1] for p in box)
+    x1, y1 = max(p[0] for p in box), max(p[1] for p in box)
+    height = y1 - y0
+    observations = []
 
-    return all_lines
+    def collect(text, confidence):
+        values = _chainage_candidates([text])
+        if len(values) == 1:
+            observations.append((next(iter(values)), float(confidence)))
+
+    collect(original_text, original_conf)
+    # Detector boxes include padding above/below the line. Remove a small part
+    # of that padding, keeping the full horizontal extent and all thin digits.
+    trim = round(height * .1)
+    rect = (max(0, int(x0)), max(0, int(y0 + trim)),
+            min(img.width, int(x1)), min(img.height, int(y1 - trim)))
+    if rect[2] <= rect[0] or rect[3] <= rect[1]:
+        return None, {value for value, _ in observations}
+    gray = np.array(img.crop(rect).convert('L'))
+    # Two thresholds retain white lettering at different brightness levels.
+    # The original grayscale remains a fallback for other text colours.
+    variants = [np.where(gray > threshold, 0, 255).astype(np.uint8)
+                for threshold in (230, 210)] + [gray]
+    for pixels in variants:
+        readings = get_reader().recognize(
+            pixels, detail=1, decoder="greedy", paragraph=False,
+            allowlist="KkMmNnRr0123456789+ ",
+        )
+        for _, text, confidence in readings:
+            collect(text, confidence)
+        values = {value for value, _ in observations}
+        if (len(values) == 1 and len(observations) >= 2
+                and sum(conf >= .8 for _, conf in observations) >= 2):
+            return next(iter(values)), values
+
+    if not observations:
+        return None, set()
+    values = {value for value, _ in observations}
+    best = {value: max(conf for v, conf in observations if v == value) for value in values}
+    winner = max(best, key=best.get)
+    support = sum(v == winner and conf >= .5 for v, conf in observations)
+    runner_up = max((conf for v, conf in best.items() if v != winner), default=0)
+    # Agreement and confidence are evidence, not a guarantee of correctness.
+    accepted = (support >= 2 and best[winner] >= .75 and runner_up < .7
+                or best[winner] >= .85 and best[winner] - runner_up >= .25)
+    return (winner if accepted else None), values
+
+
+def run_ocr(image_path, session=None):
+    """Read date, lane and chainage together; validate only the detected Km box."""
+    lines = []
+    candidates = set()
+    with Image.open(image_path) as source:
+        img = ImageOps.exif_transpose(source).convert("RGB")
+    if session is not None:
+        cached = session.read(img)
+        if cached is not None:
+            return cached
+    # Search the common upper-right overlay first at native text resolution.
+    # A single whole-image fallback covers left, centre and bottom layouts.
+    left = int(img.width * .42)
+    regions = [
+        (img.crop((left, 0, img.width, int(img.height * .40))), (left, 0)),
+        (img, (0, 0)),
+    ]
+    for region, offset in regions:
+        items = _read_region(region)
+        lines.extend(text.strip() for _, text, _ in items if text.strip())
+        km_items = [item for item in items if _looks_like_chainage(item[1])]
+        # Too many matches are ambiguous; do not spend unbounded time retrying.
+        if len(km_items) > 3:
+            return OCRLines(lines, reason="Nhiều vùng số cần kiểm tra.")
+        accepted = set()
+        for item in km_items:
+            value, alternatives = _verify_chainage(region, item)
+            candidates.update(alternatives)
+            if value:
+                accepted.add(value)
+                if session is not None and len(km_items) == 1:
+                    session.learn(img, items, offset, item)
+        if len(accepted) == 1:
+            return OCRLines(lines, next(iter(accepted)), candidates)
+        if km_items:
+            return OCRLines(lines, candidates=candidates,
+                            reason="Các lần đọc lý trình chưa thống nhất hoặc chưa đủ rõ.")
+    return OCRLines(lines, candidates=candidates, reason="Không tìm thấy dòng lý trình rõ.")
+
+
+def _chainage_candidates(lines):
+    """Read explicit kilometre + metre pairs; never invent/delete digits."""
+    pattern = re.compile(
+        r"(?<![\w+])(?P<prefix>[kKyY][a-zA-Z]{0,3}\s*)?"
+        r"(?P<km>[0-9OoIl|]{1,4})\s*\+\s*(?P<metres>[0-9OoIl|]{2,3})(?![\w+])"
+    )
+    candidates = set()
+    translation = str.maketrans({"O": "0", "o": "0", "I": "1", "l": "1", "|": "1"})
+    for line in lines:
+        line = re.sub(r"\+{2,}", "+", line.replace("＋", "+")).strip()
+        for match in pattern.finditer(line):
+            # A bare number is acceptable only when it is the entire text box.
+            if not match["prefix"] and match.group(0).strip() != line:
+                continue
+            km = int(match["km"].translate(translation))
+            metres = int(match["metres"].translate(translation))
+            candidates.add(f"km{km}+{metres:03d}")
+    return candidates
 
 
 def extract_chainage(lines):
-    """
-    Tim ly trinh voi nhieu muc do uu tien.
-    Xu ly cac loi OCR pho bien:
-    - 'Kn/Krn/Krr/Krf' thay vi 'km'
-    - '++' thay vi '+'
-    - '+' bi OCR doc sai thanh '4' hoac '5' (vd: Km485950 -> km48+950)
-    - So du thua o truoc (vd: Kn4549++300 -> km549+300)
-    - Offset chi co 2 chu so -> pad them 0 phia truoc
-    """
-    # Buoc 1: Chuan hoa lines - thay '++' bang '+'
-    lines_norm = [re.sub(r'\+{2,}', '+', line) for line in lines]
-
-    # Pattern co dau '+' that su (sau normalization)
-    p_strict    = re.compile(r'[Kk][Mm]\s*(\d{1,4})[+](\d{2,4})', re.IGNORECASE)
-    p_fuzzy     = re.compile(r'[Kk][a-zA-Z]{1,3}\s*(\d{1,4})[+](\d{2,4})')
-    p_num_only  = re.compile(r'(\d{1,3})[+](\d{2,4})')  # khong can prefix
-
-    # Pattern khi '+' bi OCR doc sai thanh chu so '4' hoac '5'
-    # VD: Km485950 -> Km + 48 + [5] + 950 -> km48+950
-    # VD: Krn5494500 -> Krn + 549 + [4] + 500 -> km549+500
-    p_miss_plus = re.compile(r'[Kk][a-zA-Z]{0,3}\s*(\d{1,3})[45](\d{3})')
-
-    def clean_result(km_str, m_str):
-        """Lam sach: bo chu so OCR thua, pad offset."""
-        km = km_str.lstrip('0') or '0'
-        # Neu km co 4 chu so (them artifact OCR), bo chu so dau
-        if len(km) == 4:
-            km = km[1:]
-        # Neu offset chi 2 chu so, them 0 o truoc cho du 3 chu so
-        if len(m_str) == 2:
-            m_str = '0' + m_str
-        return f'km{km}+{m_str}'
-
-    # Uu tien: strict > fuzzy > miss_plus > num_only
-    for pattern in [p_strict, p_fuzzy, p_miss_plus, p_num_only]:
-        # Thu tung dong truoc
-        for line in lines_norm:
-            m = pattern.search(line)
-            if m:
-                return clean_result(m.group(1), m.group(2))
-        # Thu toan bo text gop lai
-        full = ' '.join(lines_norm)
-        m = pattern.search(full)
-        if m:
-            return clean_result(m.group(1), m.group(2))
-
-    return None
+    """Return one unambiguous result, including the image-level verification."""
+    if isinstance(lines, OCRLines):
+        return lines.chainage
+    candidates = _chainage_candidates(lines)
+    return next(iter(candidates)) if len(candidates) == 1 else None
 
 
 def extract_date(lines):
@@ -226,6 +395,25 @@ def extract_date(lines):
     return None
 
 
+def extract_exif_date(image_path):
+    """Lay ngay chup tu metadata khi co, tin cay hon OCR timestamp."""
+    try:
+        with Image.open(image_path) as img:
+            exif = img.getexif()
+            # 36867: DateTimeOriginal, 36868: DateTimeDigitized, 306: DateTime
+            for tag in (36867, 36868, 306):
+                value = exif.get(tag)
+                if not value:
+                    continue
+                try:
+                    return datetime.strptime(str(value).strip(), "%Y:%m:%d %H:%M:%S").strftime("%d-%m-%Y")
+                except ValueError:
+                    continue
+    except (OSError, ValueError):
+        pass
+    return None
+
+
 def _normalize_lane(text):
     """Chuan hoa text lan duong: thay dau cham/gach bang khoang trang, strip."""
     # OCR doi khi doc dau cham thay khoang trang: "lan 1.trai tuyen" -> "lan 1 trai tuyen"
@@ -234,34 +422,63 @@ def _normalize_lane(text):
     return normalized
 
 
-def _lookup_abbreviation(lane_text, abbreviations):
+def _fold_text(text):
+    """Bo dau de so sanh ben vung hon voi ket qua OCR tieng Viet."""
+    text = unicodedata.normalize("NFD", text.lower())
+    return "".join(ch for ch in text if unicodedata.category(ch) != "Mn").replace("đ", "d")
+
+
+def _has_fuzzy_word(text, target, cutoff=0.64):
+    words = re.findall(r"[a-z]+", _fold_text(text))
+    return any(SequenceMatcher(None, word, target).ratio() >= cutoff for word in words)
+
+
+_LANE_NUMBERED_ALIAS = re.compile(
+    r"(?<![\w+])(?:l(?:[àa]n)?\s*)?(?P<number>\d+)\s*"
+    r"(?P<side>pt|tt|ph[ảa]i\s*tuy[ếe]n|tr[áa]i\s*tuy[ếe]n)(?!\w)",
+    re.IGNORECASE,
+)
+_LANE_DIRECTION = re.compile(
+    r"(?<!\w)(?:ph[ảa]i|tr[áa]i)\s*tuy[ếe]n(?!\w)", re.IGNORECASE,
+)
+
+
+def _canonical_lane_alias(text):
+    """Expand explicit aliases without guessing a missing lane number."""
+    match = _LANE_NUMBERED_ALIAS.fullmatch(text)
+    if match:
+        side = _fold_text(match['side'])
+        return f"L{match['number']}{'PT' if side.startswith('p') else 'TT'}"
+    folded = re.sub(r'\s+', '', _fold_text(text))
+    if folded in ('pt', 'phaituyen'):
+        return 'PT'
+    if folded in ('tt', 'traituyen'):
+        return 'TT'
+    return None
+
+
+def _lookup_abbreviation(lane_text, abbreviations, context_text=""):
     norm = _normalize_lane(lane_text)
-    lane_lower = norm.lower()
 
-    # So sanh truc tiep sau normalize
+    # So sanh truc tiep sau normalize; bo dau de mot bang viet tat khong
+    # can liet ke rieng ca hai cach go co dau/khong dau.
     for key, value in abbreviations.items():
         if key.startswith("_"):
             continue
-        if _normalize_lane(key).lower() == lane_lower:
+        if _fold_text(_normalize_lane(key)) == _fold_text(norm):
             return value
 
-    # So sanh mo (co chua)
-    for key, value in abbreviations.items():
-        if key.startswith("_"):
-            continue
-        k = _normalize_lane(key).lower()
-        if k in lane_lower or lane_lower in k:
-            return value
+    alias = _canonical_lane_alias(norm)
+    if alias:
+        return alias
 
     # Tu tao viet tat: "lan 1 trai tuyen" -> L1TT
     digits = re.findall(r"\d+", lane_text)
-    words = re.findall(r"[a-zA-Z\u00C0-\u024F]+", norm)
     if digits:
         abbr = "L" + "".join(digits)
         direction_map = {
             "trai": "T", "trái": "T", "left": "L",
             "phai": "P", "phải": "P", "right": "R",
-            "tuyen": "T", "tuyến": "T",
         }
         # Kiem tra tung tu va ca substring (xu ly OCR sai nhu 'utrái', 'tLỰéc')
         full_norm_lower = norm.lower()
@@ -269,11 +486,16 @@ def _lookup_abbreviation(lane_text, abbreviations):
             if direction_key in full_norm_lower:
                 abbr += direction_val
                 break  # Chi lay huong chinh (trai hoac phai), khong lap
-        # Them 'T' cho 'tuyen' neu chua co
-        for tuyen_key in ["tuyen", "tuyến", "tuyé", "tuye"]:
-            if tuyen_key in full_norm_lower and not abbr.endswith("T"):
+        # Xu ly sai mot nguyen am co dau ("trai" -> "trei") va truong hop
+        # "tuyen" bi EasyOCR tach thanh dong lien ke.
+        fuzzy_source = f"{norm} {context_text}"
+        if abbr == "L" + "".join(digits):
+            if _has_fuzzy_word(fuzzy_source, "trai"):
                 abbr += "T"
-                break
+            elif _has_fuzzy_word(fuzzy_source, "phai"):
+                abbr += "P"
+        if _has_fuzzy_word(fuzzy_source, "tuyen"):
+            abbr += "T"
         return abbr
     return "LX"
 
@@ -299,25 +521,52 @@ def extract_lane(lines, abbreviations):
         raw = line[m_start:end].strip().rstrip("- .,")
         return raw
 
-    for line in lines:
+    for index, line in enumerate(lines):
+        # A vertical stroke is a common misreading of the lane number 1.
+        line = re.sub(r"(?i)(\bl[^\W\d_]{1,4}\s+)[|Il](?=\s|$)", r"\g<1>1", line)
+        context = " ".join(lines[max(0, index - 1): index + 2])
         # Thu pattern chinh xac truoc
         m = lane_exact.search(line)
         if m:
             raw = _extract_from_match(m.start(), line)
-            abbr = _lookup_abbreviation(raw, abbreviations)
+            abbr = _lookup_abbreviation(raw, abbreviations, context)
             return raw, abbr
 
         # Thu pattern mo (bat OCR sai)
         m = lane_fuzzy.search(line)
         if m:
             raw = _extract_from_match(m.start(), line)
-            abbr = _lookup_abbreviation(raw, abbreviations)
+            abbr = _lookup_abbreviation(raw, abbreviations, context)
             return raw, abbr
+
+        # Explicit short forms can appear on their own or before the Km field.
+        normalized = _normalize_lane(unicodedata.normalize('NFC', line))
+        m = _LANE_NUMBERED_ALIAS.search(normalized)
+        if m:
+            raw = m.group(0)
+            return raw, _lookup_abbreviation(raw, abbreviations)
+
+    # Prefer a numbered lane anywhere in the OCR output over a direction alone.
+    # Only complete words/standalone codes qualify, not fragments of addresses.
+    for line in lines:
+        normalized = _normalize_lane(unicodedata.normalize('NFC', line))
+        m = _LANE_DIRECTION.search(normalized)
+        if m:
+            raw = m.group(0)
+            return raw, _lookup_abbreviation(raw, abbreviations)
+        if normalized.lower() in ('pt', 'tt'):
+            return line.strip(), _lookup_abbreviation(normalized, abbreviations)
+        folded = _fold_text(normalized)
+        for key, value in abbreviations.items():
+            if not key.startswith('_') and folded in (
+                _fold_text(_normalize_lane(key)), _fold_text(_normalize_lane(value)),
+            ):
+                return line.strip(), value
 
     return None, None
 
 
-def extract_all(image_path, abbreviations):
+def extract_all(image_path, abbreviations, session=None):
     result = {
         "image_path": image_path,
         "lines": [],
@@ -326,12 +575,16 @@ def extract_all(image_path, abbreviations):
         "lane_raw": None,
         "lane_abbr": None,
         "error": None,
+        "review_reason": None,
+        "chainage_candidates": [],
     }
     try:
-        lines = run_ocr(image_path)
+        lines = run_ocr(image_path, session=session)
         result["lines"] = lines
         result["chainage"] = extract_chainage(lines)
-        result["date"] = extract_date(lines)
+        result["review_reason"] = lines.reason
+        result["chainage_candidates"] = lines.candidates
+        result["date"] = extract_exif_date(image_path) or extract_date(lines)
         result["lane_raw"], result["lane_abbr"] = extract_lane(lines, abbreviations)
     except Exception as e:
         result["error"] = str(e)
