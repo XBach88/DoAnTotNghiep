@@ -1,0 +1,2495 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Giải thích ChainageTag từ đầu: khái niệm, ví dụ từng bước, Python, OCR và bài tập có đáp án.">
+<title>Từ con số 0 đến làm chủ ChainageTag</title>
+<style>
+:root { --ink:#183047; --muted:#536778; --accent:#116c7c; --line:#dce5eb; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:28px; }
+body { margin:0; color:var(--ink); background:#edf2f6; font:17px/1.8 "Segoe UI",Arial,sans-serif; }
+a { color:#076c88; text-underline-offset:3px; }
+.shell { max-width:1500px; margin:0 auto; display:grid; grid-template-columns:310px minmax(0,1fr); }
+.sidebar { position:sticky; top:0; height:100vh; overflow:auto; padding:28px 20px; border-right:1px solid var(--line); background:#f8fafc; }
+.brand { color:var(--accent); font-size:14px; font-weight:800; letter-spacing:1.8px; }
+.sidebar p { font-size:14px; color:var(--muted); }
+.sidebar details { border-bottom:1px solid var(--line); padding:7px 0; }
+.sidebar summary { cursor:pointer; font-size:14px; line-height:1.6; font-weight:600; }
+.sidebar ul { list-style:none; padding:0 0 0 12px; margin:8px 0; }
+.sidebar li { margin:2px 0; }
+.sidebar a { display:block; padding:5px 8px; border-radius:7px; text-decoration:none; font-size:13px; line-height:1.55; color:#355269; }
+.sidebar a:hover,.sidebar a.active { background:#dceef1; color:#075565; }
+button { border:1px solid #b5ccd3; background:#fff; color:var(--accent); padding:9px 13px; border-radius:7px; cursor:pointer; font:600 14px "Segoe UI",sans-serif; }
+button:hover { background:#e5f2f4; }
+a:focus-visible,button:focus-visible,summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+main { min-width:0; background:#fff; padding:46px clamp(24px,4vw,70px) 80px; }
+h1,h2,h3 { line-height:1.35; color:#11334b; }
+h1 { font-size:clamp(30px,3.3vw,46px); letter-spacing:-1px; margin:0 0 22px; }
+h2 { font-size:29px; border-top:2px solid var(--line); padding-top:34px; margin-top:65px; }
+h3 { font-size:21px; margin-top:38px; }
+p { margin:16px 0; }
+li { margin:7px 0; }
+strong { color:#123c53; }
+pre { background:#102737; color:#e9f5fa; padding:20px; border-radius:10px; overflow:auto; font:14px/1.7 Consolas,"Courier New",monospace; }
+code { font-family:Consolas,"Courier New",monospace; font-size:.88em; background:#edf3f7; color:#185568; padding:2px 5px; border-radius:4px; overflow-wrap:anywhere; }
+pre code { color:inherit; background:none; padding:0; overflow-wrap:normal; }
+.table-wrap { overflow-x:auto; margin:22px 0; border:1px solid var(--line); border-radius:8px; }
+table { width:100%; border-collapse:collapse; font-size:15px; line-height:1.65; }
+th,td { text-align:left; vertical-align:top; padding:12px 14px; border-bottom:1px solid var(--line); }
+th { background:#e7f1f4; color:#16475a; }
+tr:last-child td { border-bottom:0; }
+tr:nth-child(even) td { background:#f7fafc; }
+footer { border-top:1px solid var(--line); margin-top:50px; padding-top:18px; color:var(--muted); font-size:13px; }
+#top-link { position:fixed; bottom:18px; right:20px; background:#116c7c; color:white; padding:9px 15px; border-radius:24px; text-decoration:none; font-size:14px; box-shadow:0 3px 16px #0002; }
+@media(max-width:1050px) { .shell { grid-template-columns:250px minmax(0,1fr); } .sidebar { padding:24px 12px; } main { padding:35px 25px; } }
+@media(max-width:760px) { .shell { display:block; } .sidebar { position:relative; height:auto; max-height:420px; border-bottom:1px solid var(--line); } main { padding:28px 20px 60px; } body { font-size:16px; } h2 { font-size:25px; } }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+@media print { @page { size:A4; margin:17mm; } body { background:white; font-size:10.5pt; line-height:1.55; } .shell { display:block; } .sidebar,#top-link { display:none; } main { padding:0; } h1 { font-size:25pt; } h2 { font-size:18pt; break-before:page; margin-top:0; padding-top:0; border:0; } h3 { font-size:13pt; } h1,h2,h3 { break-after:avoid; } pre { white-space:pre-wrap; overflow-wrap:anywhere; color:#132e41; background:#f2f5f7; font-size:9pt; border:1px solid #ddd; } table { font-size:9pt; } th,td { padding:6px; } tr { break-inside:avoid; } .table-wrap { overflow:visible; } a { color:inherit; } }
+</style>
+</head>
+<body id="dau-trang">
+<div class="shell">
+<aside class="sidebar" aria-label="Mục lục">
+<div class="brand">CHAINAGETAG · TỰ HỌC</div>
+<p>23 chương (0–22) · Ví dụ từng bước<br>Mở tên chương để chọn bài nhỏ.<br>Ctrl+F để tìm từ hoặc tên hàm.</p>
+<button type="button" onclick="window.print()">In / Lưu PDF</button>
+<p><strong>Mục lục</strong></p>
+<nav class="toc" aria-label="Chương và bài học"><details open><summary>0. Bắt đầu từ đâu khi chưa hiểu các khái niệm?</summary><ul><li><a href="#0-bat-au-tu-au-khi-chua-hieu-cac-khai-niem">Đầu chương</a></li><li><a href="#01-ung-bat-au-bang-viec-hoc-thuoc-ten-ham">0.1. Đừng bắt đầu bằng việc học thuộc tên hàm</a></li><li><a href="#02-bon-thu-nhin-giong-nhau-nhung-khac-nhau">0.2. Bốn thứ nhìn giống nhau nhưng khác nhau</a></li><li><a href="#03-hoc-moi-khai-niem-bang-nam-cau-hoi">0.3. Học mỗi khái niệm bằng năm câu hỏi</a></li></ul></details>
+<details><summary>1. Hiểu bài toán trước khi nhìn code</summary><ul><li><a href="#1-hieu-bai-toan-truoc-khi-nhin-code">Đầu chương</a></li><li><a href="#11-nguoi-dung-ang-gap-van-e-gi">1.1. Người dùng đang gặp vấn đề gì?</a></li><li><a href="#12-au-vao-xu-ly-au-ra">1.2. Đầu vào, xử lý, đầu ra</a></li><li><a href="#13-quy-tac-nghiep-vu-ang-co">1.3. Quy tắc nghiệp vụ đang có</a></li></ul></details>
+<details><summary>2. Những khái niệm máy tính cần biết từ đầu</summary><ul><li><a href="#2-nhung-khai-niem-may-tinh-can-biet-tu-au">Đầu chương</a></li><li><a href="#21-tep-thu-muc-uong-dan">2.1. Tệp, thư mục, đường dẫn</a></li><li><a href="#22-ma-nguon-python-thu-vien">2.2. Mã nguồn, Python, thư viện</a></li><li><a href="#23-ram-o-ia-cpu-gpu">2.3. RAM, ổ đĩa, CPU, GPU</a></li><li><a href="#24-terminal-va-moi-truong-python">2.4. Terminal và môi trường Python</a></li><li><a href="#25-ghep-cac-khai-niem-may-tinh-thanh-mot-tinh-huong">2.5. Ghép các khái niệm máy tính thành một tình huống</a></li><li><a href="#26-phan-biet-ngon-ngu-thu-vien-module-va-moi-truong">2.6. Phân biệt ngôn ngữ, thư viện, module và môi trường</a></li></ul></details>
+<details><summary>3. Bản đồ dự án: file nào làm gì?</summary><ul><li><a href="#3-ban-o-du-an-file-nao-lam-gi">Đầu chương</a></li></ul></details>
+<details><summary>4. Python căn bản qua chính dữ liệu của dự án</summary><ul><li><a href="#4-python-can-ban-qua-chinh-du-lieu-cua-du-an">Đầu chương</a></li><li><a href="#41-bien-va-kieu-du-lieu">4.1. Biến và kiểu dữ liệu</a></li><li><a href="#42-bon-kieu-chua-nhieu-gia-tri">4.2. Bốn kiểu chứa nhiều giá trị</a></li><li><a href="#43-ieu-kien-va-thut-le">4.3. Điều kiện và thụt lề</a></li><li><a href="#44-vong-lap-va-bien-em">4.4. Vòng lặp và biến đếm</a></li><li><a href="#45-ham-au-vao-thao-tac-au-ra">4.5. Hàm: đầu vào → thao tác → đầu ra</a></li><li><a href="#46-thao-tac-chuoi-thuong-gap">4.6. Thao tác chuỗi thường gặp</a></li><li><a href="#47-cu-phap-ngan-trong-code">4.7. Cú pháp ngắn trong code</a></li><li><a href="#48-import-ngoai-le-va-mo-tep">4.8. Import, ngoại lệ và mở tệp</a></li><li><a href="#49-lop-oi-tuong-self-va-ke-thua">4.9. Lớp, đối tượng, self và kế thừa</a></li><li><a href="#410-oc-mot-oan-python-that-cham-tung-dong-mot">4.10. Đọc một đoạn Python thật chậm, từng dòng một</a></li><li><a href="#411-bien-gia-tri-kieu-du-lieu-va-cau-truc-chua-du-lieu">4.11. Biến, giá trị, kiểu dữ liệu và cấu trúc chứa dữ liệu</a></li><li><a href="#412-ham-phuong-thuc-lop-va-oi-tuong-khac-nhau-o-au">4.12. Hàm, phương thức, lớp và đối tượng khác nhau ở đâu?</a></li><li><a href="#413-tham-so-oi-so-tra-ve-va-tac-ong-cua-ham">4.13. Tham số, đối số, trả về và tác động của hàm</a></li><li><a href="#414-ngoai-le-va-json-qua-mot-loi-cu-the">4.14. Ngoại lệ và JSON qua một lỗi cụ thể</a></li></ul></details>
+<details><summary>5. Khởi động chương trình: chuyện gì xảy ra trước khi thấy cửa sổ?</summary><ul><li><a href="#5-khoi-ong-chuong-trinh-chuyen-gi-xay-ra-truoc-khi-thay-cua-so">Đầu chương</a></li><li><a href="#51-uong-chay-tu-bieu-tuong-hoac-runbat">5.1. Đường chạy từ biểu tượng hoặc run.bat</a></li><li><a href="#52-iem-bat-au-o-mainpy">5.2. Điểm bắt đầu ở main.py</a></li><li><a href="#53-khi-nao-mo-hinh-ocr-uoc-nap">5.3. Khi nào mô hình OCR được nạp?</a></li></ul></details>
+<details><summary>6. Từ nút bấm đến một dòng kết quả</summary><ul><li><a href="#6-tu-nut-bam-en-mot-dong-ket-qua">Đầu chương</a></li><li><a href="#61-su-kien-va-callback">6.1. Sự kiện và callback</a></li><li><a href="#62-khi-chon-thu-muc">6.2. Khi chọn thư mục</a></li><li><a href="#63-khi-bam-quet">6.3. Khi bấm quét</a></li><li><a href="#64-vi-sao-can-luong-nen">6.4. Vì sao cần luồng nền?</a></li><li><a href="#65-worker-xu-ly-mot-anh-the-nao">6.5. Worker xử lý một ảnh thế nào?</a></li><li><a href="#66-sua-ly-trinh-va-sua-ten-moi-khac-nhau">6.6. Sửa lý trình và sửa tên mới khác nhau</a></li><li><a href="#67-dien-lai-su-kien-callback-va-luong-bang-mot-lan-bam-nut">6.7. Diễn lại sự kiện, callback và luồng bằng một lần bấm nút</a></li></ul></details>
+<details><summary>7. Ảnh số và OCR: hiểu đủ để giải thích thuật toán</summary><ul><li><a href="#7-anh-so-va-ocr-hieu-u-e-giai-thich-thuat-toan">Đầu chương</a></li><li><a href="#71-anh-la-mot-bang-iem-anh">7.1. Ảnh là một bảng điểm ảnh</a></li><li><a href="#72-exif-va-xoay-anh">7.2. EXIF và xoay ảnh</a></li><li><a href="#73-hai-viec-khac-nhau-trong-ocr">7.3. Hai việc khác nhau trong OCR</a></li><li><a href="#74-cac-lenh-ocr-thuc-su-uoc-dung">7.4. Các lệnh OCR thực sự được dùng</a></li><li><a href="#75-pixel-kenh-mau-mang-va-vung-cat-bang-so-nho">7.5. Pixel, kênh màu, mảng và vùng cắt bằng số nhỏ</a></li><li><a href="#76-ocr-mo-hinh-huan-luyen-va-suy-luan">7.6. OCR, mô hình, huấn luyện và suy luận</a></li><li><a href="#77-tien-xu-ly-va-hau-xu-ly-nam-truoc-hay-sau-chu">7.7. Tiền xử lý và hậu xử lý nằm trước hay sau chữ?</a></li></ul></details>
+<details><summary>8. Lần theo run_ocr và cache vị trí</summary><ul><li><a href="#8-lan-theo-run_ocr-va-cache-vi-tri">Đầu chương</a></li><li><a href="#81-uong-chay-khong-dung-uoc-cache">8.1. Đường chạy không dùng được cache</a></li><li><a href="#82-hai-loai-tai-su-dung-khac-nhau">8.2. Hai loại tái sử dụng khác nhau</a></li><li><a href="#83-learn-hoc-gi">8.3. learn học gì?</a></li><li><a href="#84-read-kiem-tra-the-nao">8.4. read kiểm tra thế nào?</a></li><li><a href="#85-cache-fallback-va-khoi-tao-khi-can-qua-hai-anh-lien-tiep">8.5. Cache, fallback và khởi tạo khi cần qua hai ảnh liên tiếp</a></li></ul></details>
+<details><summary>9. Regex và kiểm chứng lý trình</summary><ul><li><a href="#9-regex-va-kiem-chung-ly-trinh">Đầu chương</a></li><li><a href="#91-regex-la-gi">9.1. Regex là gì?</a></li><li><a href="#92-_chainage_candidates-chap-nhan-ieu-gi">9.2. _chainage_candidates chấp nhận điều gì?</a></li><li><a href="#93-vi-sao-co-_verify_chainage">9.3. Vì sao có _verify_chainage?</a></li><li><a href="#94-phep-nguong-anh-hoat-ong-ra-sao">9.4. Phép ngưỡng ảnh hoạt động ra sao?</a></li><li><a href="#95-ieu-kien-dung-som">9.5. Điều kiện dừng sớm</a></li><li><a href="#96-ieu-kien-quyet-inh-cuoi">9.6. Điều kiện quyết định cuối</a></li><li><a href="#97-ocrlines-giu-quyet-inh-cuoi">9.7. OCRLines giữ quyết định cuối</a></li><li><a href="#98-tu-oc-mot-regex-on-gian-truoc-khi-oc-mau-that">9.8. Tự đọc một regex đơn giản trước khi đọc mẫu thật</a></li><li><a href="#99-tinh-tay-candidate-observation-support-va-margin">9.9. Tính tay candidate, observation, support và margin</a></li></ul></details>
+<details><summary>10. Ngày, làn đường và tên ảnh</summary><ul><li><a href="#10-ngay-lan-uong-va-ten-anh">Đầu chương</a></li><li><a href="#101-ngay-lay-o-au">10.1. Ngày lấy ở đâu?</a></li><li><a href="#102-chuan-hoa-tieng-viet">10.2. Chuẩn hóa tiếng Việt</a></li><li><a href="#103-thu-tu-nhan-dang-lan">10.3. Thứ tự nhận dạng làn</a></li><li><a href="#104-so-khop-gan-ung-la-gi">10.4. So khớp gần đúng là gì?</a></li><li><a href="#105-tao-ten-bang-build_new_filename">10.5. Tạo tên bằng build_new_filename</a></li><li><a href="#106-chuan-hoa-tren-giao-dien-chua-giong-parser-ocr">10.6. Chuẩn hóa trên giao diện chưa giống parser OCR</a></li><li><a href="#107-phan-biet-metadata-chuan-hoa-va-tim-gan-ung">10.7. Phân biệt metadata, chuẩn hóa và tìm gần đúng</a></li></ul></details>
+<details><summary>11. Lưu tệp và xử lý trùng tên</summary><ul><li><a href="#11-luu-tep-va-xu-ly-trung-ten">Đầu chương</a></li><li><a href="#111-lay-danh-sach-anh">11.1. Lấy danh sách ảnh</a></li><li><a href="#112-thuat-toan-get_unique_path">11.2. Thuật toán get_unique_path</a></li><li><a href="#113-copy_to_folder-va-rename_file">11.3. copy_to_folder và rename_file</a></li><li><a href="#114-khi-bam-luu">11.4. Khi bấm lưu</a></li></ul></details>
+<details><summary>12. Giao diện và bảng tự co giãn</summary><ul><li><a href="#12-giao-dien-va-bang-tu-co-gian">Đầu chương</a></li><li><a href="#121-widget-va-bo-cuc">12.1. Widget và bố cục</a></li><li><a href="#122-vi-sao-co-adaptivetable">12.2. Vì sao có AdaptiveTable?</a></li><li><a href="#123-fit_columns-chia-chieu-rong">12.3. fit_columns chia chiều rộng</a></li><li><a href="#124-rut-gon-ten-bang-tim-kiem-nhi-phan">12.4. Rút gọn tên bằng tìm kiếm nhị phân</a></li><li><a href="#125-tri-hoan-cap-nhat-va-cache-o-rong">12.5. Trì hoãn cập nhật và cache độ rộng</a></li><li><a href="#126-hieu-thuat-toan-giao-dien-bang-vi-du-nho">12.6. Hiểu thuật toán giao diện bằng ví dụ nhỏ</a></li></ul></details>
+<details><summary>13. Tập “chạy code bằng mồm” từng bước</summary><ul><li><a href="#13-tap-chay-code-bang-mom-tung-buoc">Đầu chương</a></li><li><a href="#131-cong-thuc-tra-loi-mot-ham-bat-ky">13.1. Công thức trả lời một hàm bất kỳ</a></li><li><a href="#132-tinh-huong-a-nhan-dang-ro-mot-anh">13.2. Tình huống A — nhận dạng rõ một ảnh</a></li><li><a href="#133-tinh-huong-b-hai-so-mau-thuan">13.3. Tình huống B — hai số mâu thuẫn</a></li><li><a href="#134-tinh-huong-c-nhap-tay-va-tat-ngay">13.4. Tình huống C — nhập tay và tắt ngày</a></li><li><a href="#135-tinh-huong-d-ten-ich-trung-hai-lan">13.5. Tình huống D — tên đích trùng hai lần</a></li><li><a href="#136-tinh-huong-e-anh-bi-hong">13.6. Tình huống E — ảnh bị hỏng</a></li><li><a href="#137-tinh-huong-f-cache-co-va-khong-co">13.7. Tình huống F — cache có và không có</a></li><li><a href="#138-tinh-huong-g-khong-thay-chu-ly-trinh">13.8. Tình huống G — không thấy chữ lý trình</a></li></ul></details>
+<details><summary>14. Thực hành trên máy từ số 0</summary><ul><li><a href="#14-thuc-hanh-tren-may-tu-so-0">Đầu chương</a></li><li><a href="#141-chuan-bi-noi-tap">14.1. Chuẩn bị nơi tập</a></li><li><a href="#142-kiem-tra-va-mo-ung-dung">14.2. Kiểm tra và mở ứng dụng</a></li><li><a href="#143-bai-1-tu-ghep-ten-khong-dung-ocr">14.3. Bài 1 — tự ghép tên, không dùng OCR</a></li><li><a href="#144-bai-2-tu-viet-ham-co-kiem-tra">14.4. Bài 2 — tự viết hàm có kiểm tra</a></li><li><a href="#145-bai-3-dung-parser-that-chua-nap-mo-hinh-ocr">14.5. Bài 3 — dùng parser thật, chưa nạp mô hình OCR</a></li><li><a href="#146-bai-4-tu-viet-tranh-trung-ten">14.6. Bài 4 — tự viết tránh trùng tên</a></li><li><a href="#147-bai-5-them-cau-hinh-nghiep-vu">14.7. Bài 5 — thêm cấu hình nghiệp vụ</a></li><li><a href="#148-bai-6-them-kiem-tra-ngay-hop-le-trong-ban-tap">14.8. Bài 6 — thêm kiểm tra ngày hợp lệ trong bản tập</a></li><li><a href="#149-bai-7-tu-dung-lai-phien-ban-nho">14.9. Bài 7 — tự dựng lại phiên bản nhỏ</a></li></ul></details>
+<details><summary>15. Đọc lỗi, kiểm thử và sửa có kiểm soát</summary><ul><li><a href="#15-oc-loi-kiem-thu-va-sua-co-kiem-soat">Đầu chương</a></li><li><a href="#151-ba-loai-loi">15.1. Ba loại lỗi</a></li><li><a href="#152-bang-chan-oan-nhanh">15.2. Bảng chẩn đoán nhanh</a></li><li><a href="#153-chay-kiem-thu-hoi-quy">15.3. Chạy kiểm thử hồi quy</a></li><li><a href="#154-mock-la-gi-va-tai-sao-can">15.4. Mock là gì và tại sao cần?</a></li><li><a href="#155-cac-nhom-test-hien-co">15.5. Các nhóm test hiện có</a></li><li><a href="#156-quy-trinh-sua-mot-loi">15.6. Quy trình sửa một lỗi</a></li><li><a href="#157-test-mock-va-regression-qua-cung-mot-yeu-cau">15.7. Test, mock và regression qua cùng một yêu cầu</a></li></ul></details>
+<details><summary>16. Đánh giá OCR và đọc đúng số liệu</summary><ul><li><a href="#16-anh-gia-ocr-va-oc-ung-so-lieu">Đầu chương</a></li><li><a href="#161-ground-truth-va-benchmark">16.1. Ground truth và benchmark</a></li><li><a href="#162-so-lieu-a-luu-cua-bo-80-anh">16.2. Số liệu đã lưu của bộ 80 ảnh</a></li><li><a href="#163-bo-bo-sung-12-anh">16.3. Bộ bổ sung 12 ảnh</a></li><li><a href="#164-ieu-phai-noi-ro-khi-dung-so-lieu-e-bao-ve">16.4. Điều phải nói rõ khi dùng số liệu để bảo vệ</a></li><li><a href="#165-muon-o-lai-thi-lam-gi">16.5. Muốn đo lại thì làm gì?</a></li><li><a href="#166-tu-tinh-mot-bang-anh-gia-va-hieu-mau-so">16.6. Tự tính một bảng đánh giá và hiểu mẫu số</a></li></ul></details>
+<details><summary>17. Những giới hạn nên chủ động hiểu khi bảo vệ</summary><ul><li><a href="#17-nhung-gioi-han-nen-chu-ong-hieu-khi-bao-ve">Đầu chương</a></li><li><a href="#171-tach-ba-muc-a-co-chua-chat-e-xuat">17.1. Tách ba mức: đã có, chưa chặt, đề xuất</a></li><li><a href="#172-hai-oan-xu-ly-tuong-thich-phai-hieu-ung">17.2. Hai đoạn xử lý tương thích phải hiểu đúng</a></li><li><a href="#173-ve-o-phuc-tap-va-hieu-nang">17.3. Về độ phức tạp và hiệu năng</a></li><li><a href="#174-cach-tra-loi-khi-gap-gioi-han">17.4. Cách trả lời khi gặp giới hạn</a></li></ul></details>
+<details><summary>18. Lộ trình 28 buổi để thực sự làm chủ</summary><ul><li><a href="#18-lo-trinh-28-buoi-e-thuc-su-lam-chu">Đầu chương</a></li></ul></details>
+<details><summary>19. 50 câu vấn đáp kèm câu trả lời mẫu</summary><ul><li><a href="#19-50-cau-van-ap-kem-cau-tra-loi-mau">Đầu chương</a></li><li><a href="#nhom-a-bai-toan-va-kien-truc">Nhóm A — bài toán và kiến trúc</a></li><li><a href="#nhom-b-python-va-giao-dien">Nhóm B — Python và giao diện</a></li><li><a href="#nhom-c-ocr-va-ly-trinh">Nhóm C — OCR và lý trình</a></li><li><a href="#nhom-d-ngay-lan-va-tep">Nhóm D — ngày, làn và tệp</a></li><li><a href="#nhom-e-kiem-thu-anh-gia-va-phan-bien">Nhóm E — kiểm thử, đánh giá và phản biện</a></li></ul></details>
+<details><summary>20. Kịch bản bảo vệ và tự chấm</summary><ul><li><a href="#20-kich-ban-bao-ve-va-tu-cham">Đầu chương</a></li><li><a href="#201-bai-noi-mo-au-khoang-3-phut">20.1. Bài nói mở đầu khoảng 3 phút</a></li><li><a href="#202-kich-ban-demo-57-phut">20.2. Kịch bản demo 5–7 phút</a></li><li><a href="#203-bai-kiem-tra-kin-tu-tra-loi-truoc-khi-xem-ap-an">20.3. Bài kiểm tra kín: tự trả lời trước khi xem đáp án</a></li><li><a href="#204-thang-tu-cham-100-iem">20.4. Thang tự chấm 100 điểm</a></li></ul></details>
+<details><summary>21. Tra cứu nhanh theo hàm và thuật ngữ</summary><ul><li><a href="#21-tra-cuu-nhanh-theo-ham-va-thuat-ngu">Đầu chương</a></li><li><a href="#211-thay-chi-chuc-nang-minh-tim-ham-nao">21.1. Thầy chỉ chức năng, mình tìm hàm nào?</a></li><li><a href="#212-tra-cuu-thuat-ngu-bang-vi-du">21.2. Tra cứu thuật ngữ bằng ví dụ</a></li><li><a href="#213-nguon-hoc-va-cach-dung-nguon">21.3. Nguồn học và cách dùng nguồn</a></li></ul></details>
+<details><summary>22. Phiếu một trang trước khi vào bảo vệ</summary><ul><li><a href="#22-phieu-mot-trang-truoc-khi-vao-bao-ve">Đầu chương</a></li></ul></details></nav>
+</aside>
+<main><h1 id="tu-con-so-0-en-lam-chu-chainagetag">Từ con số 0 đến làm chủ ChainageTag</h1>
+<p><strong>Giáo trình tự học và luyện bảo vệ dự án — đối chiếu mã nguồn ngày 24/10/2026.</strong></p>
+<p>Bạn không cần biết lập trình trước khi bắt đầu. Mục tiêu là tự giải thích được chương trình, lần theo được giá trị của biến, nhận ra được lỗi và tự làm lại được những phần chính. Đọc xong một lần chưa đồng nghĩa với thành thạo: hãy làm bài tập và nói lại bằng lời của mình.</p>
+<p>Tài liệu nói về ứng dụng <strong>ChainageTag trong thư mục mã nguồn này</strong>. Hai tệp Word sẵn có mang đề tài khác, không được dùng làm căn cứ mô tả chương trình. Số liệu thực nghiệm được ghi rõ nguồn và phạm vi ở chương 16.</p>
+<p><strong>Cách sử dụng:</strong> bắt đầu ở chương 0, rồi học lần lượt chương 1–12; dùng chương 13–18 để thực hành và kiểm tra; luyện chương 19–21 trước buổi bảo vệ. Mỗi lần học chỉ cần hiểu một khái niệm và làm được ví dụ của nó. Trong bản HTML, nhấp mục lục để đến bài; nhấn <strong>Ctrl+F</strong> để tìm tên hàm, <strong>Ctrl+P</strong> để in hoặc lưu PDF. Chỉ cần trình duyệt để đọc tài liệu, không cần Internet.</p>
+<p><strong>Bản giải thích mở rộng ngày 26/10/2026:</strong> bổ sung ví dụ từng bước và cách phân biệt thuật ngữ. Các ví dụ ghi “minh họa” dùng để học, không phải kết quả chạy OCR trên ảnh thật hay số đo mới.</p>
+<h2 id="0-bat-au-tu-au-khi-chua-hieu-cac-khai-niem">0. Bắt đầu từ đâu khi chưa hiểu các khái niệm?</h2>
+<h3 id="01-ung-bat-au-bang-viec-hoc-thuoc-ten-ham">0.1. Đừng bắt đầu bằng việc học thuộc tên hàm</h3>
+<p>Hãy tưởng tượng bạn đang mở một ảnh tên <code>IMG_001.jpg</code>. Bạn nhìn thấy chữ “Km45+500”, ngày “28 July 2026” và “Làn 1 trái tuyến”. Bạn muốn đặt tên ảnh sao cho lần sau chỉ nhìn tên cũng biết nội dung.</p>
+<p>Nếu làm bằng tay, bạn <strong>nhìn ảnh → đọc chữ → chọn thông tin cần dùng → viết tên mới → lưu bản sao</strong>. Chương trình chia công việc đó thành các bước tương ứng. Tên kỹ thuật chỉ là cách gọi chính xác từng bước:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Việc bạn làm bằng tay</th>
+<th>Tên trong lập trình</th>
+<th>Đầu ra của bước đó</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nhìn vùng có chữ trên ảnh</td>
+<td>Phát hiện vùng chữ</td>
+<td>Tọa độ vùng chữ</td>
+</tr>
+<tr>
+<td>Đọc xem chữ ghi gì</td>
+<td>OCR, nhận dạng chữ</td>
+<td>Chuỗi <code>"Km45+500"</code></td>
+</tr>
+<tr>
+<td>Tách km và mét từ dòng chữ</td>
+<td>Phân tích chuỗi, hay parsing</td>
+<td>Phần km là 45, phần mét là 500</td>
+</tr>
+<tr>
+<td>Viết các kết quả về cùng một kiểu</td>
+<td>Chuẩn hóa, hay normalization</td>
+<td><code>"km45+500"</code></td>
+</tr>
+<tr>
+<td>Đối chiếu để quyết định có dùng kết quả không</td>
+<td>Kiểm chứng</td>
+<td>Giá trị được chấp nhận, hoặc cần kiểm tra</td>
+</tr>
+<tr>
+<td>Ghép lý trình, ngày và làn thành tên</td>
+<td>Tạo tên tệp</td>
+<td>Chuỗi <code>"km45+500_28-07-2026_L1TT.jpg"</code></td>
+</tr>
+<tr>
+<td>Tạo bản sao mang tên đó</td>
+<td>Ghi tệp</td>
+<td>Một tệp ảnh thật trong thư mục kết quả</td>
+</tr>
+</tbody>
+</table></div>
+<p>Đây là bản đồ khái niệm. Luồng thực tế có bước thử lại và trả về sớm; chương 8–9 giải thích các nhánh ấy. Trước mắt, hãy nhớ <strong>mỗi bước nhận một thứ và tạo ra một thứ khác</strong>.</p>
+<h3 id="02-bon-thu-nhin-giong-nhau-nhung-khac-nhau">0.2. Bốn thứ nhìn giống nhau nhưng khác nhau</h3>
+<ol>
+<li><strong>Ảnh có chữ:</strong> các chấm màu tạo hình chữ. Máy tính chưa có sẵn chuỗi <code>"Km45+500"</code> chỉ vì mắt ta đọc được nó.</li>
+<li><strong>Chuỗi chữ OCR:</strong> dữ liệu văn bản có thể tìm kiếm, tách và nối. Chuỗi này có thể đọc sai ảnh, ví dụ thành <code>"Km45+800"</code>.</li>
+<li><strong>Thông tin đã trích xuất:</strong> chương trình đã xác định chuỗi nào là lý trình, chuỗi nào là ngày, chuỗi nào là làn. Mỗi mục được gọi là một <strong>trường dữ liệu</strong>.</li>
+<li><strong>Tên mới và tệp mới:</strong> tên mới ban đầu chỉ là một chuỗi trong bộ nhớ. Phải thực hiện thao tác sao chép thì mới có tệp mới trên ổ đĩa.</li>
+</ol>
+<p><strong>Tự kiểm tra:</strong> bảng đã hiện tên mới nhưng bạn chưa bấm lưu. Thư mục kết quả đã có bản sao ảnh chưa? <strong>Đáp án:</strong> riêng việc tạo tên trên bảng chưa tạo bản sao; bản sao được tạo trong bước lưu.</p>
+<h3 id="03-hoc-moi-khai-niem-bang-nam-cau-hoi">0.3. Học mỗi khái niệm bằng năm câu hỏi</h3>
+<p>Với một từ mới, hãy trả lời: <strong>Nó là gì? Vì sao cần nó? Ví dụ nhỏ nhất là gì? Trong dự án nó nằm ở đâu? Nó khác thứ dễ nhầm ở điểm nào?</strong> Nếu mới đọc định nghĩa mà chưa trả lời được ví dụ, hãy dừng lại ở khái niệm đó.</p>
+<p>Ví dụ với <strong>hàm</strong>: đó là một nhóm lệnh được đặt tên; cần để gọi lại cùng một cách xử lý; <code>simple_name("km45+500")</code> trả <code>"km45+500.jpg"</code>; dự án có <code>build_new_filename</code>; hàm tạo tên khác hàm lưu ảnh vì giá trị trả về và tác động của chúng khác nhau.</p>
+<p>Lượt đọc đầu chỉ cần chương 1, 2, 4 và 7 để hiểu dữ liệu, câu lệnh và OCR. Ở chương 4, nếu phần cú pháp vẫn khó, bắt đầu bằng ví dụ từng dòng ở mục 4.10, rồi đọc các mục 4.11–4.14 trước khi quay lại tra cú pháp. Ở chương 7, mục 7.5–7.7 giải thích bằng hình dung và số nhỏ. Lượt tiếp theo đọc chương 5–11 để nối thành luồng chạy. Những công thức ngưỡng, cách chia cột và số liệu đánh giá có thể học sau khi bạn đã kể được một ảnh đi qua chương trình như thế nào.</p>
+<h2 id="1-hieu-bai-toan-truoc-khi-nhin-code">1. Hiểu bài toán trước khi nhìn code</h2>
+<h3 id="11-nguoi-dung-ang-gap-van-e-gi">1.1. Người dùng đang gặp vấn đề gì?</h3>
+<p>Một kỹ sư có hàng trăm ảnh hiện trường. Tên ảnh như <code>IMG_001.jpg</code> không nói ảnh được chụp ở đâu trên tuyến đường. Trên ảnh có thể có chữ:</p>
+<pre><code class="language-text">28 July 2026
+Làn 1 trái tuyến
+Km45+500
+</code></pre>
+<p>Nếu đổi tên bằng tay, người dùng phải mở từng ảnh, đọc chữ, rồi gõ tên. ChainageTag hỗ trợ đọc chữ và đề xuất:</p>
+<pre><code class="language-text">km45+500_28-07-2026_L1TT.jpg
+</code></pre>
+<p>Giải nghĩa:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>km45+500</code></td>
+<td>Lý trình: vị trí tại km 45 cộng 500 m tính theo mốc tuyến; không phải phép cộng hai số cùng đơn vị</td>
+</tr>
+<tr>
+<td><code>28-07-2026</code></td>
+<td>Ngày được lấy từ metadata ảnh nếu đọc được, nếu không thì lấy từ chữ OCR</td>
+</tr>
+<tr>
+<td><code>L1TT</code></td>
+<td>Làn 1 trái tuyến theo quy ước viết tắt</td>
+</tr>
+<tr>
+<td><code>.jpg</code></td>
+<td>Phần mở rộng của tệp ảnh</td>
+</tr>
+</tbody>
+</table></div>
+<p>“Trái/phải tuyến” phải hiểu theo quy ước nghiệp vụ của tuyến đường, không tự suy ra từ phía trái/phải của bức ảnh.</p>
+<h3 id="12-au-vao-xu-ly-au-ra">1.2. Đầu vào, xử lý, đầu ra</h3>
+<pre><code class="language-text">Thư mục ảnh JPG/JPEG/PNG + bảng viết tắt + lựa chọn người dùng
+                              ↓
+Đọc ảnh → OCR → kiểm tra lý trình → tách ngày/làn → tạo tên dự kiến
+                              ↓
+Hiển thị bảng → người dùng đối chiếu/sửa → xác nhận lưu
+                              ↓
+Các bản sao ảnh mang tên mới trong thư mục kết quả
+</code></pre>
+<p>Điểm phải nhớ: nút <strong>Lưu ảnh đã đổi tên</strong> gọi hàm sao chép. Ảnh nguồn giữ nguyên trong luồng giao diện hiện tại. Có hàm đổi tên tại chỗ trong dự án nhưng nút này không dùng nó.</p>
+<h3 id="13-quy-tac-nghiep-vu-ang-co">1.3. Quy tắc nghiệp vụ đang có</h3>
+<ol>
+<li>Luồng tạo tên tự động cần lý trình; không có lý trình thì chưa tạo được tên.</li>
+<li>Ngày và làn đường là thành phần tùy chọn; có thể tắt bằng ô chọn.</li>
+<li>Kết quả không rõ phải để người dùng kiểm tra, không đoán lý trình theo ảnh trước.</li>
+<li>Tên đích trùng thì thử hậu tố <code>_2</code>, <code>_3</code>…</li>
+<li>Khi chọn nguồn, mặc định nơi lưu là thư mục con <code>đã_đổi_tên</code>.</li>
+<li>Chỉ đọc tệp trong thư mục vừa chọn, không tự quét các thư mục con.</li>
+</ol>
+<p><strong>Phân biệt ý định và mức kiểm soát thực tế:</strong> người dùng có thể sửa trực tiếp ô “Tên mới”. Khi lưu, code chỉ lấy những ô tên mới không rỗng, chưa kiểm tra lại đầy đủ quy tắc lý trình. Vì vậy, “lý trình bắt buộc” là quy tắc của luồng tạo tên tự động, chưa phải ràng buộc tuyệt đối của mọi tên nhập tay.</p>
+<p><strong>Tự kiểm tra:</strong> đóng tài liệu và nói trong 30 giây: ai dùng chương trình, họ đưa vào gì, chương trình làm gì, kết quả ở đâu?</p>
+<h2 id="2-nhung-khai-niem-may-tinh-can-biet-tu-au">2. Những khái niệm máy tính cần biết từ đầu</h2>
+<h3 id="21-tep-thu-muc-uong-dan">2.1. Tệp, thư mục, đường dẫn</h3>
+<p><strong>Tệp/file</strong> là một đơn vị dữ liệu lưu trên ổ đĩa. <strong>Thư mục/folder</strong> chứa tệp hoặc thư mục khác. <strong>Đường dẫn/path</strong> chỉ vị trí của chúng.</p>
+<pre><code class="language-text">D:\Tài liệu học\Đồ án\Test1\main.py
+└ ổ đĩa       └ các thư mục       └ tên tệp
+</code></pre>
+<p>Đường dẫn tuyệt đối bắt đầu từ vị trí gốc của ổ đĩa. Đường dẫn tương đối như <code>assets/chainagetag.ico</code> phải được hiểu từ một vị trí nền. <strong>Thư mục làm việc hiện tại</strong> và <strong>thư mục chứa file Python</strong> có thể khác nhau.</p>
+<p>Trong <code>main.py</code>, <code>os.path.dirname(__file__)</code> tìm thư mục của chính file mã nguồn. Nhờ vậy, bảng viết tắt không bị tìm nhầm chỉ vì bạn khởi động chương trình từ nơi khác.</p>
+<p>Phần mở rộng không tự biến đổi nội dung: đổi tên <code>.jpg</code> thành <code>.png</code> không phải chuyển đổi ảnh JPEG sang PNG. Chương trình sao chép dữ liệu ảnh, không mã hóa lại ảnh thành định dạng khác.</p>
+<h3 id="22-ma-nguon-python-thu-vien">2.2. Mã nguồn, Python, thư viện</h3>
+<ul>
+<li><strong>Mã nguồn/code:</strong> các câu lệnh con người viết, chẳng hạn nội dung <code>main.py</code>.</li>
+<li><strong>Python:</strong> ngôn ngữ dùng để viết chương trình; cũng thường được dùng để gọi chương trình thông dịch thực thi mã đó.</li>
+<li><strong>Trình thông dịch/interpreter:</strong> phần mềm đọc và thực thi chương trình Python.</li>
+<li><strong>Thư viện/library:</strong> mã người khác đã xây dựng để mình dùng lại, ví dụ EasyOCR.</li>
+<li><strong>Module:</strong> đơn vị mã có thể <code>import</code>, thường là một file <code>.py</code>.</li>
+<li><strong>Package:</strong> gói tổ chức nhiều module và tài nguyên.</li>
+<li><strong>Dependency:</strong> thành phần chương trình cần để chạy; cài một gói có thể kéo theo các gói phụ thuộc.</li>
+</ul>
+<p>Ví dụ thực tế: bạn viết quy tắc chọn vùng ảnh, kiểm tra kết quả và đặt tên; EasyOCR cung cấp khả năng nhận dạng chữ. Không phải cứ dùng thư viện là toàn bộ chương trình do thư viện làm thay.</p>
+<h3 id="23-ram-o-ia-cpu-gpu">2.3. RAM, ổ đĩa, CPU, GPU</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Khái niệm</th>
+<th>Hiểu đơn giản</th>
+<th>Liên hệ dự án</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ổ đĩa</td>
+<td>Nơi giữ tệp sau khi tắt máy</td>
+<td>Mã nguồn, ảnh, mô hình tải về</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>Bộ nhớ làm việc khi chương trình chạy</td>
+<td>Ảnh đang xử lý, bảng kết quả, Reader OCR</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>Bộ xử lý thực hiện tính toán</td>
+<td>Reader hiện được cấu hình <code>gpu=False</code></td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>Bộ xử lý phù hợp với nhiều phép tính song song</td>
+<td>Không được bật trong cấu hình Reader hiện tại</td>
+</tr>
+<tr>
+<td>Tiến trình/process</td>
+<td>Một chương trình đang chạy</td>
+<td>Phiên Python mở ChainageTag</td>
+</tr>
+<tr>
+<td>Luồng/thread</td>
+<td>Một dòng thực thi trong tiến trình</td>
+<td>Luồng giao diện và luồng quét OCR</td>
+</tr>
+</tbody>
+</table></div>
+<p>Đóng ứng dụng sẽ mất bảng kết quả đang giữ trong RAM; các bản sao đã lưu trên ổ đĩa vẫn còn. Dự án chưa có chức năng lưu và khôi phục cả phiên làm việc.</p>
+<h3 id="24-terminal-va-moi-truong-python">2.4. Terminal và môi trường Python</h3>
+<p>Terminal là cửa sổ nhập lệnh. PowerShell là một bộ xử lý lệnh trên Windows. Lệnh PowerShell và lệnh Python là hai loại khác nhau.</p>
+<pre><code class="language-powershell">&amp; 'C:\Users\Admin\anaconda3\python.exe' -B main.py
+</code></pre>
+<p>Đọc: dùng <code>&amp;</code> để chạy chương trình ở đường dẫn trong dấu nháy; <code>-B</code> không ghi tệp bytecode <code>.pyc</code>; <code>main.py</code> là file cần chạy. <code>-B</code> không có nghĩa là chạy nhanh hơn hoặc tắt OCR.</p>
+<p>Một máy có thể có nhiều Python. Cài thư viện vào Python A rồi chạy Python B vẫn có thể báo thiếu thư viện. Vì vậy nên dùng <code>đường_dẫn_python -m pip ...</code> để gắn việc cài thư viện với đúng Python.</p>
+<p><strong>Môi trường ảo</strong> là môi trường có bộ thư viện riêng cho dự án. <code>.venv</code> và <code>venv</code> là tên thư mục thường gặp. Anaconda cũng có thể cung cấp môi trường Python. Không cần tạo lại môi trường nếu môi trường đang dùng đã chạy tốt.</p>
+<h3 id="25-ghep-cac-khai-niem-may-tinh-thanh-mot-tinh-huong">2.5. Ghép các khái niệm máy tính thành một tình huống</h3>
+<p>Bạn nhấp biểu tượng để mở app. Mã nguồn đang nằm trên <strong>ổ đĩa</strong>. <strong>Trình thông dịch Python</strong> thực hiện các câu lệnh trong mã nguồn. Khi chương trình mở ảnh, dữ liệu cần xử lý được đưa vào <strong>RAM</strong>. <strong>CPU</strong> thực hiện tính toán. Khi bấm lưu, dữ liệu bản sao được ghi ra <strong>ổ đĩa</strong>.</p>
+<p>Có thể hình dung ổ đĩa như tủ hồ sơ, RAM như mặt bàn đang làm việc, CPU như người thực hiện các phép tính. Phép ví von này giúp phân biệt vai trò: có nhiều chỗ trên bàn không có nghĩa người làm việc tính nhanh hơn, cũng như tăng RAM không tự bảo đảm OCR chạy nhanh hơn.</p>
+<p><strong>Một chương trình đang chạy</strong> là một tiến trình. Bên trong tiến trình ChainageTag có luồng xử lý giao diện và luồng làm OCR. Hai luồng cùng phục vụ ứng dụng đó. Trong mã hiện tại, luồng OCR lần lượt xử lý từng ảnh; việc có luồng nền giúp giao diện phản hồi trong khi quét, chưa có nghĩa nhiều ảnh được OCR đồng thời.</p>
+<h3 id="26-phan-biet-ngon-ngu-thu-vien-module-va-moi-truong">2.6. Phân biệt ngôn ngữ, thư viện, module và môi trường</h3>
+<p>Hãy đọc câu <code>from file_renamer import copy_to_folder</code> thành: “Từ module <code>file_renamer</code>, lấy hàm <code>copy_to_folder</code> để dùng”. Trong dự án, module đó được viết trong tệp <code>file_renamer.py</code>. <code>import</code> cho phép dùng mã; nó không sao chép ảnh ngay tại dòng này.</p>
+<p><strong>Python là ngôn ngữ</strong> quy định cách viết <code>if</code>, <code>for</code>, <code>def</code>. <strong>Thư viện</strong> cung cấp những khả năng viết sẵn: Pillow đọc và xử lý ảnh, EasyOCR nhận dạng chữ, CustomTkinter dựng giao diện. <strong>Package</strong> là cách tổ chức mã thành gói có thể chứa các module; “thư viện” nói về chức năng dùng lại, còn “package” nói về cách tổ chức. Hai từ có liên quan nhưng không phải mọi cách dùng đều thay thế được nhau.</p>
+<p><strong>Môi trường Python</strong> là nơi có trình chạy Python và bộ thư viện mà nó dùng. Ví dụ có hai hộp dụng cụ A và B: cất EasyOCR vào A không làm EasyOCR tự xuất hiện trong B. Đó là lý do máy đã cài thư viện mà chương trình vẫn có thể báo thiếu nếu chạy bằng Python khác.</p>
+<p><strong>Tự kiểm tra:</strong> bạn sửa nội dung <code>main.py</code> nhưng chưa chạy lại app. Cửa sổ đang mở có tự thực hiện mã mới không? <strong>Đáp án:</strong> trong cách khởi động hiện tại, cần đóng và mở lại ứng dụng để chạy phiên bản mã vừa sửa; file đã lưu và tiến trình đang chạy là hai thứ khác nhau.</p>
+<h2 id="3-ban-o-du-an-file-nao-lam-gi">3. Bản đồ dự án: file nào làm gì?</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File/nhóm file</th>
+<th>Vai trò</th>
+<th>Khi nào cần đọc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main.py</code></td>
+<td>Giao diện, nhận thao tác, gọi OCR, tạo dòng kết quả, lưu ảnh</td>
+<td>Hiểu luồng sử dụng</td>
+</tr>
+<tr>
+<td><code>ocr_engine.py</code></td>
+<td>OCR, kiểm chứng lý trình, trích xuất ngày/làn, tạo tên</td>
+<td>Hiểu thuật toán</td>
+</tr>
+<tr>
+<td><code>file_renamer.py</code></td>
+<td>Liệt kê ảnh, tránh trùng tên, sao chép/đổi tên</td>
+<td>Hiểu tác động lên tệp</td>
+</tr>
+<tr>
+<td><code>adaptive_table.py</code></td>
+<td>Bảng co giãn cột, cuộn, tên rút gọn, tooltip</td>
+<td>Hiểu hiển thị</td>
+</tr>
+<tr>
+<td><code>abbreviations.json</code></td>
+<td>Cấu hình cách viết tắt làn/hướng</td>
+<td>Thay quy ước nghiệp vụ</td>
+</tr>
+<tr>
+<td><code>run.bat</code></td>
+<td>Gọi bộ khởi động PowerShell</td>
+<td>Mở ứng dụng</td>
+</tr>
+<tr>
+<td><code>launch.ps1</code></td>
+<td>Tìm Python phù hợp, chạy ứng dụng hoặc tạo shortcut</td>
+<td>Điều tra lỗi khởi động</td>
+</tr>
+<tr>
+<td><code>launch_app.py</code></td>
+<td>Chạy <code>main.py</code>, ghi lỗi khởi động ra log</td>
+<td>Khi nhấp biểu tượng mà app lỗi</td>
+</tr>
+<tr>
+<td><code>create_shortcut.bat</code></td>
+<td>Gọi chức năng tạo shortcut</td>
+<td>Tạo biểu tượng Desktop</td>
+</tr>
+<tr>
+<td><code>install.bat</code></td>
+<td>Gọi <code>pip install</code> các thư viện chính</td>
+<td>Tham khảo cách cài; chưa bảo đảm đúng môi trường</td>
+</tr>
+<tr>
+<td><code>assets/chainagetag.ico</code></td>
+<td>Biểu tượng ứng dụng</td>
+<td>Đổi hình biểu tượng</td>
+</tr>
+<tr>
+<td><code>test_ocr_regressions.py</code></td>
+<td>Kiểm thử có khẳng định kết quả mong đợi</td>
+<td>Kiểm tra logic sau khi sửa</td>
+</tr>
+<tr>
+<td><code>test_ocr.py</code>, <code>test_ocr2.py</code>, <code>debug*.py</code></td>
+<td>Script chẩn đoán, một số gắn đường dẫn máy cụ thể</td>
+<td>Xem OCR trên ảnh thực tế</td>
+</tr>
+<tr>
+<td><code>benchmark_ocr.py</code></td>
+<td>Chạy đo một engine trên bộ ảnh</td>
+<td>Đo chất lượng/tốc độ</td>
+</tr>
+<tr>
+<td><code>benchmark_compare.py</code></td>
+<td>Đối chiếu hai phiên bản engine</td>
+<td>Đo trước/sau thay đổi</td>
+</tr>
+<tr>
+<td><code>benchmark_ground_truth.json</code></td>
+<td>Nhãn đúng dùng để chấm</td>
+<td>Hiểu đánh giá</td>
+</tr>
+<tr>
+<td><code>benchmark_results/</code></td>
+<td>Báo cáo đo, ảnh ghép kiểm tra, mã baseline</td>
+<td>Đối chiếu bằng chứng</td>
+</tr>
+<tr>
+<td><code>compare_ocr.ipynb</code>, <code>SoSanhOCR.ipynb</code></td>
+<td>Thí nghiệm so sánh EasyOCR/Tesseract</td>
+<td>Phần nghiên cứu, không phải đường chạy GUI</td>
+</tr>
+<tr>
+<td><code>__pycache__/</code></td>
+<td>Bytecode Python sinh ra</td>
+<td>Không phải nơi sửa mã nguồn</td>
+</tr>
+<tr>
+<td><code>.git/</code></td>
+<td>Dữ liệu quản lý phiên bản</td>
+<td>Không sửa thủ công</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ứng dụng desktop hiện không có máy chủ web, đăng nhập hay cơ sở dữ liệu SQL. JSON là file cấu hình/báo cáo trong dự án; không tự đồng nghĩa với một hệ quản trị cơ sở dữ liệu.</p>
+<p>Các notebook chạy theo từng ô lệnh, có biến tồn tại trong phiên notebook. Kết quả có thể phụ thuộc thứ tự chạy các ô. Muốn tái lập thí nghiệm, phải kiểm tra cấu hình, dữ liệu và chạy lại theo đúng thứ tự. Hàm cùng tên trong notebook có thể khác hàm trong <code>ocr_engine.py</code>.</p>
+<p><strong>Bài tập:</strong> nếu muốn đổi màu nút, sửa quy tắc viết tắt, sửa cách đọc ngày và sửa tránh trùng tên, lần lượt tìm file nào?</p>
+<p><strong>Đáp án:</strong> <code>main.py</code>; <code>abbreviations.json</code> và logic tra cứu khi cần; <code>ocr_engine.py</code>; <code>file_renamer.py</code>.</p>
+<h2 id="4-python-can-ban-qua-chinh-du-lieu-cua-du-an">4. Python căn bản qua chính dữ liệu của dự án</h2>
+<p><strong>Lối đọc cho người mới:</strong> mục 4.10 có một đoạn code được giải thích từng dòng; mục 4.11–4.14 giải thích các khái niệm bằng tình huống cụ thể. Bạn có thể bắt đầu ở đó, rồi dùng mục 4.1–4.9 để tra từng ký hiệu gặp trong code.</p>
+<h3 id="41-bien-va-kieu-du-lieu">4.1. Biến và kiểu dữ liệu</h3>
+<p>Biến là tên gắn với một giá trị. Dấu <code>=</code> là gán; dấu <code>==</code> là hỏi hai giá trị có bằng nhau không.</p>
+<pre><code class="language-python">chainage = &quot;km45+500&quot;     # str: chuỗi ký tự
+count = 3                 # int: số nguyên
+confidence = 0.92         # float: số thực
+processing = False        # bool: đúng/sai
+date = None               # chưa có giá trị
+</code></pre>
+<p><code>"3"</code> là chuỗi; <code>3</code> là số. <code>"3" + "2"</code> ra <code>"32"</code>; <code>3 + 2</code> ra <code>5</code>. <code>None</code> khác <code>"None"</code>: cái sau chỉ là bốn ký tự. <code>""</code> là chuỗi rỗng.</p>
+<p>Python phân biệt chữ hoa/thường: <code>date</code> và <code>Date</code> là hai tên khác nhau. Chú thích sau <code>#</code> giúp người đọc; không phải lệnh xử lý.</p>
+<h3 id="42-bon-kieu-chua-nhieu-gia-tri">4.2. Bốn kiểu chứa nhiều giá trị</h3>
+<pre><code class="language-python">lines = [&quot;28 July 2026&quot;, &quot;Làn 1 trái tuyến&quot;, &quot;Km45+500&quot;]  # list
+pair = (True, &quot;D:/ket_qua/anh.jpg&quot;)                       # tuple
+candidates = {&quot;km45+500&quot;, &quot;km45+500&quot;}                    # set
+info = {&quot;chainage&quot;: &quot;km45+500&quot;, &quot;date&quot;: None}            # dict
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kiểu</th>
+<th>Tính chất cần nhớ</th>
+<th>Chỗ dùng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>list</code></td>
+<td>Có thứ tự, cho phép trùng, sửa được</td>
+<td>Dòng OCR, <code>self.rows</code></td>
+</tr>
+<tr>
+<td><code>tuple</code></td>
+<td>Có thứ tự, không gán lại từng phần tử</td>
+<td>Cặp <code>(ok, result)</code></td>
+</tr>
+<tr>
+<td><code>set</code></td>
+<td>Giữ giá trị phân biệt, không dựa vào thứ tự</td>
+<td>Tập ứng viên lý trình</td>
+</tr>
+<tr>
+<td><code>dict</code></td>
+<td>Tra giá trị bằng khóa</td>
+<td><code>info["chainage"]</code>, dữ liệu một dòng</td>
+</tr>
+</tbody>
+</table></div>
+<p>Chỉ số list bắt đầu từ 0: <code>lines[0]</code> là ngày, <code>lines[2]</code> là lý trình. <code>lines[0:2]</code> lấy hai phần tử đầu, không lấy vị trí 2. <code>lines[-1]</code> là phần tử cuối.</p>
+<p>Hai chuỗi giống nhau trong set chỉ còn một giá trị. Nhưng hai lần OCR đọc giống nhau vẫn phải được lưu trong list <code>observations</code> để đếm sự hỗ trợ. Đây là lý do code cần cả list lẫn set.</p>
+<p><code>info["missing"]</code> gây <code>KeyError</code> nếu thiếu khóa. <code>info.get("missing")</code> trả <code>None</code>; <code>info.get("missing", [])</code> trả <code>[]</code> khi khóa không tồn tại.</p>
+<h3 id="43-ieu-kien-va-thut-le">4.3. Điều kiện và thụt lề</h3>
+<pre><code class="language-python">if not chainage:
+    new_name = None
+else:
+    new_name = chainage + &quot;.jpg&quot;
+</code></pre>
+<p>Nếu <code>chainage</code> rỗng hoặc <code>None</code>, nhánh đầu chạy. Các dòng thụt vào thuộc khối điều kiện. Python dùng thụt lề để xác định cấu trúc; không được căn lề tùy ý như soạn văn bản.</p>
+<p>Các giá trị như <code>None</code>, <code>False</code>, <code>0</code>, <code>""</code>, <code>[]</code> được coi là sai khi kiểm tra điều kiện. Đây là cách <code>if date:</code> quyết định có thêm ngày hay không.</p>
+<pre><code class="language-python">date = exif_date or ocr_date
+</code></pre>
+<p><code>or</code> trả toán hạng đầu nếu nó có giá trị đúng theo điều kiện; nếu không, trả toán hạng thứ hai. Nó không luôn trả <code>True/False</code>. Trong <code>extract_all</code>, nếu EXIF có ngày thì không gọi <code>extract_date(lines)</code> ở vế sau.</p>
+<p><code>and</code> cần các điều kiện cùng đúng; <code>or</code> cần ít nhất một điều kiện đúng; <code>not</code> đảo đúng/sai. <code>and</code> được ưu tiên trước <code>or</code>; khi giải thích một công thức dài nên tự thêm ngoặc để hiểu rõ.</p>
+<h3 id="44-vong-lap-va-bien-em">4.4. Vòng lặp và biến đếm</h3>
+<pre><code class="language-python">files = [&quot;a.jpg&quot;, &quot;b.jpg&quot;]
+for i, path in enumerate(files):
+    print(i, path)
+</code></pre>
+<p>In ra <code>0 a.jpg</code>, rồi <code>1 b.jpg</code>. Chỉ số nội bộ bắt đầu từ 0, nhưng giao diện dùng <code>i+1</code> để người dùng thấy ảnh số 1, số 2.</p>
+<p><code>continue</code> bỏ phần còn lại của lượt hiện tại và sang lượt tiếp theo. <code>break</code> thoát vòng lặp. <code>return</code> kết thúc cả hàm. <code>while True</code> lặp đến khi gặp <code>return</code>, <code>break</code> hoặc lỗi; trong <code>get_unique_path</code>, nó thử tên đến khi tìm được tên chưa tồn tại.</p>
+<h3 id="45-ham-au-vao-thao-tac-au-ra">4.5. Hàm: đầu vào → thao tác → đầu ra</h3>
+<pre><code class="language-python">def simple_name(chainage, ext=&quot;.jpg&quot;):
+    if not chainage:
+        return None
+    return chainage + ext
+
+result = simple_name(&quot;km45+500&quot;)
+</code></pre>
+<p><code>def</code> định nghĩa hàm. <code>chainage</code> và <code>ext</code> là tham số; <code>"km45+500"</code> là đối số truyền vào khi gọi. <code>ext=".jpg"</code> là giá trị mặc định. <code>return</code> đưa kết quả về nơi gọi. <code>print</code> chỉ in ra, không thay cho <code>return</code>.</p>
+<p>Định nghĩa hàm chưa chạy thân hàm. <code>simple_name</code> là đối tượng hàm; <code>simple_name(...)</code> mới là gọi hàm. Phân biệt này rất quan trọng khi gắn nút giao diện.</p>
+<p>Một hàm có thể trả tuple:</p>
+<pre><code class="language-python">ok, result = (True, &quot;D:/ket_qua/anh.jpg&quot;)
+</code></pre>
+<p>Python tách hai phần tử vào hai biến. Trong app, <code>ok, result = copy_to_folder(...)</code> dùng đúng cách này.</p>
+<h3 id="46-thao-tac-chuoi-thuong-gap">4.6. Thao tác chuỗi thường gặp</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lệnh</th>
+<th>Kết quả/ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"  KM45+500  ".strip()</code></td>
+<td><code>"KM45+500"</code>, bỏ khoảng trắng hai đầu</td>
+</tr>
+<tr>
+<td><code>"JPG".lower()</code></td>
+<td><code>"jpg"</code></td>
+</tr>
+<tr>
+<td><code>"7".zfill(2)</code></td>
+<td><code>"07"</code></td>
+</tr>
+<tr>
+<td><code>"_".join(["km45+500", "L1TT"])</code></td>
+<td><code>"km45+500_L1TT"</code></td>
+</tr>
+<tr>
+<td><code>f"km{45}+{50:03d}"</code></td>
+<td><code>"km45+050"</code></td>
+</tr>
+<tr>
+<td><code>text.replace("O", "0")</code></td>
+<td>Tạo chuỗi mới thay chữ O bằng số 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Chuỗi không bị sửa tại chỗ bởi <code>.strip()</code> hay <code>.lower()</code>: phải dùng giá trị trả về. <code>:03d</code> nghĩa là biểu diễn số nguyên với tối thiểu 3 chữ số, đệm 0 bên trái; không cắt bỏ chữ số nếu số dài hơn.</p>
+<h3 id="47-cu-phap-ngan-trong-code">4.7. Cú pháp ngắn trong code</h3>
+<pre><code class="language-python">values = {value for value, confidence in observations}
+</code></pre>
+<p>Đọc: duyệt từng cặp trong <code>observations</code>, lấy <code>value</code>, đưa vào set. Bản viết dài:</p>
+<pre><code class="language-python">values = set()
+for value, confidence in observations:
+    values.add(value)
+</code></pre>
+<pre><code class="language-python">ok_count = sum(1 for r in rows if r[&quot;new_name&quot;])
+</code></pre>
+<p>Đọc: với mỗi dòng có tên mới không rỗng, đóng góp 1; cộng lại. <code>lambda</code> là hàm ngắn không đặt tên, ví dụ <code>lambda: var.get()</code> tương đương một hàm không tham số trả <code>var.get()</code>.</p>
+<p><code>*args</code> thu nhiều đối số vị trí; <code>**kwargs</code> thu các đối số có tên. Trong callback <code>lambda *_: ...</code>, tác giả nhận rồi bỏ qua các đối số sự kiện không cần dùng.</p>
+<h3 id="48-import-ngoai-le-va-mo-tep">4.8. Import, ngoại lệ và mở tệp</h3>
+<pre><code class="language-python">import json
+from pathlib import Path
+
+try:
+    with open(&quot;abbreviations.json&quot;, encoding=&quot;utf-8&quot;) as f:
+        data = json.load(f)
+except FileNotFoundError as e:
+    print(e)
+</code></pre>
+<p><code>import</code> cho phép dùng mã trong module. Khi import lần đầu trong một tiến trình, các câu lệnh ở mức module cũng được thực hiện. <code>with</code> giúp đóng tài nguyên đúng lúc. <code>encoding="utf-8"</code> giúp đọc tiếng Việt đúng cách.</p>
+<p><strong>Ngoại lệ/exception</strong> là thông báo luồng chạy gặp lỗi. <code>try/except</code> cho phép xử lý lỗi. Bắt lỗi không tự làm thao tác thất bại trở thành thành công: chương trình cần trả trạng thái hoặc thông báo rõ.</p>
+<p>Trong <code>extract_all</code>, lỗi được ghi vào trường <code>error</code>. Trong <code>copy_to_folder</code>, lỗi được trả thành <code>(False, thông_báo)</code>. Trong <code>main.py</code>, phần nạp JSON ở đầu file chưa có <code>try/except</code> riêng, nên JSON hỏng có thể làm app không khởi động.</p>
+<h3 id="49-lop-oi-tuong-self-va-ke-thua">4.9. Lớp, đối tượng, self và kế thừa</h3>
+<p>Hãy tưởng tượng một “phiên quét” có dữ liệu và hành động. <strong>Lớp/class</strong> mô tả kiểu đối tượng đó; <strong>đối tượng/instance</strong> là một phiên cụ thể được tạo ra.</p>
+<pre><code class="language-python">class ScanState:
+    def __init__(self):
+        self.count = 0
+
+    def add_one(self):
+        self.count += 1
+
+s = ScanState()
+s.add_one()
+print(s.count)  # 1
+</code></pre>
+<p><code>__init__</code> khởi tạo dữ liệu. <code>self</code> là đối tượng đang được thao tác. <code>self.count</code> giữ trạng thái giữa các lần gọi phương thức. Biến cục bộ trong hàm thường chỉ tồn tại trong lần gọi đó.</p>
+<p><code>class App(ctk.CTk)</code> nghĩa là <code>App</code> kế thừa khả năng của cửa sổ <code>CTk</code>. <code>super().__init__()</code> khởi tạo phần lớp cha. <code>OCRLines(list)</code> kế thừa list để vừa chứa các dòng chữ, vừa mang thêm <code>chainage</code>, <code>candidates</code>, <code>reason</code>.</p>
+<p><code>self.rows.append(row_data)</code> giữ tham chiếu tới chính dict đó. Khi <code>_add_row</code> thêm <code>var_chainage</code> vào dict, dữ liệu trong <code>self.rows</code> cũng nhìn thấy thay đổi. Đây không phải hai bản sao độc lập.</p>
+<p><strong>Bài tập dự đoán:</strong> <code>x = {"name": "a"}; y = x; y["name"] = "b"</code> thì <code>x["name"]</code> là gì? <strong>Đáp án:</strong> <code>"b"</code>, vì cả hai tên cùng trỏ tới một dict.</p>
+<h3 id="410-oc-mot-oan-python-that-cham-tung-dong-mot">4.10. Đọc một đoạn Python thật chậm, từng dòng một</h3>
+<p>Nếu các mục trên vẫn khó, hãy dùng ví dụ độc lập này. Đây là mã minh họa cách tạo tên, chưa phải toàn bộ logic của ứng dụng:</p>
+<pre><code class="language-python">def make_name(chainage, date=None):
+    if not chainage:
+        return None
+    parts = [chainage]
+    if date:
+        parts.append(date)
+    return &quot;_&quot;.join(parts) + &quot;.jpg&quot;
+
+new_name = make_name(&quot;km45+500&quot;, &quot;28-07-2026&quot;)
+print(new_name)
+</code></pre>
+<p>Trước hết, <code>def</code> đăng ký cách làm mang tên <code>make_name</code>; phần thụt vào chưa chạy. Đến dòng <code>new_name = make_name(...)</code>, Python gọi hàm và thực hiện thân hàm:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bước</th>
+<th>Câu lệnh đang xét</th>
+<th>Điều xảy ra với lần gọi này</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Nhận đối số</td>
+<td><code>chainage</code> nhận <code>"km45+500"</code>; <code>date</code> nhận <code>"28-07-2026"</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>if not chainage</code></td>
+<td>Chuỗi lý trình có nội dung, nên điều kiện sai; bỏ qua <code>return None</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>parts = [chainage]</code></td>
+<td>Tạo list có một phần tử: <code>["km45+500"]</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>if date</code></td>
+<td>Ngày có nội dung, nên chạy dòng thụt vào bên dưới</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>parts.append(date)</code></td>
+<td>List thành <code>["km45+500", "28-07-2026"]</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>"_".join(parts)</code></td>
+<td>Nối các phần tử, chèn <code>_</code> giữa chúng: <code>"km45+500_28-07-2026"</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>return ... + ".jpg"</code></td>
+<td>Thêm đuôi ảnh rồi đưa chuỗi về nơi gọi; hàm kết thúc</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>new_name = ...</code></td>
+<td>Tên biến <code>new_name</code> được gắn với chuỗi vừa trả về</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>print(new_name)</code></td>
+<td>Hiển thị <code>km45+500_28-07-2026.jpg</code> trong cửa sổ lệnh</td>
+</tr>
+</tbody>
+</table></div>
+<p>Gọi <code>make_name("km45+500")</code> thì <code>date</code> dùng mặc định <code>None</code>: bước thêm ngày bị bỏ qua, kết quả là <code>"km45+500.jpg"</code>. Gọi <code>make_name(None)</code> thì hàm kết thúc ngay ở <code>return None</code>; các dòng tạo list và nối chuỗi không chạy.</p>
+<p><strong>Điều cần hiểu:</strong> <code>None</code> là kết quả biểu thị chưa có tên; <code>print</code> chỉ hiển thị; đoạn mã này chưa tạo bất kỳ tệp ảnh nào.</p>
+<h3 id="411-bien-gia-tri-kieu-du-lieu-va-cau-truc-chua-du-lieu">4.11. Biến, giá trị, kiểu dữ liệu và cấu trúc chứa dữ liệu</h3>
+<p>Trong <code>count = 3</code>, <strong>biến</strong> là tên <code>count</code>, <strong>giá trị</strong> là <code>3</code>, <strong>kiểu</strong> của giá trị là <code>int</code>. Khi viết <code>count = count + 1</code>, Python đọc giá trị cũ 3 ở bên phải, tính ra 4, rồi gắn tên <code>count</code> với 4. Đây là thao tác cập nhật, không phải phương trình toán học “count bằng count cộng một”.</p>
+<p>Kiểu dữ liệu quyết định thao tác có ý nghĩa gì. Chuỗi <code>"45"</code> dùng để biểu diễn chữ số dưới dạng văn bản; số <code>45</code> dùng để tính toán. <code>int("45")</code> chuyển chuỗi hợp lệ thành số; <code>str(45)</code> chuyển số thành chuỗi. Không thể lấy <code>int("km45+500")</code> trực tiếp: phải tách phần cần chuyển trước.</p>
+<p>Khi cần giữ nhiều thông tin, chọn cấu trúc theo cách sẽ dùng:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nhu cầu</th>
+<th>Cấu trúc phù hợp trong ví dụ</th>
+<th>Cách đọc một giá trị</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Giữ các dòng chữ theo thứ tự OCR</td>
+<td><code>lines = ["ngày", "làn", "lý trình"]</code> — list</td>
+<td><code>lines[0]</code> lấy <code>"ngày"</code>; 0 là vị trí đầu</td>
+</tr>
+<tr>
+<td>Trả hai kết quả gắn với nhau</td>
+<td><code>result = (True, "D:/out/a.jpg")</code> — tuple</td>
+<td><code>ok, path = result</code> tách lần lượt thành hai biến</td>
+</tr>
+<tr>
+<td>Biết có bao nhiêu lý trình khác nhau</td>
+<td><code>values = {"km45+500", "km45+500"}</code> — set</td>
+<td><code>len(values)</code> là 1 vì giá trị trùng chỉ giữ một</td>
+</tr>
+<tr>
+<td>Giữ thông tin có tên trường</td>
+<td><code>info = {"chainage": "km45+500", "date": None}</code> — dict</td>
+<td><code>info["chainage"]</code> tra bằng khóa, không tra vị trí</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Khóa/key</strong> là tên dùng để tra trong dict; <strong>giá trị/value</strong> là dữ liệu được tìm thấy. Trong ví dụ, <code>"chainage"</code> là khóa, <code>"km45+500"</code> là giá trị. Tên khóa không tự phân tích ảnh: code phải tính kết quả rồi đặt vào trường đó.</p>
+<p><strong>Tự kiểm tra:</strong> hai lần OCR cùng đọc <code>km45+500</code> có phải hai ứng viên khác nhau không? <strong>Đáp án:</strong> có hai lần quan sát nhưng chỉ một giá trị ứng viên. List giúp giữ hai lần quan sát; set giúp đếm giá trị phân biệt.</p>
+<h3 id="412-ham-phuong-thuc-lop-va-oi-tuong-khac-nhau-o-au">4.12. Hàm, phương thức, lớp và đối tượng khác nhau ở đâu?</h3>
+<p><strong>Hàm</strong> là một cách xử lý được đặt tên. <strong>Lớp</strong> mô tả một loại đối tượng có dữ liệu và cách xử lý đi kèm. <strong>Đối tượng</strong> là một trường hợp cụ thể của lớp. <strong>Phương thức</strong> là hàm được định nghĩa trong lớp, thường thao tác trên dữ liệu của đối tượng đó.</p>
+<p>Dùng lại lớp <code>ScanState</code> ở mục 4.9:</p>
+<pre><code class="language-python">a = ScanState()
+b = ScanState()
+a.add_one()
+a.add_one()
+print(a.count)  # 2
+print(b.count)  # 0
+</code></pre>
+<p><code>ScanState</code> là lớp; <code>a</code> và <code>b</code> là hai đối tượng khác nhau. <code>count</code> là <strong>thuộc tính</strong>, tức dữ liệu gắn với mỗi đối tượng. <code>add_one</code> là phương thức. Khi gọi <code>a.add_one()</code>, <code>self</code> trong phương thức chỉ đối tượng <code>a</code>, nên tăng <code>a.count</code>. Giá trị của <code>b.count</code> vẫn là 0.</p>
+<p>Trong dự án, <code>session = OCRSession()</code> tạo một đối tượng giữ bố cục của một lượt quét. <code>session.learn(...)</code> ghi lại bố cục phù hợp; <code>session.read(...)</code> dùng bố cục đã giữ để thử đọc ảnh mới. Dùng đối tượng giúp dữ liệu và các thao tác cần dữ liệu đó ở cùng một chỗ.</p>
+<p><strong>Kế thừa</strong> nghĩa là tạo lớp mới dựa trên lớp có sẵn. <code>OCRLines(list)</code> có thể giữ các phần tử như list, đồng thời giữ thêm thuộc tính như <code>.chainage</code>. Đây là lý do một giá trị vừa chứa các dòng chữ vừa có thể chứa quyết định “lý trình chưa được chấp nhận”.</p>
+<h3 id="413-tham-so-oi-so-tra-ve-va-tac-ong-cua-ham">4.13. Tham số, đối số, trả về và tác động của hàm</h3>
+<p>Trong <code>def simple_name(chainage, ext=".jpg")</code>, <code>chainage</code> và <code>ext</code> là <strong>tham số</strong>, tức các tên nhận dữ liệu. Trong <code>simple_name("km45+500", ".png")</code>, hai chuỗi là <strong>đối số</strong>, tức dữ liệu cụ thể đưa vào lần gọi. Có thể hình dung tham số là ô trống trên phiếu, đối số là nội dung điền vào ô.</p>
+<p><strong>Giá trị trả về</strong> là thứ người gọi nhận được qua <code>return</code>. <strong>Tác động</strong> là thay đổi xảy ra khi hàm chạy: cập nhật một list, đổi giao diện hoặc ghi tệp. Hai việc này cần hỏi riêng. <code>build_new_filename(...)</code> trả chuỗi tên; <code>copy_to_folder(...)</code> vừa tạo bản sao trên ổ đĩa, vừa trả cặp trạng thái và đường dẫn hoặc thông báo lỗi.</p>
+<p><strong>Biến cục bộ</strong> là tên dùng trong phạm vi hàm. Trong ví dụ <code>make_name</code>, <code>parts</code> phục vụ lần gọi đó. <strong>Trạng thái của đối tượng</strong> như <code>self.rows</code> được giữ để các phương thức dùng qua nhiều lần thao tác. <strong>Biến mức module</strong> như <code>_reader</code> được dùng để giữ Reader giữa các lần gọi OCR trong tiến trình.</p>
+<h3 id="414-ngoai-le-va-json-qua-mot-loi-cu-the">4.14. Ngoại lệ và JSON qua một lỗi cụ thể</h3>
+<p><strong>JSON</strong> là cách viết dữ liệu có cấu trúc vào tệp văn bản. Ví dụ <code>{"Làn 1 trái tuyến": "L1TT"}</code> mô tả một cặp khóa–giá trị. Khi đọc JSON bằng <code>json.load</code>, Python tạo cấu trúc dữ liệu để code tra cứu. JSON không tự chạy quy tắc và không tự đọc ảnh.</p>
+<p>Giả sử code định mở <code>abbreviations.json</code> nhưng tệp không tồn tại. Python phát sinh <strong>ngoại lệ</strong> <code>FileNotFoundError</code>. Các lệnh tiếp theo trong khối <code>try</code> bị bỏ qua, rồi Python tìm <code>except</code> phù hợp để xử lý. Nếu không có nơi bắt lỗi, lỗi có thể làm thao tác hoặc chương trình dừng.</p>
+<p><code>try/except</code> giống việc chuẩn bị một cách phản hồi khi công việc thất bại. Nó không làm tệp bị mất tự xuất hiện. Vì thế khi đọc <code>except</code>, hãy tìm xem code báo lỗi, trả <code>None</code>, trả trạng thái thất bại hay bỏ qua; những cách ấy có hậu quả khác nhau.</p>
+<h2 id="5-khoi-ong-chuong-trinh-chuyen-gi-xay-ra-truoc-khi-thay-cua-so">5. Khởi động chương trình: chuyện gì xảy ra trước khi thấy cửa sổ?</h2>
+<h3 id="51-uong-chay-tu-bieu-tuong-hoac-runbat">5.1. Đường chạy từ biểu tượng hoặc run.bat</h3>
+<pre><code class="language-text">run.bat / shortcut
+      ↓
+launch.ps1: tìm Python có các module cần thiết
+      ↓
+pythonw.exe (hoặc python.exe) chạy launch_app.py
+      ↓
+đổi thư mục làm việc về thư mục dự án
+      ↓
+runpy.run_path(...main.py..., run_name=&quot;__main__&quot;)
+      ↓
+import → đọc JSON → App() → mainloop()
+</code></pre>
+<p><code>launch.ps1</code> ưu tiên môi trường <code>.venv</code>, <code>venv</code>, môi trường Conda và một số vị trí Python thông dụng. Nó bỏ qua alias WindowsApps có thể mở Store. Bước dò dùng <code>find_spec</code> để xem module có thể được tìm thấy; chưa bảo đảm mọi module thực sự import và hoạt động thành công.</p>
+<p><code>pythonw.exe</code> chạy ứng dụng không kèm cửa sổ console. Nếu cần nhìn lỗi trực tiếp, chạy bằng <code>python.exe</code> trong PowerShell. <code>launch_app.py</code> ghi lỗi khởi động vào <code>%LOCALAPPDATA%\ChainageTag\startup.log</code> và hiện thông báo.</p>
+<p>Shortcut là lối tắt trỏ tới bộ khởi động. Nó không chứa toàn bộ chương trình và không biến dự án thành bộ cài độc lập. Di chuyển thư mục dự án có thể làm shortcut cũ không còn đúng.</p>
+<h3 id="52-iem-bat-au-o-mainpy">5.2. Điểm bắt đầu ở main.py</h3>
+<pre><code class="language-python">if __name__ == &quot;__main__&quot;:
+    app = App()
+    app.mainloop()
+</code></pre>
+<p>Khi chạy file như chương trình chính, <code>__name__</code> là <code>"__main__"</code>. Khi import bằng tên module thông thường, khối này không chạy. Nhờ vậy, import <code>main</code> không tự tạo cửa sổ bằng đoạn cuối file, dù các câu lệnh mức module phía trên vẫn chạy.</p>
+<p><code>App()</code> tạo đối tượng, thiết lập biến trạng thái và dựng giao diện. <code>mainloop()</code> bắt đầu vòng xử lý sự kiện: chờ bấm nút, gõ chữ, kéo cửa sổ; gọi hàm tương ứng khi sự kiện tới.</p>
+<h3 id="53-khi-nao-mo-hinh-ocr-uoc-nap">5.3. Khi nào mô hình OCR được nạp?</h3>
+<p>Trong <code>ocr_engine.py</code>, <code>_reader</code> ban đầu là <code>None</code>. <code>get_reader()</code> chỉ tạo Reader khi chưa có:</p>
+<pre><code class="language-python">if _reader is None:
+    import easyocr
+    _reader = easyocr.Reader([&quot;vi&quot;, &quot;en&quot;], gpu=False, verbose=False)
+return _reader
+</code></pre>
+<p>Đây là <strong>khởi tạo khi cần</strong> và <strong>tái sử dụng đối tượng</strong>. Không tạo mô hình mới cho từng ảnh. <code>global _reader</code> cho phép hàm gán lại biến mức module. Chỉ đọc biến toàn cục thì không nhất thiết phải khai báo <code>global</code>; gán lại trong hàm mới cần ở đây.</p>
+<p>Reader hỗ trợ tiếng Việt và tiếng Anh, chạy CPU. EasyOCR có thể tự tải dữ liệu mô hình nếu máy chưa có; cần chuẩn bị mô hình trước buổi trình diễn. Khi thư viện và mô hình đã có, luồng nhận dạng được viết trong dự án xử lý tại máy. Xem <a href="https://www.jaided.ai/easyocr/documentation/">API EasyOCR</a> về cấu hình Reader và tải mô hình.</p>
+<p>Đừng nói “mở app là chưa có gì nặng”: code tương thích ở đầu <code>ocr_engine.py</code> vẫn thử import Torch/Torchvision. Nạp Reader trì hoãn không có nghĩa toàn bộ import đều nhẹ.</p>
+<h2 id="6-tu-nut-bam-en-mot-dong-ket-qua">6. Từ nút bấm đến một dòng kết quả</h2>
+<h3 id="61-su-kien-va-callback">6.1. Sự kiện và callback</h3>
+<pre><code class="language-python">command=self._start_scan
+</code></pre>
+<p>Câu này giao cho nút một hàm để gọi sau. Nếu viết <code>command=self._start_scan()</code>, Python gọi hàm ngay khi dựng nút rồi dùng giá trị trả về làm <code>command</code>; đó thường là sai ý định.</p>
+<p><strong>Callback</strong> là hàm được gọi khi một sự kiện xảy ra. <code>_pick_folder</code>, <code>_start_scan</code>, <code>_rename_all</code> là các callback của nút. Dấu <code>_</code> đầu tên hàm là quy ước đánh dấu dùng nội bộ, không phải khóa cấm truy cập.</p>
+<h3 id="62-khi-chon-thu-muc">6.2. Khi chọn thư mục</h3>
+<p><code>_pick_folder()</code> mở hộp chọn. Nếu người dùng hủy, không có đường dẫn nên không thay đổi. Nếu chọn thành công, hàm lưu đường dẫn, đặt nơi xuất mặc định, xóa bảng cũ, bật nút quét, tắt nút lưu và đưa tiến độ về 0.</p>
+<p><code>StringVar</code> là biến có thể liên kết với giao diện. <code>.get()</code> đọc giá trị; <code>.set(...)</code> cập nhật. <code>BooleanVar</code> giữ trạng thái bật/tắt ô chọn. Một chuỗi Python thông thường không tự thông báo cho ô nhập khi nó bị gán lại; biến Tk hỗ trợ cơ chế liên kết này.</p>
+<h3 id="63-khi-bam-quet">6.3. Khi bấm quét</h3>
+<p><code>_start_scan()</code> thực hiện theo thứ tự:</p>
+<ol>
+<li>Nếu <code>self.processing</code> đang đúng thì thoát, tránh khởi động thêm lượt quét.</li>
+<li>Đọc thư mục nguồn; nếu thiếu thì báo.</li>
+<li>Gọi <code>get_image_files(folder)</code>; nếu danh sách rỗng thì báo.</li>
+<li>Xóa bảng, vô hiệu hóa nút quét và nút lưu.</li>
+<li>Đặt <code>processing=True</code>, lưu thời điểm bắt đầu bằng <code>time.perf_counter()</code>.</li>
+<li>Tạo một luồng nền chạy <code>_scan_worker(files)</code>.</li>
+</ol>
+<p><code>args=(files,)</code> là tuple có một phần tử. Dấu phẩy làm nó thành tuple; <code>(files)</code> chỉ là biểu thức trong ngoặc.</p>
+<h3 id="64-vi-sao-can-luong-nen">6.4. Vì sao cần luồng nền?</h3>
+<p>Vòng sự kiện của giao diện phải liên tục xử lý thao tác và vẽ lại cửa sổ. Nếu OCR chạy lâu ngay trong callback nút, giao diện sẽ chậm phản hồi. Luồng nền nhận phần việc OCR; cập nhật giao diện được lên lịch bằng <code>self.after(...)</code>.</p>
+<pre><code class="language-python">self.after(0, self._add_row, i, row_data)
+</code></pre>
+<p>Nghĩa là đề nghị vòng sự kiện gọi <code>_add_row(i, row_data)</code> khi có thể. <code>0</code> không cam kết thực hiện ngay tại dòng này. <code>after</code> không phải tạo một luồng OCR mới.</p>
+<p>Tkinter gắn với vòng sự kiện và mô hình luồng của Tcl/Tk; gọi từ luồng khác có điều kiện và giới hạn, đặc biệt lúc đóng cửa sổ. Bản hiện tại dùng <code>after</code> từ worker; cách cải tiến là worker đẩy kết quả vào hàng đợi, luồng giao diện tự lấy bằng lịch <code>after</code>. Xem <a href="https://docs.python.org/3/library/tkinter.html#threading-model">mô hình luồng của Tkinter</a>.</p>
+<p><code>daemon=True</code> nghĩa là luồng này không giữ tiến trình sống khi chỉ còn các luồng daemon. Không phải cơ chế tạm dừng, lưu tiến độ hay hủy an toàn. App chưa có nút hủy quét.</p>
+<p><strong>Một luồng OCR xử lý từng ảnh nối tiếp</strong> trong vòng <code>for</code>. Không có chuyện code Python này tạo một luồng cho mỗi ảnh. Torch có thể dùng nhiều luồng tính toán nội bộ trên CPU; đó là tầng khác.</p>
+<h3 id="65-worker-xu-ly-mot-anh-the-nao">6.5. Worker xử lý một ảnh thế nào?</h3>
+<pre><code class="language-text">Tạo OCRSession một lần cho cả lượt quét
+      ↓
+Với mỗi img_path:
+  lên lịch cập nhật tiến độ
+  info = extract_all(..., session=session)
+  ext = phần mở rộng viết thường
+  new_name = build_new_filename(...)
+  tạo dict row_data
+  thêm dict vào self.rows
+  lên lịch _add_row(i, row_data)
+      ↓
+Lên lịch _scan_done(total)
+</code></pre>
+<p><code>row_data</code> gồm dữ liệu ảnh, kết quả OCR, tên dự kiến, lý do cần kiểm tra, các ứng viên và chỗ giữ biến giao diện. <code>_add_row</code> tạo các ô và gắn biến vào dict đó. Đây là cầu nối từ dữ liệu xử lý sang phần hiển thị.</p>
+<p>Lần tạo tên trong worker chưa áp dụng hai ô chọn ngày/làn. <code>_scan_done()</code> gọi <code>_rebuild_names()</code> để áp dụng định dạng đang chọn cho toàn bộ bảng. Vì vậy khi giải thích kết quả cuối cùng phải nhắc cả bước kết thúc.</p>
+<h3 id="66-sua-ly-trinh-va-sua-ten-moi-khac-nhau">6.6. Sửa lý trình và sửa tên mới khác nhau</h3>
+<p>Khi gõ vào ô lý trình, <code>trace_add("write", callback)</code> gọi <code>_compute_name</code>. Hàm đọc lý trình từ <code>StringVar</code>, chuẩn hóa sơ bộ, lấy ngày/làn sẵn có, xét các ô chọn rồi ghi lại tên mới.</p>
+<p>Khi gõ trực tiếp ô tên mới, callback được gắn chỉ yêu cầu bảng bố trí lại. Nó không phân tích tên để cập nhật ngược lý trình, ngày hoặc làn. Nếu sau đó đổi lý trình hoặc bật/tắt thành phần tên, tên nhập tay có thể bị ghi đè bởi tên tính lại.</p>
+<p>Ô ngày và làn là nhãn hiển thị, chưa phải ô sửa trực tiếp. Người dùng có thể điều chỉnh tên mới, nhưng điều đó không thay đổi dữ liệu ngày/làn gốc trong dòng.</p>
+<h3 id="67-dien-lai-su-kien-callback-va-luong-bang-mot-lan-bam-nut">6.7. Diễn lại sự kiện, callback và luồng bằng một lần bấm nút</h3>
+<p><strong>Sự kiện/event</strong> là việc vừa xảy ra: người dùng bấm nút Quét. <strong>Vòng sự kiện/event loop</strong> là cơ chế tiếp nhận và xử lý những việc như vậy. <strong>Callback</strong> là hàm được đăng ký để phản ứng: ở đây là <code>_start_scan</code>.</p>
+<p>Trình tự dễ hình dung:</p>
+<pre><code class="language-text">Bạn bấm Quét
+    → vòng sự kiện gọi _start_scan
+    → _start_scan khởi động luồng OCR rồi trả về
+    → giao diện tiếp tục xử lý thao tác
+    → luồng OCR đọc một ảnh và có row_data
+    → after lên lịch đưa row_data lên bảng
+    → vòng sự kiện thực hiện _add_row khi xử lý tới lịch đó
+</code></pre>
+<p><strong>Worker</strong> chỉ phần làm công việc được giao; trong app, <code>_scan_worker</code> chạy trong luồng nền. <strong>Lên lịch</strong> nghĩa là yêu cầu làm sau khi vòng sự kiện có thể xử lý, không đồng nghĩa lời gọi đã hoàn thành ngay. Vì vậy <code>after(0, ...)</code> không có nghĩa kết quả được vẽ xong sau đúng 0 mili giây.</p>
+<p><strong>Trạng thái/state</strong> là dữ liệu mô tả ứng dụng ở thời điểm đó. <code>processing=True</code> biểu thị đang quét; <code>self.rows</code> chứa các dòng kết quả. Khi đọc code giao diện, hãy tự hỏi “thao tác này đổi trạng thái nào?” rồi mới hỏi “nút nào đổi màu?”.</p>
+<p><strong>Tự kiểm tra:</strong> <code>command=self._start_scan</code> có quét ngay khi dựng nút không? <strong>Đáp án:</strong> không; nó đưa hàm cho nút gọi khi bấm. Cặp ngoặc <code>()</code> mới yêu cầu gọi hàm ngay trong biểu thức.</p>
+<h2 id="7-anh-so-va-ocr-hieu-u-e-giai-thich-thuat-toan">7. Ảnh số và OCR: hiểu đủ để giải thích thuật toán</h2>
+<h3 id="71-anh-la-mot-bang-iem-anh">7.1. Ảnh là một bảng điểm ảnh</h3>
+<p>Một ảnh rộng 1.000, cao 800 có 800.000 điểm ảnh, gọi là pixel. Ảnh RGB dùng ba kênh đỏ, lục, lam; ảnh xám <code>L</code> ở đây dùng một mức sáng 0–255, với 0 là đen và 255 là trắng.</p>
+<p>Tọa độ gốc nằm ở góc trên trái. <code>x</code> tăng sang phải, <code>y</code> tăng xuống dưới. <code>img.size</code> là <code>(width, height)</code>, còn mảng ảnh NumPy thường có chiều <code>(height, width, channels)</code>. Nhầm hai thứ này sẽ cắt sai vùng.</p>
+<pre><code class="language-python">img.crop((left, top, right, bottom))
+</code></pre>
+<p>Đây là thứ tự tọa độ Pillow. Riêng <code>horizontal_list</code> dùng trong <code>OCRSession</code> lưu <code>[x_min, x_max, y_min, y_max]</code>. Hai cách biểu diễn không giống nhau; hãy nhìn API đang được gọi.</p>
+<h3 id="72-exif-va-xoay-anh">7.2. EXIF và xoay ảnh</h3>
+<p>EXIF là metadata, tức dữ liệu mô tả kèm theo ảnh: có thể có thời gian, hướng xoay và thông số máy ảnh. Chữ ngày viết trên ảnh là pixel; ngày EXIF là metadata. Chúng có thể khác nhau hoặc một bên bị thiếu.</p>
+<p><code>ImageOps.exif_transpose(source)</code> điều chỉnh hướng pixel theo thông tin Orientation nếu cần. Sau đó <code>.convert("RGB")</code> đưa ảnh về dạng màu thống nhất. Thao tác này được dùng trên ảnh trong bộ nhớ để OCR; file nguồn không được lưu đè. Xem <a href="https://pillow.readthedocs.io/en/stable/reference/ImageOps.html#PIL.ImageOps.exif_transpose">Pillow: exif_transpose</a>.</p>
+<h3 id="73-hai-viec-khac-nhau-trong-ocr">7.3. Hai việc khác nhau trong OCR</h3>
+<ol>
+<li><strong>Phát hiện chữ/detection:</strong> tìm chữ nằm ở vùng nào của ảnh.</li>
+<li><strong>Nhận dạng/recognition:</strong> biến pixel trong vùng chữ thành chuỗi ký tự.</li>
+</ol>
+<p>Kết quả chi tiết mà code xử lý có dạng:</p>
+<pre><code class="language-python">(box, text, confidence)
+# Ví dụ minh họa:
+([[20, 20], [250, 20], [250, 60], [20, 60]], &quot;Km45+500&quot;, 0.95)
+</code></pre>
+<p><code>box</code> có bốn điểm bao vùng chữ. <code>text</code> là chuỗi OCR đọc ra. <code>confidence</code> là điểm tin cậy do mô hình trả về. <code>0.95</code> không có nghĩa đã chứng minh chính xác 95% với mọi ảnh của dự án.</p>
+<p>EasyOCR là phần mô hình học từ dữ liệu có sẵn. Mã dự án không chứa quy trình tự huấn luyện mạng OCR. Regex, luật kiểm chứng, bố cục và ghép tên là phần xử lý do chương trình tổ chức quanh kết quả mô hình.</p>
+<p>Nếu thầy hỏi sâu về học máy: <strong>huấn luyện</strong> là điều chỉnh tham số mô hình từ dữ liệu; <strong>suy luận</strong> là dùng tham số đã học để dự đoán trên đầu vào mới. Dự án đang dùng suy luận. Không nói mình đã huấn luyện CNN/RNN nếu không có mã và bằng chứng thực hiện.</p>
+<h3 id="74-cac-lenh-ocr-thuc-su-uoc-dung">7.4. Các lệnh OCR thực sự được dùng</h3>
+<p><code>_read_region()</code> gọi <code>readtext</code> để đọc vùng ảnh, yêu cầu kết quả chi tiết, không gộp thành đoạn văn, đặt <code>canvas_size=640</code>, rồi sắp xếp kết quả theo tọa độ từ trên xuống, từ trái sang.</p>
+<p><code>recognize</code> được gọi khi đã có vùng chữ hoặc các tọa độ để đọc. <code>allowlist</code> giới hạn bộ ký tự; <code>blocklist</code> loại một số ký tự. <code>greedy</code> chọn phương án cục bộ tốt nhất trong giải mã; <code>beamsearch</code> giữ nhiều hướng ứng viên hơn để tìm kết quả. Trong code, xác minh lý trình dùng greedy; đọc lại làn trong cache có nhánh dùng beamsearch. Các tùy chọn này được mô tả trong <a href="https://www.jaided.ai/easyocr/documentation/">API EasyOCR</a>.</p>
+<p><code>canvas_size=640</code> không có nghĩa file gốc bị đổi thành ảnh 640×640 hoặc ký tự bị giới hạn ở 640 chữ. Đây là cấu hình kích thước xử lý ở bước phát hiện; file ảnh nguồn giữ nguyên.</p>
+<h3 id="75-pixel-kenh-mau-mang-va-vung-cat-bang-so-nho">7.5. Pixel, kênh màu, mảng và vùng cắt bằng số nhỏ</h3>
+<p><strong>Pixel</strong> là một điểm ảnh. <strong>Kênh màu/channel</strong> là một thành phần dùng biểu diễn màu của điểm đó. Với ảnh RGB 8 bit, pixel <code>(255, 0, 0)</code> biểu diễn màu đỏ, <code>(255, 255, 255)</code> biểu diễn trắng. Ảnh xám chỉ cần một mức sáng cho mỗi pixel.</p>
+<p><strong>Mảng/array</strong> là cấu trúc lưu các giá trị theo nhiều chiều. Hãy tưởng tượng ảnh xám nhỏ có 3 hàng và 4 cột:</p>
+<pre><code class="language-text">          x=0  x=1  x=2  x=3
+y=0        20   20  245  245
+y=1        20   80  220  245
+y=2        20   20   20   20
+</code></pre>
+<p>Ảnh có chiều rộng 4, chiều cao 3. <code>img.size</code> sẽ là <code>(4, 3)</code>, nhưng mảng xám có hình dạng <code>(3, 4)</code> vì ghi số hàng trước số cột. Vị trí <code>(x=2, y=1)</code> có mức sáng 220. Cắt bằng Pillow với <code>(left=1, top=0, right=3, bottom=2)</code> lấy cột 1–2 và hàng 0–1: rộng <code>3−1=2</code>, cao <code>2−0=2</code>. Biên phải và dưới là biên kết thúc, không lấy thêm cột 3 hoặc hàng 2.</p>
+<p><strong>ROI</strong> là vùng ảnh mình muốn tập trung xử lý, ví dụ góc trên phải. <strong>Bounding box</strong> là khung bao một đối tượng, ví dụ riêng dòng <code>Km45+500</code>. ROI có thể chứa nhiều box. <strong>Crop</strong> là thao tác lấy dữ liệu vùng ảnh đó thành một ảnh nhỏ để xử lý.</p>
+<h3 id="76-ocr-mo-hinh-huan-luyen-va-suy-luan">7.6. OCR, mô hình, huấn luyện và suy luận</h3>
+<p><strong>OCR</strong> là công việc biến hình chữ trong ảnh thành văn bản. Khi mắt bạn thấy chữ “5”, máy chỉ nhận các giá trị pixel. <strong>Mô hình</strong> là hệ thống tính toán đã có các tham số giúp đưa ra dự đoán từ dữ liệu đầu vào. Trong dự án, EasyOCR cung cấp mô hình đã học sẵn.</p>
+<p><strong>Huấn luyện/training</strong> là dùng dữ liệu để điều chỉnh các tham số ấy, tương tự quá trình luyện đọc qua nhiều ví dụ. <strong>Suy luận/inference</strong> là dùng mô hình đã học để đọc một ảnh mới. ChainageTag đang dùng bước suy luận. Hàm <code>OCRSession.learn</code> có chữ “learn” nhưng chỉ ghi nhớ tọa độ bố cục; nó không huấn luyện lại mô hình OCR.</p>
+<p><strong>Phát hiện</strong> trả lời “chữ ở đâu?”, còn <strong>nhận dạng</strong> trả lời “đó là chữ gì?”. Một box có thể nằm đúng vị trí nhưng chữ vẫn bị đọc sai. Ngược lại, một dòng bị bỏ sót ở bước phát hiện thì chưa có vùng tương ứng để nhận dạng theo đường chạy đó.</p>
+<p><strong>Confidence</strong> là điểm mô hình gán cho kết quả đọc. <strong>Độ chính xác đo được</strong> cần ảnh đã biết đáp án để so sánh. Ví dụ một kết quả có confidence 0.95 vẫn có thể đọc <code>3</code> thành <code>8</code>; chỉ khi đối chiếu ảnh mới biết đúng hay sai. Không chuyển điểm 0.95 thành lời khẳng định “ảnh này chắc chắn đúng 95%”.</p>
+<h3 id="77-tien-xu-ly-va-hau-xu-ly-nam-truoc-hay-sau-chu">7.7. Tiền xử lý và hậu xử lý nằm trước hay sau chữ?</h3>
+<p><strong>Tiền xử lý</strong> thay đổi cách biểu diễn ảnh trước một lần nhận dạng: xoay đúng hướng, cắt vùng, đổi ảnh xám, tạo ảnh theo ngưỡng sáng. <strong>Hậu xử lý</strong> làm việc với kết quả đã đọc: tách ngày, sửa cách biểu diễn ký tự theo quy tắc, kiểm tra lý trình, ghép tên.</p>
+<p>Trong dự án, quá trình có thể lặp: đọc chữ lần đầu → xử lý lại vùng ảnh → đọc lại → so sánh các kết quả. “Trước” và “sau” ở đây tính theo từng lần nhận dạng, không có nghĩa toàn chương trình chỉ có đúng một bước trước và một bước sau.</p>
+<p><strong>Tự kiểm tra:</strong> regex có tự đọc được chữ trong file JPG không? <strong>Đáp án:</strong> không; regex xét chuỗi văn bản. OCR tạo chuỗi từ pixel trước, rồi regex mới tìm mẫu trong chuỗi.</p>
+<h2 id="8-lan-theo-run_ocr-va-cache-vi-tri">8. Lần theo run_ocr và cache vị trí</h2>
+<h3 id="81-uong-chay-khong-dung-uoc-cache">8.1. Đường chạy không dùng được cache</h3>
+<p><code>run_ocr(image_path, session)</code> mở ảnh, chỉnh hướng EXIF, chuyển RGB rồi thử đọc theo vị trí đã học. Nếu không dùng được cache, nó chuẩn bị hai vùng:</p>
+<ol>
+<li>Vùng góc trên phải: từ <code>x = 0.42 × chiều rộng</code> đến mép phải, từ mép trên đến <code>y = 0.40 × chiều cao</code>.</li>
+<li>Toàn bộ ảnh, làm phương án dự phòng.</li>
+</ol>
+<p>Ví dụ ảnh 1.000×800: vùng đầu là <code>(420, 0, 1000, 320)</code>, rộng 580 và cao 320. Tỷ lệ diện tích là <code>0.58 × 0.40 = 23.2%</code>, không phải 40% diện tích ảnh.</p>
+<p>Với mỗi vùng, code đọc chữ, lưu các dòng chữ và chọn những box “có vẻ là lý trình”. Nếu có hơn 3 box nghi là lý trình, trả kết quả cần kiểm tra. Nếu có box, từng box được <code>_verify_chainage</code> kiểm chứng.</p>
+<ul>
+<li>Chỉ có một <strong>giá trị được chấp nhận phân biệt</strong>: trả giá trị đó.</li>
+<li>Có box nghi là lý trình nhưng chưa kết luận được hoặc có nhiều giá trị được chấp nhận: trả cần kiểm tra ngay.</li>
+<li>Không có box nghi lý trình trong vùng đầu: mới tiếp tục tới vùng toàn ảnh.</li>
+</ul>
+<p><strong>Điểm dễ nói sai:</strong> không phải “vùng đầu OCR không chắc thì luôn quét toàn ảnh”. Có ứng viên nhưng mâu thuẫn là một nhánh trả về sớm. Hai vùng là tối đa ở vòng dò vùng; bên trong mỗi vùng vẫn có thể có nhiều lần đọc để xác minh.</p>
+<h3 id="82-hai-loai-tai-su-dung-khac-nhau">8.2. Hai loại tái sử dụng khác nhau</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Đối tượng</th>
+<th>Giữ lại cái gì?</th>
+<th>Phạm vi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_reader</code></td>
+<td>Mô hình OCR đã nạp</td>
+<td>Trong tiến trình Python</td>
+</tr>
+<tr>
+<td><code>OCRSession</code></td>
+<td>Kích thước ảnh, tọa độ vùng ngày/làn/lý trình, thống kê cache</td>
+<td>Một lượt quét</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cache là giữ thứ có thể tái sử dụng để tiết kiệm xử lý. <code>OCRSession</code> không lấy ngày/làn/lý trình của ảnh trước điền sang ảnh sau.</p>
+<h3 id="83-learn-hoc-gi">8.3. learn học gì?</h3>
+<p><code>session.learn(img, items, offset, km_item)</code> chỉ cố ghi nhớ bố cục khi đã có box lý trình được chấp nhận trong nhánh phù hợp. Nó tìm một dòng ngày và một dòng làn. Nếu detector tách làn thành nhiều mảnh, code thử tìm hàng phía trên lý trình và ghép vùng của các mảnh.</p>
+<p><code>offset</code> đổi tọa độ của ảnh cắt về tọa độ ảnh gốc: nếu crop bắt đầu ở x=420 thì x=20 trong crop tương ứng x=440 trên ảnh. Code thêm khoảng đệm và kiểm tra các mép phải không lệch quá 12% chiều rộng ảnh, rồi mới lưu <code>size</code> và <code>boxes</code>.</p>
+<p>Đây là luật bố cục phù hợp dạng chữ phủ trên ảnh đang nghiên cứu. Nó không phải một thuật toán hiểu mọi bố cục tài liệu.</p>
+<h3 id="84-read-kiem-tra-the-nao">8.4. read kiểm tra thế nào?</h3>
+<p><code>session.read(img)</code> yêu cầu có tọa độ đã học và kích thước ảnh khớp. Sau đó đọc lại ngày/làn trên <strong>ảnh hiện tại</strong>, kiểm tra dấu hiệu chữ phù hợp. Nếu làn chưa đọc được, có thể cắt bớt chiều cao box và đọc lại. Vùng lý trình được cắt theo vị trí học, phát hiện và xác minh lại chữ hiện tại.</p>
+<p>Các lý do cache không dùng được gồm <code>no_layout</code>, <code>box_count</code>, <code>anchors</code>, <code>km_position</code>. <code>layout_misses</code> đếm từng lý do; trả <code>None</code> để <code>run_ocr</code> dò vùng như bình thường.</p>
+<p>Nếu cache đọc được cấu trúc nhưng lý trình vẫn không chắc, nó trả một <code>OCRLines</code> với <code>chainage=None</code>; <code>run_ocr</code> nhận đối tượng này và trả luôn. Cần phân biệt <strong>không có kết quả cache</strong> (<code>None</code>) với <strong>kết quả cache yêu cầu kiểm tra</strong> (<code>OCRLines</code> có lý trình rỗng).</p>
+<p><code>layout_hits</code> tăng khi đi đến cuối nhánh đọc cache, kể cả khi lý trình chưa được chấp nhận. Nó là thống kê sử dụng nhánh, không phải số ảnh OCR đúng.</p>
+<h3 id="85-cache-fallback-va-khoi-tao-khi-can-qua-hai-anh-lien-tiep">8.5. Cache, fallback và khởi tạo khi cần qua hai ảnh liên tiếp</h3>
+<p>Giả sử ảnh A và B cùng kích thước, cùng đặt ba dòng thông tin ở góc trên phải. Ảnh A ghi <code>km45+500</code>, ảnh B ghi <code>km45+600</code>.</p>
+<p>Ở ảnh A, chương trình tìm vùng chữ và có thể lưu tọa độ ba dòng vào <code>OCRSession</code> nếu đủ điều kiện. Sang ảnh B, nó thử đọc tại các tọa độ đó <strong>trên pixel của B</strong>. Đó là <strong>cache vị trí</strong>: giữ thông tin giúp bớt công việc tìm kiếm lặp lại. Nội dung <code>km45+500</code> không được lấy làm đáp án của B.</p>
+<p>Nếu B có kích thước khác, cache vị trí không dùng được; <code>run_ocr</code> quay về đường dò vùng. Đó là <strong>fallback</strong>, tức phương án dự phòng khi điều kiện của đường trước không đạt. Nếu cache đã trả một kết quả yêu cầu kiểm tra thì <code>run_ocr</code> trả kết quả ấy luôn; không phải mọi kết quả trống đều kích hoạt dò toàn ảnh.</p>
+<p><strong>Khởi tạo khi cần/lazy initialization</strong> nói về thời điểm tạo Reader: chưa cần OCR thì <code>_reader</code> vẫn chưa được tạo bởi <code>get_reader</code>; lần đầu cần thì tạo, những lần sau dùng lại. Việc này khác cache vị trí: một bên giữ công cụ nhận dạng, một bên giữ chỗ nên tìm chữ.</p>
+<p><strong>Tự kiểm tra:</strong> đổi ảnh nhưng giữ nguyên vị trí chữ có được dùng lại lý trình cũ không? <strong>Đáp án:</strong> không. Chỉ vị trí được thử dùng lại; giá trị phải đọc và kiểm chứng từ ảnh hiện tại.</p>
+<h2 id="9-regex-va-kiem-chung-ly-trinh">9. Regex và kiểm chứng lý trình</h2>
+<p><strong>Lối đọc cho người mới:</strong> mục 9.8 tách một regex ngắn thành từng mảnh; mục 9.9 tính tay một quyết định OCR. Hãy làm hai ví dụ đó trước nếu bạn chưa hình dung được các bảng ký hiệu và công thức bên dưới.</p>
+<h3 id="91-regex-la-gi">9.1. Regex là gì?</h3>
+<p>Regex là cách mô tả mẫu chuỗi cần tìm. Nó làm việc trên chữ OCR trả về; không nhìn trực tiếp ảnh.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Cú pháp</th>
+<th>Cách hiểu</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>\d</code></td>
+<td>Một chữ số theo quy tắc regex</td>
+<td><code>\d+</code> tìm một hoặc nhiều chữ số</td>
+</tr>
+<tr>
+<td><code>[0-9]</code></td>
+<td>Một chữ số ASCII 0–9</td>
+<td>Dùng trong mẫu lý trình</td>
+</tr>
+<tr>
+<td><code>\s</code></td>
+<td>Một ký tự khoảng trắng</td>
+<td><code>\s*</code> chấp nhận cả không có khoảng trắng</td>
+</tr>
+<tr>
+<td><code>+</code></td>
+<td>Lặp ít nhất một lần</td>
+<td><code>\d+</code></td>
+</tr>
+<tr>
+<td><code>\+</code></td>
+<td>Dấu cộng theo nghĩa ký tự</td>
+<td>Dấu nối km và mét</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>Không có hoặc có một lần</td>
+<td>Nhóm tiền tố tùy chọn</td>
+</tr>
+<tr>
+<td><code>{2,3}</code></td>
+<td>Từ 2 đến 3 ký tự</td>
+<td>Phần mét trong mẫu</td>
+</tr>
+<tr>
+<td><code>^</code>, <code>$</code></td>
+<td>Đầu và cuối chuỗi</td>
+<td>Kiểm tra cả cấu trúc nhập</td>
+</tr>
+<tr>
+<td><code>(?P&lt;km&gt;...)</code></td>
+<td>Nhóm đặt tên là km</td>
+<td>Lấy bằng <code>match["km"]</code></td>
+</tr>
+<tr>
+<td><code>(?&lt;!...)</code>, <code>(?!...)</code></td>
+<td>Ràng buộc không có mẫu ở phía trước/sau</td>
+<td>Tránh cắt một đoạn trong chuỗi số dài</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>r"..."</code> là chuỗi raw, giúp dấu <code>\</code> trong regex không bị Python diễn giải như escape thông thường. <code>search</code> tìm ở đâu đó trong chuỗi; <code>match</code> tìm từ đầu; <code>fullmatch</code> đòi toàn bộ chuỗi khớp; <code>sub</code> thay phần khớp.</p>
+<h3 id="92-_chainage_candidates-chap-nhan-ieu-gi">9.2. _chainage_candidates chấp nhận điều gì?</h3>
+<p>Hàm chuẩn hóa dấu cộng toàn chiều rộng <code>＋</code> và nhiều dấu cộng liên tiếp. Mẫu cho phép tiền tố bắt đầu bằng K/k/Y/y kèm một ít chữ, phần km 1–4 ký tự, dấu <code>+</code>, phần mét 2–3 ký tự. Nó chấp nhận một số ký tự OCR dễ nhầm ở vị trí số rồi đổi <code>O/o→0</code>, <code>I/l/|→1</code>.</p>
+<p>Nếu không có tiền tố, cặp số phải chiếm toàn bộ nội dung box. Điều này giúp giảm việc nhận nhầm một đoạn số trong địa chỉ hoặc chuỗi dài.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Đầu vào cho <code>extract_chainage</code> với list thường</th>
+<th>Kết quả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>["Km45+500"]</code></td>
+<td><code>"km45+500"</code></td>
+</tr>
+<tr>
+<td><code>["Krn48+7OO"]</code></td>
+<td><code>"km48+700"</code></td>
+</tr>
+<tr>
+<td><code>["Km41+50"]</code></td>
+<td><code>"km41+050"</code></td>
+</tr>
+<tr>
+<td><code>["48+700"]</code></td>
+<td><code>"km48+700"</code></td>
+</tr>
+<tr>
+<td><code>["Km549+500"]</code></td>
+<td><code>"km549+500"</code>, không xóa chữ số 5 đầu</td>
+</tr>
+<tr>
+<td><code>["Km404050"]</code></td>
+<td><code>None</code>, thiếu dấu cộng</td>
+</tr>
+<tr>
+<td><code>["Km40+8001"]</code></td>
+<td><code>None</code>, phần mét quá dài</td>
+</tr>
+<tr>
+<td><code>["28-07-2026"]</code></td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>["Km39+800", "Km89+800"]</code></td>
+<td><code>None</code>, có hai giá trị khác nhau</td>
+</tr>
+</tbody>
+</table></div>
+<p>Chuyển số qua <code>int()</code> rồi định dạng lại có thể bỏ số 0 đệm ở phần km và thêm số 0 đệm ở phần mét. Câu “không bịa/xóa chữ số” nên hiểu là không tùy tiện sửa giá trị để ép về một lý trình mong muốn; không phải giữ nguyên mọi ký tự hiển thị của chuỗi đầu vào.</p>
+<h3 id="93-vi-sao-co-_verify_chainage">9.3. Vì sao có _verify_chainage?</h3>
+<p>Một chuỗi khớp mẫu vẫn có thể sai ảnh thật. <code>Km89+800</code> và <code>Km39+800</code> đều đúng định dạng. Vì vậy chương trình đọc lại vùng chữ theo vài cách xử lý và so sánh kết quả.</p>
+<p>Các bước:</p>
+<ol>
+<li>Lấy box, chữ và confidence của lần đọc ban đầu.</li>
+<li>Nếu chữ phân tích ra đúng một ứng viên, thêm cặp <code>(giá_trị, confidence)</code> vào <code>observations</code>.</li>
+<li>Cắt bớt khoảng 10% chiều cao ở trên và dưới box; nếu hình chữ nhật không còn hợp lệ thì từ chối.</li>
+<li>Đổi vùng cắt thành ảnh xám.</li>
+<li>Chuẩn bị hai biến thể ngưỡng 230, 210 và một bản xám gốc.</li>
+<li>Đọc từng biến thể, gom các quan sát, có thể dừng sớm khi đủ điều kiện.</li>
+<li>Nếu chưa dừng sớm, áp dụng quy tắc quyết định cuối.</li>
+</ol>
+<h3 id="94-phep-nguong-anh-hoat-ong-ra-sao">9.4. Phép ngưỡng ảnh hoạt động ra sao?</h3>
+<pre><code class="language-python">np.where(gray &gt; threshold, 0, 255).astype(np.uint8)
+</code></pre>
+<p>Nếu pixel sáng hơn ngưỡng thì biến thành 0 (đen), còn lại thành 255 (trắng). Mục đích trong trường hợp này là biến nét chữ trắng sáng thành chữ đen trên nền trắng, giảm ảnh hưởng nền/bóng. <code>uint8</code> là kiểu số nguyên không dấu 8 bit, biểu diễn 0–255.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pixel xám</th>
+<th>Với ngưỡng 230</th>
+<th>Với ngưỡng 210</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>245</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>220</td>
+<td>255</td>
+<td>0</td>
+</tr>
+<tr>
+<td>80</td>
+<td>255</td>
+<td>255</td>
+</tr>
+</tbody>
+</table></div>
+<p>Điều kiện là <code>&gt;</code> nên pixel đúng bằng ngưỡng sẽ thành 255. Ngưỡng thấp hơn giữ thêm nét sáng vừa phải nhưng có thể nhận thêm nhiễu. Bản xám là phương án dự phòng vì không phải ảnh nào cũng có chữ trắng sáng.</p>
+<p>Đây là ngưỡng cố định theo kinh nghiệm, không tự thích nghi hoàn hảo với mọi ảnh. Hai lần đọc ảnh đã biến đổi vẫn dùng cùng mô hình và cùng thông tin ảnh; không thể xem chúng là hai phép đo độc lập hoàn toàn.</p>
+<h3 id="95-ieu-kien-dung-som">9.5. Điều kiện dừng sớm</h3>
+<p>Hàm trả ngay khi:</p>
+<ul>
+<li>Tất cả quan sát hợp lệ đến lúc đó chỉ cho một giá trị phân biệt.</li>
+<li>Có ít nhất hai quan sát.</li>
+<li>Có ít nhất hai quan sát đạt confidence ≥ 0.8.</li>
+</ul>
+<p>Ví dụ lần gốc <code>km45+500, 0.95</code>, lần ngưỡng 230 <code>km45+500, 0.93</code>: đủ điều kiện, không cần đọc các biến thể còn lại. Nó không chứng minh các lần chưa đọc chắc chắn sẽ đồng ý; đây là sự đánh đổi thời gian và mức bằng chứng.</p>
+<h3 id="96-ieu-kien-quyet-inh-cuoi">9.6. Điều kiện quyết định cuối</h3>
+<p><code>best</code> giữ confidence cao nhất của từng giá trị. <code>winner</code> là giá trị có confidence tốt nhất. <code>support</code> đếm số quan sát cho winner với confidence ≥ 0.5. <code>runner_up</code> là confidence tốt nhất trong các giá trị khác, hoặc 0 nếu không có.</p>
+<p>Chấp nhận khi thỏa một trong hai nhóm:</p>
+<pre><code class="language-text">A: support ≥ 2 VÀ best[winner] ≥ 0.75 VÀ runner_up &lt; 0.70
+HOẶC
+B: best[winner] ≥ 0.85 VÀ best[winner] − runner_up ≥ 0.25
+</code></pre>
+<p>Ví dụ A: cùng một giá trị được đọc 0.78 và 0.60, đối thủ tốt nhất 0.65 → chấp nhận theo A. Ví dụ B: winner 0.92, đối thủ 0.60 → chấp nhận theo B. Hai đối thủ 0.95 và 0.95 → không đạt A/B, trả <code>None</code>.</p>
+<p>Vì có nhánh B, <strong>không phải mọi trường hợp được chấp nhận đều cần hai lần đọc cùng giá trị</strong>. Và vì có ngưỡng cho đối thủ, <strong>không phải cứ xuất hiện bất kỳ mâu thuẫn nào cũng bị loại</strong>. Phải trình bày đúng công thức.</p>
+<h3 id="97-ocrlines-giu-quyet-inh-cuoi">9.7. OCRLines giữ quyết định cuối</h3>
+<pre><code class="language-python">lines = OCRLines(
+    [&quot;Km89+800&quot;],
+    chainage=None,
+    candidates=[&quot;km39+800&quot;, &quot;km89+800&quot;],
+    reason=&quot;Cần kiểm tra&quot;
+)
+</code></pre>
+<p><code>extract_chainage(lines)</code> thấy đây là <code>OCRLines</code> thì trả ngay <code>lines.chainage</code>, ở ví dụ là <code>None</code>. Nó không đọc lại chuỗi đầu tiên để bỏ qua quyết định từ chối của bước kiểm chứng.</p>
+<p>Nếu tham số là list thông thường, hàm mới phân tích các chuỗi và chỉ trả khi có một ứng viên duy nhất. Phân biệt kiểu đối tượng đầu vào là một câu hỏi vấn đáp rất hay.</p>
+<h3 id="98-tu-oc-mot-regex-on-gian-truoc-khi-oc-mau-that">9.8. Tự đọc một regex đơn giản trước khi đọc mẫu thật</h3>
+<p>Xét mẫu minh họa <code>r"Km([0-9]+)\+([0-9]{3})"</code>. Mẫu này được cố ý viết ngắn để học, chưa có đầy đủ quy tắc của <code>_chainage_candidates</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mảnh mẫu</th>
+<th>Máy sẽ tìm gì?</th>
+<th>Với chuỗi <code>Km45+500</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Km</code></td>
+<td>Hai ký tự K và m đúng như viết</td>
+<td>Khớp <code>Km</code></td>
+</tr>
+<tr>
+<td><code>([0-9]+)</code></td>
+<td>Một nhóm chứa ít nhất một chữ số</td>
+<td>Nhóm 1 giữ <code>45</code></td>
+</tr>
+<tr>
+<td><code>\+</code></td>
+<td>Dấu cộng thật trong văn bản</td>
+<td>Khớp <code>+</code></td>
+</tr>
+<tr>
+<td><code>([0-9]{3})</code></td>
+<td>Một nhóm chứa đúng ba chữ số</td>
+<td>Nhóm 2 giữ <code>500</code></td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-python">import re
+
+match = re.fullmatch(r&quot;Km([0-9]+)\+([0-9]{3})&quot;, &quot;Km45+500&quot;)
+if match:
+    print(match.group(1))  # 45, vẫn là chuỗi
+    print(match.group(2))  # 500, vẫn là chuỗi
+</code></pre>
+<p><code>fullmatch</code> yêu cầu toàn bộ chuỗi khớp. Với mẫu minh họa này, <code>Km45+50</code> bị từ chối vì phần mét chỉ có hai chữ số; <code>km45+500</code> bị từ chối vì chữ k viết thường. Mẫu thật trong dự án chấp nhận nhiều biến thể hơn. Vì vậy không thay mẫu thật bằng mẫu ngắn này khi chưa xét các trường hợp đang được hỗ trợ.</p>
+<p><strong>Parser</strong> là phần phân tích thông tin: nó có thể dùng regex để tìm nhóm, chuyển nhóm thành số và định dạng lại. <strong>Chuẩn hóa</strong> làm các cách viết tương đương về cùng một dạng. <strong>Kiểm tra định dạng</strong> hỏi chuỗi có đúng khuôn không. <strong>Kiểm chứng với ảnh</strong> hỏi kết quả có đủ bằng chứng để sử dụng không. <code>Km89+800</code> đúng khuôn vẫn có thể là OCR đọc nhầm ảnh ghi <code>Km39+800</code>.</p>
+<h3 id="99-tinh-tay-candidate-observation-support-va-margin">9.9. Tính tay candidate, observation, support và margin</h3>
+<p><strong>Candidate/ứng viên</strong> là một giá trị có thể là đáp án. <strong>Observation/quan sát</strong> là một kết quả của một lần đọc, kèm confidence. Một ứng viên có thể được nhiều quan sát ủng hộ.</p>
+<p>Giả sử sau các lần đọc, hàm gom được dữ liệu minh họa:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quan sát</th>
+<th>Giá trị</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>km45+500</code></td>
+<td>0.78</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>km45+500</code></td>
+<td>0.60</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>km45+800</code></td>
+<td>0.65</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tính lần lượt như code:</p>
+<ol>
+<li>Có <strong>3 quan sát</strong>, nhưng chỉ <strong>2 ứng viên</strong> khác nhau.</li>
+<li><code>best["km45+500"] = 0.78</code>: lấy điểm cao nhất của ứng viên này, không lấy trung bình hai điểm.</li>
+<li><code>best["km45+800"] = 0.65</code>. Vì 0.78 cao hơn 0.65, <code>winner</code> là <code>km45+500</code>.</li>
+<li><code>support = 2</code>: cả 0.78 và 0.60 đều đạt mức tối thiểu 0.5 để được đếm ủng hộ winner.</li>
+<li><code>runner_up = 0.65</code>: điểm tốt nhất của ứng viên còn lại. Khoảng cách điểm, thường gọi là <strong>margin</strong>, là <code>0.78 − 0.65 = 0.13</code>.</li>
+<li>Nhánh A yêu cầu <code>2 ≥ 2</code>, <code>0.78 ≥ 0.75</code> và <code>0.65 &lt; 0.70</code>: cả ba đúng, nên chấp nhận.</li>
+<li>Nhánh B không đạt vì 0.78 chưa tới 0.85. Chỉ cần A <strong>hoặc</strong> B đạt, nên kết quả vẫn được chấp nhận.</li>
+</ol>
+<p>Nếu thay điểm đối thủ 0.65 bằng 0.74, A không đạt vì <code>0.74 &lt; 0.70</code> sai; B vẫn không đạt. Hàm trả <code>None</code>. “Điểm cao nhất” mới chọn ứng viên để xét, chưa tự động có nghĩa “được chấp nhận”.</p>
+<p><strong>Threshold/ngưỡng</strong> là mốc dùng để ra quyết định. Ngưỡng ảnh 230 so với mức sáng pixel; ngưỡng confidence 0.75 so với điểm mô hình. Chúng cùng là mốc so sánh nhưng đo hai đại lượng khác nhau. Các mốc trong dự án là <strong>heuristic</strong>, tức quy tắc thực dụng được lựa chọn; vượt mốc không phải bằng chứng toán học rằng đáp án chắc chắn đúng.</p>
+<p><strong>Tự kiểm tra:</strong> hai lần đọc đều sai cùng một số có thể đồng ý với nhau không? <strong>Đáp án:</strong> có. Đồng thuận là thêm bằng chứng để quyết định, không thay thế hoàn toàn việc đánh giá bằng ảnh có nhãn đúng.</p>
+<h2 id="10-ngay-lan-uong-va-ten-anh">10. Ngày, làn đường và tên ảnh</h2>
+<h3 id="101-ngay-lay-o-au">10.1. Ngày lấy ở đâu?</h3>
+<p>Trong <code>extract_all</code>:</p>
+<pre><code class="language-python">result[&quot;date&quot;] = extract_exif_date(image_path) or extract_date(lines)
+</code></pre>
+<p><code>extract_exif_date</code> thử lần lượt các tag 36867, 36868, 306 mà <code>getexif()</code> cung cấp, phân tích dạng <code>2026:07:28 16:32:47</code>, đổi sang <code>28-07-2026</code>. Tag không đọc được hoặc sai định dạng thì tiếp tục. Đây không phải bảo đảm đọc mọi cách lưu EXIF trong mọi máy ảnh.</p>
+<p>Nếu EXIF không dùng được, <code>extract_date</code> tìm theo từng dòng OCR, ưu tiên mẫu tiếng Việt, rồi tiếng Anh, rồi dạng số trong mỗi dòng:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Chữ đọc được</th>
+<th>Ngày chuẩn hóa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2 thg 8, 2026</code></td>
+<td><code>02-08-2026</code></td>
+</tr>
+<tr>
+<td><code>28 July 2026</code></td>
+<td><code>28-07-2026</code></td>
+</tr>
+<tr>
+<td><code>17 Jul 2026 at 07:41:14</code></td>
+<td><code>17-07-2026</code></td>
+</tr>
+<tr>
+<td><code>28/07/2026</code></td>
+<td><code>28-07-2026</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>MONTH_MAP</code> đổi tên tháng thành số tháng. <code>zfill(2)</code> đệm ngày/tháng. Hàm trả mẫu khớp đầu tiên; không so sánh tất cả ngày để chọn ngày hợp lý nhất.</p>
+<p><strong>Giới hạn:</strong> nhánh OCR dùng regex chưa kiểm tra lịch bằng <code>datetime</code>, nên <code>31/02/2026</code> vẫn có thể thành <code>31-02-2026</code>. EXIF được ưu tiên theo chính sách code nhưng vẫn có thể sai do đồng hồ máy ảnh. Code chưa báo xung đột khi EXIF và chữ trên ảnh khác nhau.</p>
+<h3 id="102-chuan-hoa-tieng-viet">10.2. Chuẩn hóa tiếng Việt</h3>
+<p><code>_normalize_lane</code> thay dấu chấm, gạch dưới, gạch ngang, dấu phẩy bằng khoảng trắng, rồi gom khoảng trắng. <code>_fold_text</code> chuyển chữ thường, phân rã Unicode theo NFD, bỏ dấu kết hợp và đổi <code>đ</code> thành <code>d</code>.</p>
+<p>Vì vậy <code>Làn 1 trái tuyến</code> và <code>lan 1 trai tuyen</code> có thể được so sánh sau chuẩn hóa. NFD/NFC là các cách biểu diễn Unicode tương đương về chữ hiển thị; đây không phải mã hóa ảnh hoặc dịch sang tiếng Anh.</p>
+<h3 id="103-thu-tu-nhan-dang-lan">10.3. Thứ tự nhận dạng làn</h3>
+<p><code>extract_lane</code> duyệt các dòng:</p>
+<ol>
+<li>Sửa dấu nét dọc có khả năng là số 1 trong ngữ cảnh từ “làn”.</li>
+<li>Tìm mẫu rõ <code>Lan/Làn + số</code>.</li>
+<li>Nếu không có, thử mẫu rộng cho các lỗi như <code>Lair 2 ...</code>.</li>
+<li>Thử dạng viết tắt có số như <code>2tt</code>, <code>L1PT</code>.</li>
+<li>Sau khi xét các dòng mà chưa có kết quả, mới xét hướng không có số và một số giá trị cấu hình đứng riêng.</li>
+</ol>
+<p>Nhánh lấy phần làn cắt trước đoạn lý trình nếu tìm được ranh giới km. Mục tiêu là tránh gom số lý trình vào số làn.</p>
+<p><code>_lookup_abbreviation</code> ưu tiên ánh xạ trong JSON sau chuẩn hóa; tiếp theo là alias rõ; cuối cùng mới tự tạo tên từ số và hướng. Các khóa bắt đầu bằng <code>_</code> được bỏ qua như thông tin chú thích.</p>
+<h3 id="104-so-khop-gan-ung-la-gi">10.4. So khớp gần đúng là gì?</h3>
+<p>Nếu OCR viết sai một vài chữ, <code>_has_fuzzy_word</code> dùng <code>SequenceMatcher</code> để so độ giống của từng từ với từ đích. Ngưỡng mặc định là 0.64. Đây là điểm giống chuỗi, không phải xác suất nghiệp vụ đúng 64%.</p>
+<p>Code còn dùng các dòng lân cận làm ngữ cảnh để tìm “trai”, “phai”, “tuyen”. Cách này giúp khi OCR tách chữ sang dòng khác, nhưng cũng có khả năng lấy nhầm ngữ cảnh. Làn đường vì vậy vẫn là trường cần kiểm tra.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Chữ làn</th>
+<th>Kết quả tiêu biểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Làn 1 trái tuyến</code></td>
+<td><code>L1TT</code></td>
+</tr>
+<tr>
+<td><code>2tt</code></td>
+<td><code>L2TT</code></td>
+</tr>
+<tr>
+<td><code>1pt</code></td>
+<td><code>L1PT</code></td>
+</tr>
+<tr>
+<td><code>Phải tuyến</code></td>
+<td><code>PT</code>, không tự thêm số làn 1</td>
+</tr>
+<tr>
+<td><code>Lề phải</code></td>
+<td><code>LP</code> theo JSON hiện có</td>
+</tr>
+<tr>
+<td><code>Km40+050</code></td>
+<td>Không phải làn</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="105-tao-ten-bang-build_new_filename">10.5. Tạo tên bằng build_new_filename</h3>
+<p>Hàm kiểm tra có lý trình, tạo <code>parts=[chainage]</code>, thêm ngày nếu có, thêm làn nếu có và khác <code>LX</code>. Sau đó nối bằng <code>_</code>, loại các ký tự <code>&lt;&gt;:"/\|?*</code> trong phần tên, rồi ghép phần mở rộng được truyền vào.</p>
+<pre><code class="language-python">build_new_filename(&quot;km45+500&quot;, &quot;28-07-2026&quot;, &quot;L1TT&quot;, &quot;.jpg&quot;)
+# &quot;km45+500_28-07-2026_L1TT.jpg&quot;
+
+build_new_filename(&quot;km45+500&quot;, None, &quot;LX&quot;, &quot;.jpg&quot;)
+# &quot;km45+500.jpg&quot;
+
+build_new_filename(None, &quot;28-07-2026&quot;, &quot;L1TT&quot;, &quot;.jpg&quot;)
+# None
+</code></pre>
+<p>Hàm này không đọc ảnh, không lưu tệp và không tự giải quyết trùng tên. Nó chỉ tạo chuỗi đề xuất.</p>
+<h3 id="106-chuan-hoa-tren-giao-dien-chua-giong-parser-ocr">10.6. Chuẩn hóa trên giao diện chưa giống parser OCR</h3>
+<p><code>normalize_chainage</code> trong <code>main.py</code> chỉ bỏ khoảng trắng đầu/cuối, thêm <code>km</code> cho dạng <code>số+số</code> hoặc <code>số-số</code>, rồi đưa tiền tố km về chữ thường.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Gõ vào ô lý trình</th>
+<th>Sau normalize_chainage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>KM45+500</code></td>
+<td><code>km45+500</code></td>
+</tr>
+<tr>
+<td><code>45+500</code></td>
+<td><code>km45+500</code></td>
+</tr>
+<tr>
+<td><code>45-500</code></td>
+<td><code>km45-500</code></td>
+</tr>
+<tr>
+<td><code>abc</code></td>
+<td><code>abc</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Vì vậy <code>normalize_chainage</code> không phải bộ kiểm tra hợp lệ. <code>_compute_name</code> trên GUI tự ghép tên, không gọi lại bước loại ký tự cấm của <code>build_new_filename</code>. Đây là phần nên thống nhất khi phát triển tiếp.</p>
+<h3 id="107-phan-biet-metadata-chuan-hoa-va-tim-gan-ung">10.7. Phân biệt metadata, chuẩn hóa và tìm gần đúng</h3>
+<p><strong>Metadata</strong> là dữ liệu mô tả một dữ liệu khác. Ảnh là dữ liệu chính; thời gian chụp lưu trong EXIF là một phần mô tả đi kèm. Hãy hình dung dòng ngày in ngay trên tấm ảnh khác với thông tin ghi ở mặt sau: sửa hoặc mất một bên không có nghĩa bên kia cũng thay đổi. Trong app, ngày EXIF đọc được được ưu tiên theo quy tắc code; quy tắc ưu tiên không bảo đảm đồng hồ máy ảnh đã đặt đúng.</p>
+<p><strong>Unicode</strong> quy định cách nhận diện các ký tự như <code>à</code>, <code>đ</code>. <strong>UTF-8</strong> quy định cách biểu diễn chúng thành các byte để lưu hoặc truyền. <strong>NFD</strong> tách một số chữ có dấu thành chữ nền và dấu kết hợp. Ví dụ chữ <code>à</code> có thể được biểu diễn bằng <code>a</code> kèm dấu huyền. <code>_fold_text</code> dùng việc này để bỏ dấu khi so sánh, đồng thời đổi riêng <code>đ</code> thành <code>d</code>.</p>
+<p>Sau chuẩn hóa, <code>Làn 1 trái tuyến</code> có thể so với <code>lan 1 trai tuyen</code>. Nhưng nếu OCR đọc thành <code>Lair</code>, chỉ bỏ dấu chưa làm nó thành <code>lan</code>. <strong>Tìm gần đúng/fuzzy matching</strong> cho phép xét mức giống nhau giữa các chuỗi thay vì đòi giống hệt. Trong dự án, <code>_has_fuzzy_word</code> dùng điểm so sánh của <code>SequenceMatcher</code>; đó là mức giống chuỗi theo phép so sánh ấy, không phải confidence của mô hình OCR.</p>
+<p><strong>Ánh xạ/mapping</strong> là quan hệ tra từ giá trị này sang giá trị khác: <code>"Làn 1 trái tuyến" → "L1TT"</code>. <strong>Bí danh/alias</strong> là cách gọi khác được quy về một dạng chung. Bảng JSON lưu quy ước; logic trong <code>extract_lane</code> và các hàm tra cứu quyết định cách áp dụng quy ước đó.</p>
+<p><strong>Tự kiểm tra:</strong> chuyển <code>31/02/2026</code> thành <code>31-02-2026</code> đã chứng minh ngày hợp lệ chưa? <strong>Đáp án:</strong> chưa; đó mới là đổi cách viết. Kiểm tra lịch phải xét tháng 2 có ngày 31 hay không.</p>
+<h2 id="11-luu-tep-va-xu-ly-trung-ten">11. Lưu tệp và xử lý trùng tên</h2>
+<h3 id="111-lay-danh-sach-anh">11.1. Lấy danh sách ảnh</h3>
+<p><code>get_image_files</code> dùng <code>os.listdir(folder)</code>, sắp xếp tên bằng <code>sorted</code>, giữ phần mở rộng thuộc tập <code>.jpg</code>, <code>.jpeg</code>, <code>.png</code> và các bản viết hoa hoàn toàn. Sau đó ghép tên với đường dẫn thư mục.</p>
+<p>Thứ tự này là thứ tự chuỗi tên file, không phải ngày chụp. Hàm không đi xuống thư mục con. Nó chưa chuẩn hóa <code>.lower()</code> trước khi so nên đuôi hỗn hợp như <code>.JpG</code> bị bỏ qua; chưa kiểm tra <code>isfile</code>, nên thư mục có tên kết thúc <code>.jpg</code> cũng có thể bị đưa vào danh sách rồi lỗi khi mở ảnh.</p>
+<p>Trong benchmark có nơi dùng <code>suffix.lower()</code>, nhưng không được lấy hành vi đó gán cho GUI: phải đọc đúng hàm được GUI gọi.</p>
+<h3 id="112-thuat-toan-get_unique_path">11.2. Thuật toán get_unique_path</h3>
+<pre><code class="language-python">if not os.path.exists(dest_path):
+    return dest_path
+base, ext = os.path.splitext(dest_path)
+counter = 2
+while True:
+    new_path = f&quot;{base}_{counter}{ext}&quot;
+    if not os.path.exists(new_path):
+        return new_path
+    counter += 1
+</code></pre>
+<p>Giả sử đã có <code>km45+500.jpg</code>, <code>km45+500_2.jpg</code>; yêu cầu lưu <code>km45+500.jpg</code> thì thử tên gốc, <code>_2</code>, rồi trả <code>_3</code>. Nếu chỉ tên gốc và <code>_3</code> tồn tại, nó trả <code>_2</code>, không nhất thiết lấy số lớn nhất cộng 1.</p>
+<p><code>splitext</code> tách phần mở rộng cuối cùng. Hàm chỉ trả đường dẫn chưa tồn tại tại thời điểm kiểm tra, chưa tạo file.</p>
+<h3 id="113-copy_to_folder-va-rename_file">11.3. copy_to_folder và rename_file</h3>
+<p><code>copy_to_folder</code> tạo thư mục đích nếu chưa có bằng <code>os.makedirs(..., exist_ok=True)</code>, ghép đường dẫn, lấy tên không trùng, gọi <code>shutil.copy2</code>, rồi trả <code>(True, dest_path)</code>. Khi lỗi, trả <code>(False, str(e))</code>.</p>
+<p><code>copy2</code> sao chép dữ liệu và cố giữ metadata hệ thống tệp mà nền tảng hỗ trợ. Không nên hứa nó giữ mọi loại quyền và thuộc tính trên mọi hệ thống. Ảnh không bị OCR ghi lại; thay đổi pixel phục vụ nhận dạng chỉ nằm trong bộ nhớ.</p>
+<p><code>rename_file</code> dùng <code>os.rename</code> để đổi tên tại thư mục nguồn. Trong <code>main.py</code>, hàm này được import nhưng không được dùng trong hành động lưu hiện tại. Tên phương thức <code>_rename_all</code> có thể gây hiểu nhầm: phải nhìn lời gọi bên trong, thực tế là <code>copy_to_folder</code>.</p>
+<h3 id="114-khi-bam-luu">11.4. Khi bấm lưu</h3>
+<p><code>_rename_all</code> lấy nơi lưu, lọc các dòng có tên mới không rỗng, hỏi xác nhận, sao chép lần lượt, đếm thành công/thất bại và có thể mở thư mục đích.</p>
+<p>Một file lỗi không hoàn tác các file đã sao chép trước đó. Đây không phải giao dịch tất cả-hoặc-không. Nhấn lưu thêm lần nữa có thể tạo thêm bản <code>_2</code>, <code>_3</code>. Code chưa đánh dấu dòng nào đã lưu để tránh lặp.</p>
+<p>Tên sửa trực tiếp phải là tên file, nhưng code chưa ép ràng buộc này. Nếu nhập đường dẫn tuyệt đối hoặc <code>..</code>, việc ghép đường dẫn có thể đi ra ngoài thư mục đích dự kiến. Phần hoàn thiện nên kiểm tra tên, đường dẫn sau khi chuẩn hóa, tên dành riêng của Windows và ký tự không hợp lệ trước khi copy.</p>
+<p>Tránh trùng tên hiện tại gồm hai thao tác “kiểm tra tồn tại” rồi “ghi”. Nếu chương trình khác tạo cùng tên giữa hai thao tác, không có bảo đảm chống đua tuyệt đối. Với luồng lưu tuần tự thông thường của app, cơ chế hậu tố xử lý tình huống trùng tên thường gặp.</p>
+<h2 id="12-giao-dien-va-bang-tu-co-gian">12. Giao diện và bảng tự co giãn</h2>
+<h3 id="121-widget-va-bo-cuc">12.1. Widget và bố cục</h3>
+<p>Widget là thành phần giao diện: cửa sổ, nút, nhãn, ô nhập, thanh cuộn. <code>CTkFrame</code> là khung chứa; <code>CTkLabel</code> hiển thị chữ; <code>CTkEntry</code> cho nhập; <code>CTkButton</code> là nút.</p>
+<p><code>pack</code> sắp các phần theo cạnh, <code>grid</code> theo hàng/cột, <code>place</code> theo vị trí. Dự án dùng các cơ chế khác nhau ở những khung phù hợp; không tùy tiện trộn <code>pack</code> và <code>grid</code> cho các widget anh em chung một cha. <code>weight=1</code> cho phép hàng/cột nhận thêm không gian khi cửa sổ lớn lên. <code>sticky="nsew"</code> kéo widget về bốn hướng trong ô grid.</p>
+<h3 id="122-vi-sao-co-adaptivetable">12.2. Vì sao có AdaptiveTable?</h3>
+<p>Tên ảnh có thể rất dài; cửa sổ có thể nhỏ. Bảng cần giữ tiêu đề, cho cuộn, điều chỉnh cột theo nội dung và vẫn sửa được dữ liệu.</p>
+<p><code>AdaptiveTable</code> dùng hai canvas cho tiêu đề và thân bảng. Cuộn ngang điều khiển cả hai để cột vẫn thẳng hàng; cuộn dọc chỉ di chuyển thân. Kích thước cột bắt đầu từ <code>MINIMUM</code>, tính độ rộng mong muốn từ chữ và giới hạn nội dung bởi <code>MAXIMUM</code> ở bước đo.</p>
+<h3 id="123-fit_columns-chia-chieu-rong">12.3. fit_columns chia chiều rộng</h3>
+<p><code>target = max(available, sum(minimum))</code>. Khi cửa sổ quá hẹp, tổng cột vẫn không nhỏ hơn tổng tối thiểu; bảng dùng cuộn ngang.</p>
+<p>Nếu tổng độ rộng mong muốn lớn hơn target, từng cột co theo phần có thể co:</p>
+<pre><code class="language-text">spare = tổng(preferred − minimum)
+fraction = (target − tổng minimum) / max(spare, 1)
+width[i] = minimum[i] + int((preferred[i] − minimum[i]) × fraction)
+</code></pre>
+<p>Phần dư sau làm tròn hoặc không gian còn trống được chia 40% cho cột tên gốc (chỉ số 1), phần còn lại cho cột tên mới (chỉ số 5). <code>MAXIMUM</code> dùng để chặn độ rộng mong muốn khi đo; không phải giới hạn cứng cuối cùng, vì phần dư vẫn có thể được cộng vào hai cột tên.</p>
+<h3 id="124-rut-gon-ten-bang-tim-kiem-nhi-phan">12.4. Rút gọn tên bằng tìm kiếm nhị phân</h3>
+<p><code>shorten_filename</code> đo độ rộng chữ bằng font, không chỉ đếm số ký tự. Nếu tên không vừa, nó giữ một phần đầu và đuôi với dấu <code>…</code> ở giữa.</p>
+<p>Thay vì thử từng độ dài, nó duy trì <code>low/high</code>, thử điểm giữa: nếu vừa thì thử giữ thêm chữ, nếu không vừa thì giảm. Đây là <strong>tìm kiếm nhị phân</strong>. Phần đuôi lấy khoảng một phần ba số ký tự giữ lại. Tên thực trong dữ liệu không bị đổi; chỉ nhãn hiển thị rút gọn.</p>
+<p><code>measure</code> được truyền vào như một hàm đo. Ví dụ minh họa dùng <code>len</code> để giả sử mọi ký tự rộng bằng nhau; giao diện thật dùng phép đo pixel của font.</p>
+<h3 id="125-tri-hoan-cap-nhat-va-cache-o-rong">12.5. Trì hoãn cập nhật và cache độ rộng</h3>
+<p><code>schedule_layout</code> chỉ đặt một lịch <code>_layout</code> sau 80 ms khi chưa có lịch chờ. Nhiều lần gõ/thêm dòng gần nhau được gom lại, tránh bố trí lại ở từng sự kiện. Đây là gom cập nhật; không phải chạy một tác vụ OCR mỗi 80 ms.</p>
+<p><code>_width_cache</code> nhớ kết quả đo theo cặp <code>(cột, chuỗi)</code>. Nếu chiều rộng/scale không đổi thì không bố trí lại toàn bộ các ô. Tooltip sau 500 ms cho xem tên đầy đủ. <code>clear</code> và <code>destroy</code> hủy các lịch/tài nguyên liên quan để tránh callback vào thành phần đã bị xóa.</p>
+<p><strong>Giới hạn quy mô:</strong> code vẫn giữ widget cho mọi dòng, và mỗi lượt tính bố cục xem dữ liệu các dòng. Đây chưa phải bảng chỉ dựng các dòng đang nhìn thấy. Với rất nhiều ảnh, giao diện và bộ nhớ có thể là điểm nghẽn.</p>
+<h3 id="126-hieu-thuat-toan-giao-dien-bang-vi-du-nho">12.6. Hiểu thuật toán giao diện bằng ví dụ nhỏ</h3>
+<p><strong>Thuật toán/algorithm</strong> là trình tự bước để giải một việc. Không phải thuật toán nào cũng liên quan đến AI: thử <code>a.jpg</code>, rồi <code>a_2.jpg</code> để tránh trùng tên cũng là một thuật toán.</p>
+<p><strong>Tìm kiếm nhị phân/binary search</strong> giảm phạm vi tìm khoảng một nửa mỗi lần. Ví dụ đang tìm số ký tự nhiều nhất có thể giữ, từ 0 đến 12: thử giữ 6; nếu vừa thì tìm tiếp trong 6–12, nếu quá rộng thì tìm trong 0–5. Làm tiếp đến khi không thể giữ thêm. Trong bảng thật, <code>shorten_filename</code> đo độ rộng bằng font; chữ <code>W</code> và <code>i</code> không nhất thiết chiếm cùng chiều rộng.</p>
+<p><strong>Bố cục/layout</strong> là cách xếp và chia không gian cho thành phần giao diện. Trong <code>fit_columns</code>, <code>minimum</code> là độ rộng tối thiểu, <code>preferred</code> là độ rộng mong muốn, <code>available</code> là chỗ hiện có. Giả sử một cột có tối thiểu 100 và mong muốn 160 pixel, phần có thể co là 60. Nếu hệ số giữ phần dư là 0.5, cột đó nhận <code>100 + 60 × 0.5 = 130</code> pixel trước bước chia phần dư chung.</p>
+<p><strong>Cache độ rộng</strong> giữ kết quả đo một chuỗi để dùng lại. <strong>Gom cập nhật</strong> giảm số lần bố trí lại khi nhiều sự kiện đến gần nhau. Hai việc tiết kiệm công việc khác nhau: một việc tránh đo lại cùng nội dung, một việc tránh xếp lại bảng quá thường xuyên.</p>
+<p><strong>Tooltip</strong> là hộp thông tin xuất hiện khi giữ chuột trên thành phần. Nhãn hiển thị <code>IMG_…jpg</code> có thể được rút gọn để vừa cột; tên đầy đủ vẫn được giữ trong dữ liệu và hiện qua tooltip. Rút gọn trên màn hình chưa đổi tên tệp trên ổ đĩa.</p>
+<h2 id="13-tap-chay-code-bang-mom-tung-buoc">13. Tập “chạy code bằng mồm” từng bước</h2>
+<h3 id="131-cong-thuc-tra-loi-mot-ham-bat-ky">13.1. Công thức trả lời một hàm bất kỳ</h3>
+<p>Luôn nói theo 6 câu: <strong>Ai gọi? Nhận gì? Biến nào đang giữ gì? Điều kiện chọn nhánh nào? Trả gì? Có thay đổi ảnh/tệp/giao diện hay không?</strong> Nếu có vòng lặp, nói rõ lượt đầu, điều kiện tiếp tục và điều kiện thoát.</p>
+<p>Đừng chỉ đọc tên lệnh. Câu “gọi build_new_filename” chưa chứng minh hiểu; câu “hàm nhận ba trường đã trích xuất, bỏ trường tùy chọn rỗng, nối bằng gạch dưới và trả chuỗi, chưa lưu file” thể hiện hiểu hơn.</p>
+<h3 id="132-tinh-huong-a-nhan-dang-ro-mot-anh">13.2. Tình huống A — nhận dạng rõ một ảnh</h3>
+<p>Giả sử ảnh <code>A.JPG</code> không có ngày EXIF đọc được. Đây là <strong>dữ liệu giả định để theo dõi</strong>, không phải cam kết OCR luôn đọc đúng ảnh như vậy:</p>
+<pre><code class="language-text">Chữ OCR: 28 July 2026 / Làn 1 trái tuyến / Km45+500
+Lần gốc lý trình: km45+500, 0.95
+Lần đọc ngưỡng 230: km45+500, 0.93
+Ô ngày và ô làn đều bật.
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bước</th>
+<th>Hàm/biến</th>
+<th>Giá trị hoặc hành động</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>_start_scan</code></td>
+<td><code>files=[.../A.JPG]</code>, <code>processing=True</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>_scan_worker</code></td>
+<td><code>i=0</code>, <code>total=1</code>, tạo session cho lượt quét</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>extract_all</code></td>
+<td>Tạo dict kết quả với các trường chưa có giá trị</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>session.read</code></td>
+<td>Chưa có boxes → trả <code>None</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>run_ocr</code></td>
+<td>Đọc vùng trên phải, thấy box lý trình</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>_verify_chainage</code></td>
+<td>Hai quan sát cùng giá trị, cả hai ≥0.8 → dừng sớm</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>run_ocr</code></td>
+<td>Trả <code>OCRLines</code> có <code>chainage="km45+500"</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>extract_all</code></td>
+<td>EXIF không có → ngày OCR <code>28-07-2026</code>; làn <code>L1TT</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Worker</td>
+<td><code>.JPG</code> thành <code>.jpg</code>, tạo tên <code>km45+500_28-07-2026_L1TT.jpg</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>_add_row</code></td>
+<td>Tạo ô nhập, biến Tk và nhãn cho dòng 1</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>_scan_done</code></td>
+<td>Tính lại tên theo ô chọn, bật lưu, tiến độ 1</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>_rename_all</code></td>
+<td>Sau xác nhận mới gọi copy, ghi ảnh mới trên ổ đĩa</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nói được câu này là quan trọng: “Trước bước 12, app mới đọc ảnh và hiển thị chuỗi tên; chưa tạo ảnh kết quả.” Việc Reader tải mô hình ở lần đầu là hoạt động môi trường riêng, không phải ghi bản sao ảnh.</p>
+<h3 id="133-tinh-huong-b-hai-so-mau-thuan">13.3. Tình huống B — hai số mâu thuẫn</h3>
+<p>Quan sát gốc là <code>km39+800, 0.95</code>; ba lần đọc sau là <code>km89+800, 0.95</code>.</p>
+<pre><code class="language-text">observations = [(39..., .95), (89..., .95), (89..., .95), (89..., .95)]
+values = {km39+800, km89+800}
+best = {km39+800: .95, km89+800: .95}
+</code></pre>
+<p>Không dừng sớm vì có hai giá trị. Dù winner nào được chọn khi bằng điểm, đối thủ vẫn 0.95: A thất bại vì runner_up không &lt;0.7; B thất bại vì chênh lệch 0. <code>chainage=None</code>.</p>
+<p>Các dòng ngày/làn vẫn được giữ. <code>build_new_filename(None, ...)</code> trả <code>None</code>, worker dùng chuỗi rỗng cho tên mới và gắn <code>warn</code>. Người dùng xem ảnh rồi nhập lý trình. Không được nói “89 được đọc nhiều hơn nên chắc chắn được chọn”: thuật toán không phải bỏ phiếu đa số đơn thuần.</p>
+<h3 id="134-tinh-huong-c-nhap-tay-va-tat-ngay">13.4. Tình huống C — nhập tay và tắt ngày</h3>
+<p>Dòng có <code>date="28-07-2026"</code>, <code>lane="L1TT"</code>, <code>ext=".jpg"</code>; bạn nhập <code>45+500</code>, tắt ngày và giữ làn.</p>
+<ol>
+<li><code>var_chainage.get()</code> trả <code>"45+500"</code>.</li>
+<li><code>normalize_chainage</code> trả <code>"km45+500"</code>.</li>
+<li><code>_compute_name</code> tạo <code>parts=["km45+500"]</code>.</li>
+<li>Ô ngày tắt → không thêm ngày, dù <code>data["date"]</code> vẫn có dữ liệu.</li>
+<li>Ô làn bật và làn hợp lệ theo điều kiện → thêm <code>"L1TT"</code>.</li>
+<li><code>var_new.set("km45+500_L1TT.jpg")</code>.</li>
+</ol>
+<p>Ô lý trình không nhất thiết tự đổi chữ đang hiển thị sang dạng có <code>km</code>: hàm dùng biến cục bộ <code>ch</code> để tạo tên, không <code>.set()</code> lại <code>var_chainage</code>. Nhãn trạng thái ban đầu cũng chưa được tính lại toàn diện khi sửa tay.</p>
+<h3 id="135-tinh-huong-d-ten-ich-trung-hai-lan">13.5. Tình huống D — tên đích trùng hai lần</h3>
+<p>Đích đã có tên gốc và <code>_2</code>. <code>get_unique_path</code> thử gốc → tồn tại; thử <code>_2</code> → tồn tại; tăng counter lên 3; thử <code>_3</code> → chưa tồn tại; trả <code>_3</code>; <code>copy2</code> tạo bản sao. Tên trong ô giao diện có thể vẫn là tên dự kiến vì <code>_rename_all</code> chưa cập nhật ô bằng đường dẫn thực mà hàm copy trả về.</p>
+<h3 id="136-tinh-huong-e-anh-bi-hong">13.6. Tình huống E — ảnh bị hỏng</h3>
+<p><code>Image.open</code> phát sinh lỗi; <code>extract_all</code> bắt lỗi, ghi <code>error</code>, trả dict. Worker thường vẫn tạo dòng có tên rỗng, ghi lý do và tiếp tục ảnh sau. Nhưng lỗi xảy ra bên ngoài <code>extract_all</code>, chẳng hạn lỗi gọi giao diện lúc đóng app, không được bảo đảm xử lý bởi khối bắt lỗi này.</p>
+<h3 id="137-tinh-huong-f-cache-co-va-khong-co">13.7. Tình huống F — cache có và không có</h3>
+<p>Ảnh đầu giúp học ba vùng. Ảnh sau cùng kích thước và bố cục phù hợp: đọc mới chữ tại tọa độ đó, xác minh lý trình và trả giá trị của ảnh sau. Nếu ảnh sau đổi kích thước: <code>read</code> báo <code>no_layout</code>, trả <code>None</code>, <code>run_ocr</code> lại dò vùng. Nếu cùng kích thước nhưng lý trình mâu thuẫn sau khi đọc cache: có thể trả <code>OCRLines</code> cần kiểm tra mà không dò toàn ảnh.</p>
+<h3 id="138-tinh-huong-g-khong-thay-chu-ly-trinh">13.8. Tình huống G — không thấy chữ lý trình</h3>
+<p>Vùng trên phải không có box nghi lý trình → thử toàn ảnh. Toàn ảnh cũng không có → trả <code>OCRLines</code> với lý do không tìm thấy dòng rõ. Không có vòng lặp quét mãi. Hai lần gọi <code>_read_region</code> trong nhánh này không có nghĩa mọi tình huống OCR chỉ dùng đúng hai lần nhận dạng.</p>
+<h2 id="14-thuc-hanh-tren-may-tu-so-0">14. Thực hành trên máy từ số 0</h2>
+<h3 id="141-chuan-bi-noi-tap">14.1. Chuẩn bị nơi tập</h3>
+<p>Tạo thư mục <code>bai_tap</code> trong dự án bằng File Explorer. Tạo thư mục ảnh thử chứa <strong>bản sao</strong> 3–5 ảnh: một ảnh rõ, một ảnh khó và hai ảnh có thể sinh tên giống nhau. Chỉ cần dùng bản sao để dễ làm lại bài, không phải vì nút lưu hiện tại cố ý đổi ảnh gốc.</p>
+<p>Để tạo file Python, mở Notepad, dán code, Save As, chọn “All files”, chọn UTF-8 và đặt tên <code>bai_01.py</code>. Bật hiển thị phần mở rộng trong File Explorer để tránh tên thật là <code>bai_01.py.txt</code>.</p>
+<p>Mở PowerShell trong thư mục dự án, hoặc chạy:</p>
+<pre><code class="language-powershell">Set-Location -LiteralPath 'D:\Tài liệu học\Đồ án\Test1'
+</code></pre>
+<p>Các lệnh dưới đây dùng Python đã tìm thấy trên máy tại lúc soạn tài liệu. Nếu chuyển sang máy khác, thay đường dẫn Python theo kết quả kiểm tra, không chép tên tài khoản <code>Admin</code> một cách máy móc.</p>
+<h3 id="142-kiem-tra-va-mo-ung-dung">14.2. Kiểm tra và mở ứng dụng</h3>
+<pre><code class="language-powershell">powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\launch.ps1 -CheckOnly
+</code></pre>
+<p>Lệnh này chỉ dò và báo Python được chọn; không mở cửa sổ ứng dụng. <code>ExecutionPolicy Bypass</code> ở lệnh này áp dụng cho tiến trình PowerShell được gọi, không phải hướng dẫn đổi vĩnh viễn chính sách của máy.</p>
+<pre><code class="language-powershell">&amp; 'C:\Users\Admin\anaconda3\python.exe' --version
+&amp; 'C:\Users\Admin\anaconda3\python.exe' -B main.py
+</code></pre>
+<p>Hoặc nhấp đúp <code>run.bat</code>. Nếu dùng dòng lệnh, để cửa sổ terminal mở để xem lỗi.</p>
+<p>Khi môi trường thực sự thiếu thư viện, cài bằng đúng Python sẽ chạy app:</p>
+<pre><code class="language-powershell">&amp; 'C:\Users\Admin\anaconda3\python.exe' -m pip install easyocr customtkinter pillow
+</code></pre>
+<p>Không cần chạy lệnh cài nếu ứng dụng đã hoạt động. Dự án chưa có bộ phiên bản phụ thuộc được khóa để đảm bảo cài mới trên mọi máy giống nhau. <code>install.bat</code> dùng <code>pip</code> chung và thông báo hoàn tất chưa kiểm tra đầy đủ mã lỗi; luôn đọc kết quả cài thực tế.</p>
+<h3 id="143-bai-1-tu-ghep-ten-khong-dung-ocr">14.3. Bài 1 — tự ghép tên, không dùng OCR</h3>
+<p>Lưu đoạn này vào <code>bai_tap/bai_01.py</code>:</p>
+<pre><code class="language-python">chainage = &quot;km45+500&quot;
+date = &quot;28-07-2026&quot;
+lane = &quot;L1TT&quot;
+parts = [chainage]
+if date:
+    parts.append(date)
+if lane:
+    parts.append(lane)
+new_name = &quot;_&quot;.join(parts) + &quot;.jpg&quot;
+print(new_name)
+</code></pre>
+<p>Chạy:</p>
+<pre><code class="language-powershell">&amp; 'C:\Users\Admin\anaconda3\python.exe' -B .\bai_tap\bai_01.py
+</code></pre>
+<p><strong>Đạt khi:</strong> đoán được đầu ra trước khi chạy; đổi <code>date=None</code> và giải thích vì sao ngày biến mất; chỉ ra đoạn này chưa đọc hoặc sao chép ảnh.</p>
+<h3 id="144-bai-2-tu-viet-ham-co-kiem-tra">14.4. Bài 2 — tự viết hàm có kiểm tra</h3>
+<p>Viết hàm <code>make_name(chainage, date, lane)</code> trả <code>None</code> nếu thiếu lý trình, bỏ ngày/làn rỗng. Gọi ít nhất 4 trường hợp: đủ dữ liệu, thiếu ngày, thiếu làn, thiếu lý trình.</p>
+<p><strong>Gợi ý đáp án:</strong> đưa đoạn bài 1 vào hàm, thêm <code>if not chainage: return None</code>, rồi <code>return new_name</code>. Thử <code>assert make_name(None, "28-07-2026", "L1TT") is None</code>. <code>assert</code> yêu cầu biểu thức đúng; sai sẽ báo <code>AssertionError</code>.</p>
+<h3 id="145-bai-3-dung-parser-that-chua-nap-mo-hinh-ocr">14.5. Bài 3 — dùng parser thật, chưa nạp mô hình OCR</h3>
+<p>Tạo file <code>hoc_parser.py</code> <strong>ngay cạnh <code>ocr_engine.py</code> ở thư mục gốc dự án</strong> để import dễ dàng:</p>
+<pre><code class="language-python">from ocr_engine import extract_chainage, extract_date, extract_lane, build_new_filename
+
+lines = [&quot;28 July 2026&quot;, &quot;Làn 1 trái tuyến&quot;, &quot;Krn48+7OO&quot;]
+chainage = extract_chainage(lines)
+date = extract_date(lines)
+raw, lane = extract_lane(lines, {})
+print(chainage)
+print(date)
+print(lane)
+print(build_new_filename(chainage, date, lane, &quot;.jpg&quot;))
+</code></pre>
+<p>Chạy <code>&amp; 'C:\Users\Admin\anaconda3\python.exe' -B .\hoc_parser.py</code>. Dự đoán lần lượt: <code>km48+700</code>, <code>28-07-2026</code>, <code>L1TT</code>, <code>km48+700_28-07-2026_L1TT.jpg</code>.</p>
+<p>Import engine vẫn thử nạp thư viện Torch để xử lý tương thích; bài này không gọi <code>get_reader</code> nên không cần nạp mô hình EasyOCR. Đổi thêm một dòng <code>Km89+800</code> và giải thích vì sao lý trình trở thành <code>None</code>.</p>
+<h3 id="146-bai-4-tu-viet-tranh-trung-ten">14.6. Bài 4 — tự viết tránh trùng tên</h3>
+<p>Trước tiên mô phỏng bằng tập tên, chưa ghi tệp:</p>
+<pre><code class="language-python">existing = {&quot;anh.jpg&quot;, &quot;anh_2.jpg&quot;, &quot;anh_4.jpg&quot;}
+counter = 2
+candidate = &quot;anh.jpg&quot;
+while candidate in existing:
+    candidate = f&quot;anh_{counter}.jpg&quot;
+    counter += 1
+print(candidate)
+</code></pre>
+<p><strong>Đáp án:</strong> <code>anh_3.jpg</code>. Lập bảng giá trị <code>candidate</code>, <code>counter</code> qua từng lượt. Sau đó so với <code>get_unique_path</code>: chương trình thật kiểm tra ổ đĩa bằng <code>os.path.exists</code>.</p>
+<h3 id="147-bai-5-them-cau-hinh-nghiep-vu">14.7. Bài 5 — thêm cấu hình nghiệp vụ</h3>
+<p>Sao lưu <code>abbreviations.json</code>, thêm một ánh xạ thử như <code>"Làn 5 trái tuyến": "L5TT"</code> với dấu phẩy đúng vị trí. Đóng rồi mở lại app vì JSON được nạp ở đầu chương trình. Dùng bài parser để thử ánh xạ. Không thêm chú thích <code>//</code> vào JSON; JSON này cần đúng cú pháp.</p>
+<p><strong>Đạt khi:</strong> giải thích được vì sao sửa JSON không cần sửa thuật toán, và vì sao giá trị chưa tự cập nhật ở app đang mở.</p>
+<h3 id="148-bai-6-them-kiem-tra-ngay-hop-le-trong-ban-tap">14.8. Bài 6 — thêm kiểm tra ngày hợp lệ trong bản tập</h3>
+<p>Trong file bài tập riêng, viết hàm nhận chuỗi <code>dd-mm-yyyy</code>, dùng <code>datetime.strptime(value, "%d-%m-%Y")</code>. Trả <code>True</code> nếu phân tích được, bắt <code>ValueError</code> để trả <code>False</code>.</p>
+<p><strong>Ca kiểm tra:</strong> <code>28-07-2026</code> đúng; <code>31-02-2026</code> sai; <code>29-02-2024</code> đúng; <code>29-02-2026</code> sai. Đây là bài cải tiến đề xuất, chưa phải chức năng đã có trong parser ngày OCR hiện tại.</p>
+<h3 id="149-bai-7-tu-dung-lai-phien-ban-nho">14.9. Bài 7 — tự dựng lại phiên bản nhỏ</h3>
+<p>Làm theo thứ tự để mỗi bước đều có chương trình chạy được:</p>
+<ol>
+<li>Một script ghép tên từ ba chuỗi nhập sẵn.</li>
+<li>Thêm hàm lấy danh sách ảnh trong thư mục thử.</li>
+<li>Thêm copy và hậu tố trùng tên, báo tên thực đã tạo.</li>
+<li>Thêm parser với các dòng chữ giả lập.</li>
+<li>Thay dòng giả lập bằng <code>extract_all</code> trên một ảnh.</li>
+<li>Lặp nhiều ảnh và in kết quả; kiểm tra trước khi lưu.</li>
+<li>Tạo cửa sổ có nút chọn thư mục và bảng đơn giản.</li>
+<li>Đưa OCR sang worker, cập nhật giao diện qua lịch sự kiện.</li>
+<li>Thêm sửa tay, định dạng tên, thông báo lỗi, kiểm thử.</li>
+</ol>
+<p><strong>Tiêu chuẩn hoàn thành:</strong> tự viết được bản đơn giản có cùng luồng nghiệp vụ và giải thích phần mình dùng từ thư viện. Không cần tự tái tạo mô hình OCR để làm chủ ứng dụng này.</p>
+<h2 id="15-oc-loi-kiem-thu-va-sua-co-kiem-soat">15. Đọc lỗi, kiểm thử và sửa có kiểm soát</h2>
+<h3 id="151-ba-loai-loi">15.1. Ba loại lỗi</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Loại</th>
+<th>Ví dụ</th>
+<th>Cách tiếp cận</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lỗi cú pháp</td>
+<td>Thiếu <code>:</code>, thụt lề sai, dấu nháy chưa đóng</td>
+<td>Python thường báo trước khi chạy đến chức năng</td>
+</tr>
+<tr>
+<td>Lỗi lúc chạy</td>
+<td>Không tìm thấy ảnh, thiếu module, JSON sai</td>
+<td>Xem traceback và dữ liệu gây lỗi</td>
+</tr>
+<tr>
+<td>Lỗi logic</td>
+<td>Chạy được nhưng chọn sai lý trình hoặc ngày</td>
+<td>Có đầu vào cụ thể và kết quả mong đợi để đối chiếu</td>
+</tr>
+</tbody>
+</table></div>
+<p>Traceback là chuỗi lời gọi dẫn tới lỗi. Đọc dòng cuối để biết loại lỗi, rồi tìm dòng gần nhất thuộc code của mình, kiểm tra biến đầu vào tại đó. Đừng thấy tên thư viện ở traceback rồi kết luận ngay thư viện bị lỗi.</p>
+<h3 id="152-bang-chan-oan-nhanh">15.2. Bảng chẩn đoán nhanh</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Hiện tượng</th>
+<th>Kiểm tra đầu tiên</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nhấp app không mở</td>
+<td><code>startup.log</code>, chạy <code>main.py</code> bằng Python có console</td>
+</tr>
+<tr>
+<td><code>ModuleNotFoundError</code></td>
+<td>Đang dùng Python nào, thư viện đã cài đúng môi trường chưa</td>
+</tr>
+<tr>
+<td><code>JSONDecodeError</code></td>
+<td>Dấu phẩy, dấu nháy, ngoặc trong JSON</td>
+</tr>
+<tr>
+<td>Không có ảnh</td>
+<td>Chọn đúng thư mục trực tiếp, đúng phần mở rộng chưa</td>
+</tr>
+<tr>
+<td>Quét lần đầu lâu</td>
+<td>Import thư viện, nạp/tải mô hình; kiểm tra thông báo thực tế</td>
+</tr>
+<tr>
+<td>Ngày khác chữ trên ảnh</td>
+<td>EXIF có đang được ưu tiên không</td>
+</tr>
+<tr>
+<td>Có ngày/làn nhưng tên trống</td>
+<td>Lý trình chưa được chấp nhận</td>
+</tr>
+<tr>
+<td>Chữ tên gốc có <code>…</code></td>
+<td>Đây có thể chỉ là rút gọn hiển thị, rê chuột để xem đầy đủ</td>
+</tr>
+<tr>
+<td>Lưu thất bại</td>
+<td>Quyền ghi, tên nhập tay, đường dẫn, ảnh còn tồn tại, dung lượng</td>
+</tr>
+<tr>
+<td>Tên lưu có <code>_2</code></td>
+<td>Có tên đó ở thư mục đích hoặc đã bấm lưu trước</td>
+</tr>
+<tr>
+<td>Đổi tên tay rồi mất sửa</td>
+<td>Đổi lý trình/ô chọn kích hoạt tính lại tên</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="153-chay-kiem-thu-hoi-quy">15.3. Chạy kiểm thử hồi quy</h3>
+<p>Tại thư mục gốc dự án:</p>
+<pre><code class="language-powershell">&amp; 'C:\Users\Admin\anaconda3\python.exe' -B -m unittest test_ocr_regressions -v
+</code></pre>
+<p>Tại lần kiểm tra khi soạn tài liệu, <strong>17/17 test đạt</strong>. Thời gian phần test báo khoảng 0.353 giây; không bao gồm toàn bộ thời gian khởi động/import của lệnh. Đây là kiểm thử logic, không phải đo OCR trên 17 ảnh thật.</p>
+<p><code>unittest.TestCase</code> tổ chức các bài kiểm tra; phương thức bắt đầu <code>test_</code> là test. <code>assertEqual</code> so kết quả, <code>assertIsNone</code> yêu cầu chưa có giá trị. <code>subTest</code> cho chạy nhiều tình huống con nhưng số phương thức test vẫn là 17.</p>
+<h3 id="154-mock-la-gi-va-tai-sao-can">15.4. Mock là gì và tại sao cần?</h3>
+<p>Một số test dùng <code>unittest.mock.patch</code> để thay hàm OCR bằng kết quả có kiểm soát. Ví dụ giả lập lần đọc thứ nhất là 39+800 và các lần sau là 89+800, rồi xem logic có từ chối không.</p>
+<p>Lợi ích: chạy nhanh, không phụ thuộc mô hình đọc cùng ảnh mỗi lần, tạo được đúng tình huống lỗi muốn kiểm tra. Giới hạn: test như vậy kiểm tra luật xử lý và luồng gọi, không chứng minh mô hình OCR thật đọc đúng ảnh.</p>
+<p><code>TemporaryDirectory</code> tạo thư mục thử tạm; test tạo ảnh ở đó và tự dọn sau khi xong. Không cần dùng ảnh cá nhân để kiểm thử các nhánh thuần logic.</p>
+<h3 id="155-cac-nhom-test-hien-co">15.5. Các nhóm test hiện có</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th>Nội dung được kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ChainageTests</code></td>
+<td>Không bịa lý trình từ chuỗi sai; giữ giá trị số; từ chối nhiều ứng viên; tôn trọng quyết định OCRLines</td>
+</tr>
+<tr>
+<td><code>LaneAliasTests</code></td>
+<td>Alias có số/không số; không nhận số ngày/km làm làn; tôn trọng JSON</td>
+</tr>
+<tr>
+<td><code>PipelineTests</code></td>
+<td>Số lần dò vùng; fallback toàn ảnh; giữ ngày/làn khi lý trình mơ hồ; mâu thuẫn/dừng sớm; cache đọc dữ liệu mới</td>
+</tr>
+</tbody>
+</table></div>
+<p>Các script <code>test_ocr.py</code>, <code>test_ocr2.py</code> chủ yếu in kết quả trên đường dẫn ảnh cụ thể. Tên file có <code>test</code> không tự làm nó thành bộ kiểm thử có khẳng định mong đợi như <code>unittest</code>.</p>
+<h3 id="156-quy-trinh-sua-mot-loi">15.6. Quy trình sửa một lỗi</h3>
+<ol>
+<li>Ghi lại ảnh hoặc chuỗi đầu vào gây lỗi và kết quả đúng đã đối chiếu.</li>
+<li>Tìm tầng gây lỗi: OCR đọc sai chữ, parser sai luật, tên ghép sai hay copy thất bại.</li>
+<li>Nếu lỗi logic tái hiện được bằng chuỗi, viết test cho đúng lỗi đó.</li>
+<li>Sửa phần nhỏ nhất có liên quan, không chỉnh nhiều ngưỡng cùng lúc rồi không biết cái nào có tác dụng.</li>
+<li>Chạy test liên quan và bộ hồi quy; nếu sửa OCR ảnh thì đo thêm trên ảnh thật.</li>
+<li>Kiểm tra có tăng số kết quả sai được chấp nhận hay không, không chỉ nhìn số trường được điền tăng lên.</li>
+</ol>
+<p>Git giúp xem thay đổi và giữ lịch sử. <code>git status --short</code> cho biết file thay đổi; <code>git diff -- ocr_engine.py</code> cho xem khác biệt. Commit là mốc ghi lại thay đổi có chủ đích, không đồng nghĩa đã tải dự án lên Internet. Khi đang có thay đổi của người khác, không dùng lệnh hoàn tác toàn bộ để “làm sạch” mà chưa hiểu chúng.</p>
+<h3 id="157-test-mock-va-regression-qua-cung-mot-yeu-cau">15.7. Test, mock và regression qua cùng một yêu cầu</h3>
+<p>Yêu cầu: khi không có lý trình, hàm tạo tên phải trả <code>None</code>. Một <strong>test/kiểm thử</strong> đưa đầu vào cụ thể vào hàm và so kết quả với điều mong đợi:</p>
+<pre><code class="language-python">assert build_new_filename(None, &quot;28-07-2026&quot;, &quot;L1TT&quot;, &quot;.jpg&quot;) is None
+</code></pre>
+<p><code>assert</code> ở đây hỏi “kết quả có đúng là <code>None</code> không?”. Nếu sai, test báo thất bại. Test này kiểm tra quy tắc tạo tên, không kiểm tra máy có đọc đúng chữ trong ảnh.</p>
+<p><strong>Mock</strong> là thành phần thay thế được điều khiển trong kiểm thử. Ví dụ cho bộ đọc giả trả hai lần <code>km45+500</code> với điểm 0.95 và 0.93 để kiểm tra nhánh dừng sớm. Ta biết trước bộ đọc giả trả gì nên dễ kiểm tra logic; ta chưa đo chất lượng nhận dạng ảnh thật bằng phép thử ấy.</p>
+<p><strong>Regression/hồi quy</strong> trong ngữ cảnh kiểm thử là việc một thay đổi làm hỏng hành vi từng đúng. Giữ ca test này giúp lần sau sửa code vẫn phát hiện nếu hàm vô tình tạo tên khi thiếu lý trình. Các test đạt chỉ cho biết những ca đã kiểm tra đạt, không chứng minh mọi đầu vào có thể có đều đúng.</p>
+<p><strong>Debug/gỡ lỗi</strong> là lần theo một lỗi cụ thể để tìm nguyên nhân. <strong>Log</strong> là thông tin được ghi lại khi chương trình chạy, ví dụ lỗi khởi động. <strong>Traceback</strong> cho biết chuỗi lời gọi dẫn đến ngoại lệ. Cả ba hỗ trợ tìm lỗi nhưng không tự xác định đáp án OCR đúng; việc đó vẫn cần đối chiếu ảnh.</p>
+<h2 id="16-anh-gia-ocr-va-oc-ung-so-lieu">16. Đánh giá OCR và đọc đúng số liệu</h2>
+<h3 id="161-ground-truth-va-benchmark">16.1. Ground truth và benchmark</h3>
+<p><strong>Ground truth</strong> là nhãn đúng do người kiểm tra xác lập từ ảnh. <strong>Benchmark</strong> là phép đo trên bộ dữ liệu có cách chấm và cách tính thời gian rõ ràng. Không dùng đầu ra OCR làm nhãn đúng cho chính OCR rồi kết luận nó tốt.</p>
+<p><code>benchmark_compare.py</code> nạp một Reader dùng chung, tạo session riêng cho mỗi engine, chạy hai phiên bản trên cùng ảnh và đảo thứ tự trước/sau ở mỗi ảnh. Cách này giảm một số khác biệt do thứ tự đo; không loại bỏ toàn bộ biến động của CPU và hệ thống.</p>
+<p>Script nhận diện nhãn lý trình bằng 13 ký tự đầu tên ảnh. Đây là cách ghép kết quả với nhãn trong đánh giá, <strong>không phải nguồn mà thuật toán OCR dùng để đoán lý trình</strong>. Nếu quy ước tên ảnh đổi hoặc trùng prefix, phải kiểm tra lại phép ghép nhãn.</p>
+<h3 id="162-so-lieu-a-luu-cua-bo-80-anh">16.2. Số liệu đã lưu của bộ 80 ảnh</h3>
+<p>Nguồn: <code>benchmark_results/comparison_final.json</code>, được mô tả trong <code>OCR_BENCHMARK.md</code> ngày 16/10/2026.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Chỉ tiêu</th>
+<th>Trước</th>
+<th>Sau trong báo cáo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lý trình đúng</td>
+<td>54/80 = 67.5%</td>
+<td>70/80 = 87.5%</td>
+</tr>
+<tr>
+<td>Lý trình sai nhưng được chấp nhận</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Lý trình để trống</td>
+<td>24</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Ngày đúng</td>
+<td>80/80</td>
+<td>80/80</td>
+</tr>
+<tr>
+<td>Làn đúng</td>
+<td>64/80</td>
+<td>65/80</td>
+</tr>
+<tr>
+<td>Cả ba trường cùng đúng</td>
+<td>46/80</td>
+<td>61/80 = 76.25%</td>
+</tr>
+<tr>
+<td>Thời gian quét, không gồm nạp mô hình</td>
+<td>211.22 giây</td>
+<td>192.72 giây</td>
+</tr>
+<tr>
+<td>Trung bình/ảnh</td>
+<td>2.64 giây</td>
+<td>2.41 giây</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nạp mô hình được ghi riêng khoảng 7.76 giây; lần đo ghi nhận 12 luồng Torch. Giảm thời gian <code>(211.22−192.72)/211.22 ×100 ≈ 8.76%</code>. Tăng tỷ lệ lý trình đúng từ 67.5% lên 87.5% là <strong>20 điểm phần trăm</strong>, không phải 20% tăng tương đối.</p>
+<p>Độ chính xác lý trình trên toàn bộ ảnh = đúng / số ảnh có nhãn. Tỷ lệ sai được chấp nhận = sai nhưng có kết quả / số ảnh có nhãn. Tỷ lệ cần kiểm tra = để trống / số ảnh có nhãn. Ba nhóm đúng/sai/trống cộng lại bằng 80 ở bộ này.</p>
+<p>70 kết quả được điền đều đúng trong lần đo này không có nghĩa hệ thống chính xác 100% trên toàn bộ ảnh: còn 10 ảnh chưa có lý trình, và trên dữ liệu mới vẫn có thể sai. Cũng không được dùng 87.5% của một trường thay cho tỷ lệ đúng cả ba trường.</p>
+<h3 id="163-bo-bo-sung-12-anh">16.3. Bộ bổ sung 12 ảnh</h3>
+<p>Nguồn: <code>benchmark_results/comparison_holdout.json</code>. Báo cáo ghi lý trình đúng tăng 7/12 → 10/12; sai được chấp nhận 1 → 0; để trống 4 → 2; thời gian quét 28.89 → 26.96 giây. Bộ này chỉ có nhãn chấm lý trình. Các số 0 ở phần chấm ngày/làn không có nghĩa tất cả ngày/làn đều nhận sai; không có tập nhãn trường đó để chấm.</p>
+<p><strong>Holdout</strong> là bộ giữ riêng để kiểm tra sau khi điều chỉnh. Nếu xem lỗi trên holdout rồi tiếp tục chỉnh theo nó, bộ đó không còn là kiểm tra độc lập cho phiên bản mới; cần thêm dữ liệu kiểm tra khác.</p>
+<h3 id="164-ieu-phai-noi-ro-khi-dung-so-lieu-e-bao-ve">16.4. Điều phải nói rõ khi dùng số liệu để bảo vệ</h3>
+<p>Mã <code>ocr_engine.py</code> tại lúc soạn tài liệu có SHA-256:</p>
+<pre><code class="language-text">f3164a8badffbbcb44a121d07e443de83ce8b37314338d262fd6f083e17a4aaa
+</code></pre>
+<p>Mã “after” được ghi trong cả hai báo cáo có SHA-256:</p>
+<pre><code class="language-text">92f44315b39f30e4710d7ee8fb78870dda9fbbe5c973c2d6ec3882772c056fdd
+</code></pre>
+<p>SHA-256 là dấu vân tay của nội dung file; hai giá trị khác nhau cho thấy nội dung không giống hệt nhau. Nó không tự chứng minh phiên bản mới tốt hơn hoặc tệ hơn.</p>
+<p><strong>Kết luận đúng:</strong> các bảng trên là kết quả thực nghiệm đã lưu cho phiên bản được ghi trong báo cáo; chưa phải phép đo lại xác nhận cho mã hiện tại. Trong đợt viết tài liệu này đã chạy 17 test logic, <strong>chưa chạy lại benchmark OCR ảnh thật</strong>. Tài liệu cũ nói 13 test là mốc trước, không phải số test hiện tại.</p>
+<h3 id="165-muon-o-lai-thi-lam-gi">16.5. Muốn đo lại thì làm gì?</h3>
+<p>Kiểm tra tất cả đường dẫn ảnh trong file inputs còn tồn tại, nhãn đúng và đầu ra sẽ ghi vào file mới. Ví dụ chạy một engine trên thư mục ảnh do bạn chuẩn bị:</p>
+<pre><code class="language-powershell">&amp; 'C:\Users\Admin\anaconda3\python.exe' -B benchmark_ocr.py --folder '.\anh_thu' --output '.\benchmark_results\hoc_current.json' --limit 10
+</code></pre>
+<p>Phải tự tạo <code>anh_thu</code> và đặt ảnh trước khi chạy. Nhãn mặc định là <code>benchmark_ground_truth.json</code>; nếu ảnh không có nhãn khớp thì không được diễn giải các bộ đếm “đúng” như phép đo chính xác cho toàn bộ ảnh đó. Cần cung cấp <code>--labels</code> với nhãn đúng theo cấu trúc script mong đợi.</p>
+<p>Đối chiếu hai phiên bản với danh sách ảnh và nhãn sẵn có, sau khi kiểm tra đường dẫn:</p>
+<pre><code class="language-powershell">&amp; 'C:\Users\Admin\anaconda3\python.exe' -B benchmark_compare.py --baseline benchmark_results/engine_before_tuning.py --inputs benchmark_results/baseline_current.json --output benchmark_results/comparison_hoc_lai.json
+</code></pre>
+<p>Không chạy các lượt benchmark OCR đồng thời khi muốn so tốc độ. Ghi lại máy, Python, phiên bản thư viện, mã nguồn, số ảnh, nhãn, thời gian nạp và thời gian quét. Đồng hồ trong GUI gồm thêm công việc theo luồng giao diện và có thể gồm nạp Reader ở lần đầu; không coi nó hoàn toàn tương đương số thời gian trong script benchmark.</p>
+<h3 id="166-tu-tinh-mot-bang-anh-gia-va-hieu-mau-so">16.6. Tự tính một bảng đánh giá và hiểu mẫu số</h3>
+<p><strong>Ground truth/nhãn đúng</strong> là đáp án dùng để chấm, chẳng hạn người kiểm tra đọc ảnh và xác nhận lý trình là <code>km45+500</code>. <strong>Benchmark</strong> là phép đánh giá có quy trình trên một bộ dữ liệu xác định. <strong>Baseline</strong> là phiên bản mốc để so sánh. <strong>Holdout</strong> là dữ liệu giữ riêng để đánh giá, không dùng đi dùng lại để chỉnh quy tắc rồi vẫn coi là dữ liệu chưa từng biết.</p>
+<p>Ví dụ học tính, <strong>không phải báo cáo thực nghiệm mới</strong>: có 10 ảnh đã biết lý trình đúng. Chương trình trả đúng 7 ảnh, trả sai 1 ảnh và để trống 2 ảnh.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Câu hỏi cần trả lời</th>
+<th>Phép tính</th>
+<th>Cách hiểu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bao nhiêu ảnh trong cả bộ được trả đúng?</td>
+<td><code>7 / 10 = 70%</code></td>
+<td>Tỷ lệ đúng trên toàn bộ ảnh</td>
+</tr>
+<tr>
+<td>Bao nhiêu ảnh có kết quả không trống?</td>
+<td><code>(7 + 1) / 10 = 80%</code></td>
+<td>Mức bao phủ: chương trình đã đưa ra đáp án cho 8 ảnh</td>
+</tr>
+<tr>
+<td>Trong các đáp án đã đưa ra, bao nhiêu đúng?</td>
+<td><code>7 / 8 = 87.5%</code></td>
+<td>Tỷ lệ đúng khi có trả kết quả</td>
+</tr>
+<tr>
+<td>Bao nhiêu ảnh còn cần bổ sung kết quả?</td>
+<td><code>2 / 10 = 20%</code></td>
+<td>Tỷ lệ trống, khác với trả một giá trị sai</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ba con số 70%, 80% và 87.5% đều có thể đúng nhưng trả lời ba câu hỏi khác nhau. Khi trình bày, luôn nói rõ tử số và mẫu số. Nếu chương trình để trống cả 10 ảnh thì tỷ lệ đúng trong các kết quả đã trả không xác định vì mẫu số bằng 0; không được gọi là chính xác 100%.</p>
+<p><strong>Overfitting/quá khớp</strong> trong việc chỉnh quy tắc có thể hiểu là sửa quá sát những ảnh đã xem: các ảnh quen tốt lên nhưng ảnh mới chưa chắc tốt. Bộ holdout giúp quan sát điều này khi được giữ riêng đúng cách. Dự án dùng mô hình đã huấn luyện sẵn vẫn có thể chỉnh các quy tắc quá sát bộ ảnh quen.</p>
+<p><strong>SHA-256</strong> tạo dấu vân tay từ nội dung tệp. Nếu mã thay đổi, dấu vân tay giúp phát hiện mình đang đánh giá một nội dung khác. Nó không nói chương trình tốt hay xấu. <strong>Tái lập kết quả/reproducibility</strong> là có đủ mã, dữ liệu, cấu hình và cách đo để chạy lại và đối chiếu; giữ mỗi một con số phần trăm là chưa đủ.</p>
+<p><strong>Tự kiểm tra:</strong> có thể so bản A trên 10 ảnh rõ với bản B trên 100 ảnh mờ rồi kết luận B kém hơn chỉ từ tỷ lệ đúng không? <strong>Đáp án:</strong> chưa có cơ sở so sánh công bằng; cần cùng bộ ảnh, cách chấm và điều kiện phù hợp, đồng thời ghi rõ phiên bản.</p>
+<h2 id="17-nhung-gioi-han-nen-chu-ong-hieu-khi-bao-ve">17. Những giới hạn nên chủ động hiểu khi bảo vệ</h2>
+<h3 id="171-tach-ba-muc-a-co-chua-chat-e-xuat">17.1. Tách ba mức: đã có, chưa chặt, đề xuất</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Chủ đề</th>
+<th>Bản hiện tại</th>
+<th>Hướng cải tiến có thể giải thích</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OCR mơ hồ</td>
+<td>Có từ chối và lưu bằng chứng</td>
+<td>Bổ sung bộ ảnh khó, đo cả sai được chấp nhận</td>
+</tr>
+<tr>
+<td>Lý trình nhập tay</td>
+<td>Chuẩn hóa sơ bộ, chưa xác thực chặt</td>
+<td>Dùng một parser/validator thống nhất, báo lỗi ngay</td>
+</tr>
+<tr>
+<td>Tên file</td>
+<td>Hai đường ghép tên; đầu vào tay chưa được bảo vệ đầy đủ</td>
+<td>Một hàm xây tên dùng chung, kiểm tra tên và phạm vi thư mục trước copy</td>
+</tr>
+<tr>
+<td>Ngày</td>
+<td>EXIF ưu tiên; OCR chưa kiểm tra lịch</td>
+<td>Kiểm tra lịch, hiển thị nguồn ngày và xung đột</td>
+</tr>
+<tr>
+<td>Trạng thái sau sửa</td>
+<td>Tên cập nhật nhưng nhãn trạng thái/tổng đếm có thể còn cũ</td>
+<td>Tính lại trạng thái từ dữ liệu hiện tại</td>
+</tr>
+<tr>
+<td>Trùng tên</td>
+<td>Có hậu tố khi copy</td>
+<td>Hiện tên thực đã lưu, chặn lưu lặp không chủ ý</td>
+</tr>
+<tr>
+<td>Lỗi copy</td>
+<td>Hàm trả thông báo, GUI chủ yếu đếm lỗi</td>
+<td>Hiển thị lỗi từng dòng và cho thử lại</td>
+</tr>
+<tr>
+<td>Lưu nhiều file</td>
+<td>Chạy trong luồng giao diện</td>
+<td>Worker riêng cho copy, tiến độ và hủy có kiểm soát</td>
+</tr>
+<tr>
+<td>Quét đang chạy</td>
+<td>Chặn quét lặp, chưa khóa mọi thao tác liên quan</td>
+<td>Quản lý trạng thái, không để đổi nguồn gây trộn dữ liệu</td>
+</tr>
+<tr>
+<td>Đóng app lúc quét</td>
+<td>Worker daemon, chưa có cơ chế hủy hoàn chỉnh</td>
+<td>Cờ hủy, hàng đợi, kiểm tra vòng đời widget</td>
+</tr>
+<tr>
+<td>Cài môi trường</td>
+<td>Có dò module, chưa khóa phiên bản</td>
+<td>Ghi bộ phiên bản chạy tốt và kiểm tra import thực</td>
+</tr>
+<tr>
+<td>Hàng nghìn dòng</td>
+<td>Dựng widget cho mọi dòng</td>
+<td>Phân trang hoặc chỉ dựng các dòng đang hiển thị</td>
+</tr>
+</tbody>
+</table></div>
+<p>Các mục “cải tiến” là đề xuất học tập, không phải tính năng đã được triển khai trong lần soạn tài liệu này.</p>
+<h3 id="172-hai-oan-xu-ly-tuong-thich-phai-hieu-ung">17.2. Hai đoạn xử lý tương thích phải hiểu đúng</h3>
+<p><code>KMP_DUPLICATE_LIB_OK="TRUE"</code> được đặt trước một số import để cho phép tiếp tục trong tình huống trùng runtime OpenMP. Đây là biến môi trường phục vụ tương thích, không phải thuật toán tăng độ chính xác OCR và không thay cho việc sửa môi trường phụ thuộc.</p>
+<p><code>_fix_torchvision_import</code> thử thay tạm phương thức nội bộ <code>_register_fake</code> để bỏ qua một loại <code>RuntimeError</code>, rồi import Torchvision và khôi phục phương thức. Bình luận code nêu một vấn đề thứ tự import ở phiên bản cụ thể; không suy rộng rằng mọi Torchvision đều cần bản vá này.</p>
+<p>Khối ngoài bắt <code>Exception</code> rồi bỏ qua. Đoạn khôi phục không nằm trong <code>finally</code>, nên nếu có lỗi trước lúc khôi phục, patch có thể còn tồn tại. Khi nâng cấp môi trường cần kiểm tra lại. Cách nói phù hợp: “Đây là biện pháp tương thích trong bản hiện tại, có giới hạn; hướng tốt hơn là xác lập bộ phiên bản chạy ổn định và thu hẹp bản vá.”</p>
+<h3 id="173-ve-o-phuc-tap-va-hieu-nang">17.3. Về độ phức tạp và hiệu năng</h3>
+<p>Với <code>n</code> ảnh, worker gọi xử lý từng ảnh nên số lượt xử lý tăng theo <code>n</code>. Nếu coi chi phí mỗi ảnh gần cố định, tổng thời gian gần <code>n × thời_gian_trung_bình</code>. Thực tế mỗi ảnh có kích thước, số box và số lần đọc lại khác nhau nên đây chỉ là ước lượng.</p>
+<p><code>get_image_files</code> có bước sắp xếp <code>n</code> tên, thường phân tích là O(n log n). <code>get_unique_path</code> cần O(k) lần thử khi phải đi qua k hậu tố liên tiếp đã tồn tại. <code>shorten_filename</code> dùng O(log L) vòng thử với L là số ký tự, nhưng mỗi phép tạo/đo chuỗi cũng tốn chi phí; không nên nói cả công việc đo chuỗi là O(1) tuyệt đối.</p>
+<p>Cache tọa độ giảm chi phí tìm vị trí khi bố cục phù hợp; dừng sớm giảm lần nhận dạng; cache Reader tránh nạp mô hình lặp. Đó là các tối ưu khác nhau, cần chỉ đúng hàm khi trình bày.</p>
+<h3 id="174-cach-tra-loi-khi-gap-gioi-han">17.4. Cách trả lời khi gặp giới hạn</h3>
+<p>Một câu trả lời vững gồm ba phần: “Bản hiện tại làm X. Tình huống Y còn giới hạn. Em đề xuất Z và sẽ kiểm tra bằng các ca A/B.” Không cần che lỗi hay hứa một thay đổi chưa được đo.</p>
+<p>Ví dụ: “Bản hiện tại chuẩn hóa ngày OCR bằng regex, chưa xác thực ngày theo lịch. Em sẽ thêm bước <code>datetime.strptime</code> và kiểm thử ngày 31/02 cùng năm nhuận. Việc đó vẫn cần kiểm tra tác động lên bộ ảnh thực.”</p>
+<h2 id="18-lo-trinh-28-buoi-e-thuc-su-lam-chu">18. Lộ trình 28 buổi để thực sự làm chủ</h2>
+<p>Mỗi buổi có thể dành 60–90 phút: khoảng 20 phút đọc, 30–45 phút thực hành, phần còn lại nói lại không nhìn tài liệu. Người mới hoàn toàn có thể cần chia một buổi thành nhiều ngày. Chỉ chuyển bài khi đạt đầu ra, không chạy theo số ngày.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Buổi</th>
+<th>Nội dung</th>
+<th>Sản phẩm phải tự làm được</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Bài toán và file/thư mục</td>
+<td>Nói được đầu vào–xử lý–đầu ra, chỉ đúng thư mục nguồn/đích</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Python, thư viện, terminal</td>
+<td>Mở app và giải thích lệnh chạy</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Biến, chuỗi, số, None</td>
+<td>Tự sửa và dự đoán 10 biểu thức nhỏ</td>
+</tr>
+<tr>
+<td>4</td>
+<td>List, tuple, set, dict</td>
+<td>Tạo dict cho một ảnh và đọc từng trường</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Điều kiện và vòng lặp</td>
+<td>In danh sách ảnh, đánh số từ 1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Hàm và return</td>
+<td>Hoàn thành bài ghép tên có trường tùy chọn</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Import, JSON, lỗi</td>
+<td>Đọc bảng viết tắt, nhận ra JSON sai cú pháp</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Class, self, tham chiếu</td>
+<td>Giải thích App, OCRSession và dict row_data</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Bản đồ mã nguồn</td>
+<td>Tìm hàm theo một yêu cầu sửa mà không đoán mò</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Khởi động và mainloop</td>
+<td>Vẽ đường từ run.bat tới cửa sổ</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Sự kiện và biến Tk</td>
+<td>Giải thích command, bind, trace_add</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Luồng quét</td>
+<td>Vẽ worker và các callback giao diện</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Ảnh số và tọa độ</td>
+<td>Tính đúng crop của một ảnh giả định</td>
+</tr>
+<tr>
+<td>14</td>
+<td>OCR và tiền xử lý</td>
+<td>Phân biệt detection/recognition, tính ngưỡng pixel</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Regex</td>
+<td>Giải thích 8 mẫu lý trình nhận/loại</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Xác minh lý trình</td>
+<td>Tính tay dừng sớm, support, runner_up</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Cache</td>
+<td>Phân biệt cache vị trí, mô hình và giá trị</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Ngày và EXIF</td>
+<td>Chạy parser, nêu được giới hạn ngày không tồn tại</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Làn và JSON</td>
+<td>Thử alias, hướng không số, cấu hình tùy chỉnh</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Tạo tên và lưu ảnh</td>
+<td>Chạy thử trùng tên, chứng minh file nguồn còn</td>
+</tr>
+<tr>
+<td>21</td>
+<td>AdaptiveTable</td>
+<td>Giải thích co cột, cuộn, rút gọn, lịch cập nhật</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Test và đọc lỗi</td>
+<td>Chạy 17 test, giải thích ít nhất một mock</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Benchmark</td>
+<td>Tính đúng tỷ lệ đúng/sai/trống và thời gian</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Giới hạn và thiết kế</td>
+<td>Chọn một điểm cần cải tiến, viết tiêu chí kiểm tra</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Dựng bản mini</td>
+<td>Có script từ ảnh đến tên đề xuất và copy có kiểm tra</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Luyện chạy code</td>
+<td>Giải 7 tình huống chương 13 không nhìn đáp án</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Bảo vệ thử</td>
+<td>Ghi âm phần 3 phút và trả lời 15 câu ngẫu nhiên</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Tự chấm và bù lỗ hổng</td>
+<td>Chỉ ra chính xác file/hàm cho mọi câu mình trả lời</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bốn cổng tự kiểm tra:</strong> sau buổi 7 viết được hàm ghép tên; sau buổi 14 giải thích được cả luồng và tọa độ; sau buổi 21 tự theo dõi dữ liệu qua giao diện–OCR–copy; sau buổi 28 sửa được một hành vi nhỏ và chứng minh bằng kiểm tra phù hợp.</p>
+<p>Nếu ngày bảo vệ rất gần, ưu tiên chương 1, 3, 6, 8–11, 13, 16–17, 19–20. Đây là thứ tự ôn trọng tâm; không thay thế thời gian thực hành nền tảng.</p>
+<h2 id="19-50-cau-van-ap-kem-cau-tra-loi-mau">19. 50 câu vấn đáp kèm câu trả lời mẫu</h2>
+<p>Đọc câu hỏi, che đáp án, trả lời thành tiếng và chỉ ra hàm liên quan. Câu mẫu là khung; hãy dùng từ của bạn và chuẩn bị ví dụ.</p>
+<h3 id="nhom-a-bai-toan-va-kien-truc">Nhóm A — bài toán và kiến trúc</h3>
+<p><strong>1. Chương trình giải quyết bài toán gì?</strong> Hỗ trợ tổ chức ảnh hiện trường bằng cách trích xuất lý trình, ngày, làn để đề xuất tên ảnh; người dùng kiểm tra rồi lưu bản sao. Mục đích là giảm thao tác đọc/gõ thủ công.</p>
+<p><strong>2. Đầu vào và đầu ra là gì?</strong> Đầu vào là thư mục ảnh hỗ trợ, bảng viết tắt và lựa chọn định dạng. Đầu ra là bảng kết quả cùng các bản sao tên mới sau khi người dùng lưu.</p>
+<p><strong>3. Phần AI nằm ở đâu?</strong> EasyOCR nhận dạng chữ từ pixel thông qua Reader. Regex, kiểm chứng nhiều lần đọc và ghép tên là xử lý sau nhận dạng trong code ứng dụng.</p>
+<p><strong>4. Em có tự huấn luyện mô hình không?</strong> Mã hiện tại dùng mô hình EasyOCR có sẵn để suy luận; không có quy trình huấn luyện OCR riêng. Phần cần trình bày là cách tích hợp, chọn vùng, kiểm chứng và xử lý nghiệp vụ.</p>
+<p><strong>5. Tại sao tách nhiều file?</strong> Giao diện, OCR, thao tác tệp và bảng hiển thị có trách nhiệm khác nhau. Tách ra giúp đọc, sửa và kiểm tra từng phần mà ít ảnh hưởng phần còn lại.</p>
+<p><strong>6. Dự án có database hay backend không?</strong> Bản desktop này chưa có hệ quản trị cơ sở dữ liệu hoặc máy chủ web. JSON giữ cấu hình và báo cáo; trạng thái bảng nằm trong RAM.</p>
+<p><strong>7. Tesseract có chạy khi bấm quét trên app không?</strong> Không trong đường gọi hiện tại: GUI gọi engine EasyOCR. Tesseract nằm trong các notebook thí nghiệm riêng.</p>
+<p><strong>8. Khởi động từ đâu?</strong> Dùng run.bat/shortcut qua launch.ps1 và launch_app.py, hoặc chạy main.py trực tiếp. Điểm tạo cửa sổ là App() rồi mainloop() dưới điều kiện <code>__name__</code>.</p>
+<h3 id="nhom-b-python-va-giao-dien">Nhóm B — Python và giao diện</h3>
+<p><strong>9. Vì sao <code>command=self._start_scan</code> không có ngoặc?</strong> Để đưa hàm cho nút gọi khi bấm. Có ngoặc thì hàm bị gọi ngay lúc xây nút.</p>
+<p><strong>10. self là gì?</strong> Là đối tượng hiện tại của phương thức; <code>self.rows</code> là danh sách thuộc cửa sổ App đó, giữ được giữa các callback.</p>
+<p><strong>11. None khác chuỗi rỗng thế nào?</strong> None biểu thị chưa có giá trị; chuỗi rỗng vẫn là kiểu chuỗi với độ dài 0. Code thường đổi None sang chuỗi rỗng khi đưa lên ô nhập.</p>
+<p><strong>12. Vì sao dùng dict cho kết quả OCR?</strong> Có nhiều trường với ý nghĩa riêng; khóa như chainage/date/error giúp nơi gọi truy cập rõ ràng. Đổi lại phải thống nhất khóa và kiểu giá trị.</p>
+<p><strong>13. Vì sao dùng set cho ứng viên?</strong> Để đếm các giá trị khác nhau, không nhầm nhiều lần đọc cùng một giá trị thành nhiều ứng viên. Số lần hỗ trợ vẫn được đếm từ list observations.</p>
+<p><strong>14. Vì sao luồng nền giúp giao diện phản hồi?</strong> Công việc OCR dài chạy ngoài callback chính; vòng sự kiện tiếp tục xử lý giao diện, các cập nhật được lên lịch bằng after.</p>
+<p><strong>15. App có OCR nhiều ảnh cùng lúc không?</strong> Worker hiện duyệt ảnh nối tiếp. Thư viện tính toán có thể dùng nhiều luồng CPU nội bộ, khác với xử lý đồng thời nhiều ảnh ở vòng Python.</p>
+<p><strong>16. after(0, ...) có chạy ngay không?</strong> Nó lên lịch callback, thực thi khi vòng sự kiện xử lý được. Không bảo đảm chạy trước câu lệnh kế tiếp trong worker.</p>
+<p><strong>17. trace_add dùng để làm gì?</strong> Theo dõi thay đổi biến Tk, chẳng hạn gõ lý trình thì tính lại tên, bật/tắt thành phần tên thì dựng lại tên các dòng.</p>
+<p><strong>18. Đổi ô ngày có làm mất ngày OCR không?</strong> Không. Ô chọn quyết định có đưa ngày vào tên hay không; <code>data['date']</code> vẫn giữ dữ liệu đã đọc.</p>
+<h3 id="nhom-c-ocr-va-ly-trinh">Nhóm C — OCR và lý trình</h3>
+<p><strong>19. OCR khác regex thế nào?</strong> OCR đọc pixel thành chữ; regex tìm cấu trúc trong chuỗi chữ đã có. Regex không tự nhìn được nét số bị mờ trong ảnh.</p>
+<p><strong>20. Vì sao cắt vùng ảnh?</strong> Ưu tiên vùng thường có chữ để giảm vùng phát hiện và nhiễu. Nếu không có box lý trình thì có fallback toàn ảnh.</p>
+<p><strong>21. Tại sao vùng đầu rộng 58%, cao 40%?</strong> Code bắt đầu tại x=42% chiều rộng và kết thúc ở mép phải, nên phần còn lại là 58%. Đây là lựa chọn bố cục của dự án, không phải quy luật của OCR.</p>
+<p><strong>22. Vì sao phải xử lý hướng EXIF?</strong> Pixel và hướng hiển thị có thể khác nhau; chỉnh hướng trước giúp vùng tọa độ tương ứng với ảnh nhìn đúng chiều.</p>
+<p><strong>23. Confidence 0.9 có nghĩa đúng 90% không?</strong> Không thể khẳng định. Đó là điểm mô hình dùng làm một nguồn bằng chứng, chưa được hiệu chuẩn thành xác suất đúng trên dữ liệu dự án.</p>
+<p><strong>24. Vì sao dùng hai ngưỡng 230 và 210?</strong> Để giữ nét chữ trắng ở hai mức sáng khác nhau và giảm nền/bóng. Bản xám dự phòng giúp khi ngưỡng cố định không phù hợp.</p>
+<p><strong>25. Vì sao pixel sáng lại biến thành 0?</strong> Code đảo biểu diễn để nét chữ trắng thành chữ đen trên nền trắng. 0 là màu đen trong ảnh xám 8 bit.</p>
+<p><strong>26. Khi nào xác minh dừng sớm?</strong> Khi tất cả quan sát hợp lệ chỉ cho một giá trị và có ít nhất hai quan sát confidence ≥0.8. Khi đó không đọc tiếp các biến thể còn lại.</p>
+<p><strong>27. Khi nào có thể chấp nhận dù không có hai lần đọc chắc?</strong> Nhánh cuối B cho phép nếu best ≥0.85 và hơn đối thủ ít nhất 0.25. Phải đọc đúng cả hai nhánh công thức.</p>
+<p><strong>28. Tại sao không chọn chuỗi OCR đầu tiên?</strong> Chuỗi đầu có thể đúng định dạng nhưng sai số. Bước kiểm chứng giữ quyền từ chối; OCRLines mang quyết định này để parser không tự chấp nhận lại.</p>
+<p><strong>29. “Km549+500” có bị sửa thành “km49+500” không?</strong> Không theo parser hiện tại; km549 là giá trị hợp lệ theo mẫu và được giữ. Không xóa số chỉ vì nghĩ tuyến đường thường ngắn hơn.</p>
+<p><strong>30. Nếu chỉ có “2026” thì sao?</strong> Không có cặp km+mét với dấu cộng nên không được nhận làm lý trình. Đây là một trường hợp được kiểm thử.</p>
+<p><strong>31. Cache có đoán từ ảnh trước không?</strong> OCRSession giữ tọa độ và kích thước, đọc lại pixel ảnh hiện tại. <code>_reader</code> riêng giữ mô hình đã nạp. Không cache giá trị lý trình để điền ảnh sau.</p>
+<p><strong>32. Cache đọc mơ hồ thì luôn quay lại toàn ảnh không?</strong> Không. Cache không dùng được thì trả None để dò lại; cache trả OCRLines nhưng chainage=None thì quyết định cần kiểm tra được giữ và trả luôn.</p>
+<h3 id="nhom-d-ngay-lan-va-tep">Nhóm D — ngày, làn và tệp</h3>
+<p><strong>33. Nếu EXIF và chữ ngày khác nhau thì chọn gì?</strong> Nếu đọc được ngày EXIF theo cách hiện tại thì chọn EXIF. Bản hiện tại chưa đưa ra cảnh báo so sánh hai nguồn.</p>
+<p><strong>34. “31/02/2026” có bị loại không?</strong> Nhánh regex ngày OCR hiện chưa xác thực lịch nên có thể trả <code>31-02-2026</code>. Cần bổ sung kiểm tra datetime để hoàn thiện.</p>
+<p><strong>35. “Phải tuyến” không có số làn thì ra gì?</strong> PT, không tự biến thành L1PT. Alias và test hiện có bảo vệ trường hợp không bịa số làn.</p>
+<p><strong>36. Vì sao bỏ dấu tiếng Việt khi tra bảng?</strong> Để các biến thể có dấu/không dấu so khớp bền hơn. Việc này phục vụ đối chiếu, không có nghĩa xóa tiếng Việt khỏi toàn bộ giao diện.</p>
+<p><strong>37. Lưu ảnh có thay đổi ảnh gốc không?</strong> Nút lưu hiện gọi copy_to_folder và shutil.copy2; tạo bản sao. Hàm rename_file có trong module nhưng không được dùng ở thao tác này.</p>
+<p><strong>38. Hai ảnh cho cùng tên thì sao?</strong> get_unique_path chọn hậu tố <code>_2</code>, <code>_3</code>… chưa tồn tại rồi copy. Code chưa hiển thị lại đầy đủ tên thực sau thêm hậu tố trên mỗi dòng.</p>
+<p><strong>39. Thiếu lý trình nhưng có ngày và làn thì tạo tên tự động không?</strong> Không, build_new_filename trả None. Tuy nhiên tên gõ trực tiếp vẫn có thể được lưu vì bước lưu chưa kiểm tra lại quy tắc lý trình.</p>
+<p><strong>40. Tên rút gọn có làm hỏng tên file không?</strong> Không, shorten_filename chỉ thay chữ hiển thị ở nhãn. Dữ liệu tên đầy đủ vẫn được giữ để xử lý và xem qua tooltip.</p>
+<h3 id="nhom-e-kiem-thu-anh-gia-va-phan-bien">Nhóm E — kiểm thử, đánh giá và phản biện</h3>
+<p><strong>41. 17 test đạt chứng minh được gì?</strong> Các ca logic đã viết cho parser, kiểm chứng và luồng điều phối đạt ở lần chạy. Chưa chứng minh mọi ảnh OCR đúng hoặc mọi thao tác GUI đều không lỗi.</p>
+<p><strong>42. Mock OCR có phải làm giả độ chính xác không?</strong> Mock nhằm kiểm tra logic trong tình huống kiểm soát được; không dùng nó làm số liệu độ chính xác mô hình. Đo chất lượng OCR cần ảnh thật và nhãn đúng.</p>
+<p><strong>43. Tại sao phải chấm cả sai được chấp nhận và để trống?</strong> Điền nhiều trường hơn có thể tăng cả số sai nguy hiểm. Để trống yêu cầu người dùng kiểm tra; hai loại cần được báo riêng để đánh giá đánh đổi.</p>
+<p><strong>44. Kết quả 87.5% có phải của code hiện tại không?</strong> Đây là tỷ lệ lý trình đúng trong báo cáo đã lưu; SHA-256 mã hiện tại khác mã báo cáo. Cần chạy lại mới xác nhận được kết quả cho bản hiện tại.</p>
+<p><strong>45. Vì sao ngày 100% không có nghĩa cả chương trình 100%?</strong> Ngày chỉ là một trường trên bộ mẫu cụ thể. Lý trình, làn và tỷ lệ đúng đồng thời có chỉ số khác.</p>
+<p><strong>46. Vì sao dùng holdout?</strong> Để xem các điều chỉnh có hiệu quả trên dữ liệu chưa dùng để chỉnh không. Nếu tiếp tục chỉnh dựa trên nó thì cần thêm bộ kiểm tra độc lập khác.</p>
+<p><strong>47. Tối ưu nào quan trọng trong code?</strong> Nạp Reader một lần, ưu tiên vùng nhỏ, dùng lại vị trí có kiểm tra, dừng đọc lại khi đủ bằng chứng, gom cập nhật bảng. Mỗi tối ưu tác động một phần chi phí khác nhau.</p>
+<p><strong>48. Làm sao phân biệt lỗi mô hình và lỗi parser?</strong> Xem ocr_lines cùng ảnh gốc. Nếu chữ OCR đã sai thì lỗi nhận dạng/tiền xử lý; nếu chữ đúng mà trường sai thì tìm parser; nếu trường đúng mà tên sai thì tìm logic ghép tên.</p>
+<p><strong>49. Nếu được cải tiến trước một việc, chọn gì?</strong> Có thể ưu tiên thống nhất và kiểm tra đầu vào tên/lý trình trước lưu, vì ảnh hưởng trực tiếp dữ liệu xuất. Nêu ca kiểm tra tên hợp lệ, trống, chứa ký tự cấm, có đường dẫn và trùng tên.</p>
+<p><strong>50. Nếu không biết câu trả lời thì làm gì?</strong> Nói rõ phần mình biết, giả thiết và nơi cần kiểm chứng. Ví dụ: “Em chưa khẳng định được cấu trúc nội bộ đúng với phiên bản EasyOCR đang cài; em kiểm tra phiên bản và mã thư viện trước. Trong dự án, lời gọi cụ thể nằm ở get_reader và _read_region.” Không đoán để lấp chỗ trống.</p>
+<h2 id="20-kich-ban-bao-ve-va-tu-cham">20. Kịch bản bảo vệ và tự chấm</h2>
+<h3 id="201-bai-noi-mo-au-khoang-3-phut">20.1. Bài nói mở đầu khoảng 3 phút</h3>
+<p>“ChainageTag hỗ trợ đổi tên ảnh hiện trường dựa trên thông tin xuất hiện trong ảnh. Với nhiều ảnh tên gốc dài và khó nhận biết, chương trình đọc lý trình, ngày và làn đường để tạo tên có cấu trúc. Người dùng được xem lại, sửa và lưu các bản sao, giữ nguyên ảnh nguồn trong luồng giao diện hiện tại.</p>
+<p>Chương trình có bốn phần chính: main.py điều phối giao diện; ocr_engine.py đọc ảnh và trích xuất thông tin; file_renamer.py xử lý tệp; adaptive_table.py hiển thị bảng. Bảng viết tắt tách trong JSON để thay đổi quy ước mà không phải sửa toàn bộ thuật toán.</p>
+<p>Khi bấm quét, ứng dụng tạo một worker xử lý từng ảnh để giao diện tiếp tục phản hồi. Ảnh được chỉnh hướng theo EXIF. Engine thử dùng vị trí chữ đã học trong phiên quét; khi không dùng được sẽ tìm trong vùng trên phải rồi có phương án toàn ảnh. EasyOCR đọc chữ; riêng lý trình được đọc lại trên các biến thể ảnh và kiểm chứng bằng mức đồng thuận, confidence và chênh lệch giữa các ứng viên. Chưa đủ bằng chứng thì để trống để người dùng kiểm tra.</p>
+<p>Ngày ưu tiên EXIF, sau đó mới đọc từ chữ; làn được nhận dạng bằng mẫu và bảng viết tắt. Tên mới ghép từ các trường và lựa chọn người dùng. Khi lưu, chương trình kiểm tra trùng tên và sao chép sang thư mục đích.</p>
+<p>Em phân biệt kiểm thử logic với thực nghiệm ảnh thật. Bộ hồi quy hiện có 17 test đạt ở lần kiểm tra ghi trong tài liệu. Báo cáo 80 ảnh đã lưu cho thấy 70 lý trình đúng ở phiên bản được ghi nhận, nhưng mã hiện tại đã khác dấu vân tay nên cần đo lại trước khi gắn kết quả đó cho bản mới. Các hướng hoàn thiện gồm kiểm tra đầu vào tay, xác thực ngày theo lịch và quản lý trạng thái quét/lưu rõ hơn.”</p>
+<p>Hãy sửa bài nói thành lời của bạn. Nếu chưa trực tiếp thực hiện phần nào, nói “dự án có”, “code hiện thực hiện” hoặc “em đã tìm hiểu”, không nhận đã tự làm công việc mình chưa làm.</p>
+<h3 id="202-kich-ban-demo-57-phut">20.2. Kịch bản demo 5–7 phút</h3>
+<ol>
+<li>Mở ứng dụng và chỉ nguồn/đích, hai ô chọn và bảng.</li>
+<li>Chọn thư mục 3–5 ảnh đã chuẩn bị, nêu ảnh nào rõ và ảnh nào cần xem lại.</li>
+<li>Quét, chỉ tiến độ và kết quả. Mở ảnh gốc bằng tên file.</li>
+<li>Bấm trạng thái để xem chữ OCR, ứng viên và lý do kiểm tra.</li>
+<li>Sửa một lý trình; giải thích tên mới cập nhật qua trace/callback.</li>
+<li>Tắt ngày hoặc làn; giải thích dữ liệu gốc vẫn còn nhưng tên bỏ trường đó.</li>
+<li>Lưu vào thư mục thử; mở kết quả và xác nhận ảnh nguồn còn nguyên.</li>
+<li>Chỉ một ví dụ trùng tên nếu đã chuẩn bị và giải thích hậu tố.</li>
+<li>Mở code tại hàm thầy cô yêu cầu, lần theo dữ liệu theo mẫu 6 câu.</li>
+</ol>
+<p>Trước buổi demo, chạy thử mô hình trên chính máy trình bày. Đừng đợi đến buổi bảo vệ mới tải mô hình hoặc cài lại thư viện. Giữ sẵn log và ảnh ví dụ để giải thích nếu dữ liệu khó.</p>
+<h3 id="203-bai-kiem-tra-kin-tu-tra-loi-truoc-khi-xem-ap-an">20.3. Bài kiểm tra kín: tự trả lời trước khi xem đáp án</h3>
+<ol>
+<li><code>extract_chainage(["Km41+50"])</code> trả gì?</li>
+<li><code>extract_chainage(["Km39+800", "Km89+800"])</code> trả gì?</li>
+<li><code>OCRLines(["Km39+800"], chainage=None)</code> qua extract_chainage trả gì?</li>
+<li>Quan sát 0.91 và 0.88 cùng một giá trị, không đối thủ: dừng sớm không?</li>
+<li>Winner 0.92, đối thủ 0.80, hai quan sát winner ≥0.5: chấp nhận cuối không?</li>
+<li>Pixel 220 với ngưỡng 230 thành bao nhiêu?</li>
+<li>Ảnh 2.000×1.000 thì crop đầu của run_ocr có tọa độ gì?</li>
+<li>EXIF có 29-07-2026, OCR có 28-07-2026: date là gì?</li>
+<li>Đích có <code>a.jpg</code>, <code>a_2.jpg</code>, <code>a_4.jpg</code>: đường dẫn được chọn cho <code>a.jpg</code> là gì?</li>
+<li>Gõ <code>abc</code> vào ô lý trình có bị normalize_chainage loại không?</li>
+<li>70 đúng, 0 sai, 10 trống: tỷ lệ đúng trên toàn bộ 80 ảnh là bao nhiêu?</li>
+<li>17 test mock đạt có thể thay benchmark không?</li>
+</ol>
+<p><strong>Đáp án:</strong> (1) km41+050; (2) None; (3) None; (4) có; (5) không, A bị đối thủ 0.80 chặn và B chỉ chênh 0.12; (6) 255; (7) <code>(840, 0, 2000, 400)</code>; (8) 29-07-2026 nếu EXIF đọc được; (9) a_3.jpg; (10) không, trả abc; (11) 87.5%; (12) không.</p>
+<h3 id="204-thang-tu-cham-100-iem">20.4. Thang tự chấm 100 điểm</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Năng lực</th>
+<th>Điểm tối đa</th>
+<th>Bằng chứng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nói đúng bài toán và phạm vi</td>
+<td>10</td>
+<td>Giới thiệu 1 phút không nhầm copy/rename</td>
+</tr>
+<tr>
+<td>Đọc Python cơ bản</td>
+<td>20</td>
+<td>Dự đoán biến, nhánh, vòng lặp, giá trị trả về</td>
+</tr>
+<tr>
+<td>Lần theo luồng chương trình</td>
+<td>20</td>
+<td>Tự vẽ từ nút quét tới file kết quả</td>
+</tr>
+<tr>
+<td>Giải thích OCR và quyết định</td>
+<td>20</td>
+<td>Tính tay các ca confidence/regex/cache</td>
+</tr>
+<tr>
+<td>Thực hành và điều tra lỗi</td>
+<td>15</td>
+<td>Tự chạy, sửa một bài nhỏ, kiểm tra kết quả</td>
+</tr>
+<tr>
+<td>Hiểu số liệu và giới hạn</td>
+<td>15</td>
+<td>Không nhầm test/benchmark hay phiên bản số liệu</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mốc tham khảo: 80 điểm trở lên và không có nhóm nào dưới một nửa là dấu hiệu đã hiểu tương đối chắc. Để tự tin, hãy trả lời đúng cả câu hỏi biến đổi đầu vào, không chỉ thuộc câu mẫu.</p>
+<h2 id="21-tra-cuu-nhanh-theo-ham-va-thuat-ngu">21. Tra cứu nhanh theo hàm và thuật ngữ</h2>
+<h3 id="211-thay-chi-chuc-nang-minh-tim-ham-nao">21.1. Thầy chỉ chức năng, mình tìm hàm nào?</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Muốn tìm</th>
+<th>File và tên để Ctrl+F</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tạo cửa sổ và trạng thái đầu</td>
+<td><code>main.py</code>: <code>App.__init__</code>, <code>_build_ui</code></td>
+</tr>
+<tr>
+<td>Chọn thư mục và đặt đích mặc định</td>
+<td><code>main.py</code>: <code>_pick_folder</code></td>
+</tr>
+<tr>
+<td>Bấm quét và tạo luồng</td>
+<td><code>main.py</code>: <code>_start_scan</code></td>
+</tr>
+<tr>
+<td>Xử lý từng ảnh</td>
+<td><code>main.py</code>: <code>_scan_worker</code></td>
+</tr>
+<tr>
+<td>Tạo ô/nhãn của một dòng</td>
+<td><code>main.py</code>: <code>_add_row</code></td>
+</tr>
+<tr>
+<td>Chi tiết kết quả chưa chắc</td>
+<td><code>main.py</code>: <code>_show_ocr_details</code></td>
+</tr>
+<tr>
+<td>Sửa lý trình sinh tên</td>
+<td><code>main.py</code>: <code>normalize_chainage</code>, <code>_compute_name</code></td>
+</tr>
+<tr>
+<td>Đổi định dạng toàn bảng</td>
+<td><code>main.py</code>: <code>_rebuild_names</code></td>
+</tr>
+<tr>
+<td>Kết thúc quét</td>
+<td><code>main.py</code>: <code>_scan_done</code></td>
+</tr>
+<tr>
+<td>Sao chép cả danh sách</td>
+<td><code>main.py</code>: <code>_rename_all</code></td>
+</tr>
+<tr>
+<td>Khởi tạo mô hình</td>
+<td><code>ocr_engine.py</code>: <code>get_reader</code></td>
+</tr>
+<tr>
+<td>Phát hiện và đọc vùng</td>
+<td><code>ocr_engine.py</code>: <code>_read_region</code></td>
+</tr>
+<tr>
+<td>Điều phối vùng OCR</td>
+<td><code>ocr_engine.py</code>: <code>run_ocr</code></td>
+</tr>
+<tr>
+<td>Học và dùng lại vị trí</td>
+<td><code>ocr_engine.py</code>: <code>OCRSession.learn</code>, <code>OCRSession.read</code></td>
+</tr>
+<tr>
+<td>Xác minh từ pixel</td>
+<td><code>ocr_engine.py</code>: <code>_verify_chainage</code></td>
+</tr>
+<tr>
+<td>Phân tích chuỗi lý trình</td>
+<td><code>ocr_engine.py</code>: <code>_chainage_candidates</code>, <code>extract_chainage</code></td>
+</tr>
+<tr>
+<td>Ngày</td>
+<td><code>ocr_engine.py</code>: <code>extract_exif_date</code>, <code>extract_date</code>, <code>MONTH_MAP</code></td>
+</tr>
+<tr>
+<td>Làn và viết tắt</td>
+<td><code>ocr_engine.py</code>: <code>extract_lane</code>, <code>_lookup_abbreviation</code>, <code>_canonical_lane_alias</code></td>
+</tr>
+<tr>
+<td>Chuẩn hóa chữ/gần đúng</td>
+<td><code>ocr_engine.py</code>: <code>_normalize_lane</code>, <code>_fold_text</code>, <code>_has_fuzzy_word</code></td>
+</tr>
+<tr>
+<td>Gói kết quả một ảnh</td>
+<td><code>ocr_engine.py</code>: <code>extract_all</code>, <code>OCRLines</code></td>
+</tr>
+<tr>
+<td>Tên đề xuất ban đầu</td>
+<td><code>ocr_engine.py</code>: <code>build_new_filename</code></td>
+</tr>
+<tr>
+<td>Tránh trùng và ghi tệp</td>
+<td><code>file_renamer.py</code>: <code>get_unique_path</code>, <code>copy_to_folder</code></td>
+</tr>
+<tr>
+<td>Lấy ảnh nguồn</td>
+<td><code>file_renamer.py</code>: <code>get_image_files</code></td>
+</tr>
+<tr>
+<td>Co cột/rút gọn</td>
+<td><code>adaptive_table.py</code>: <code>fit_columns</code>, <code>shorten_filename</code>, <code>_layout</code></td>
+</tr>
+<tr>
+<td>Cuộn đồng bộ/tooltip</td>
+<td><code>adaptive_table.py</code>: <code>_scroll_x</code>, <code>_on_xview</code>, <code>_show_tip</code></td>
+</tr>
+<tr>
+<td>Đo và chấm</td>
+<td><code>benchmark_compare.py</code>: <code>main</code>, <code>score</code>; <code>benchmark_ocr.py</code>: <code>main</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>crop_region</code> và <code>_ocr_image</code> trong engine là các hàm hỗ trợ/giữ tương thích với script chẩn đoán; luồng <code>run_ocr</code> hiện tự cắt vùng và dùng <code>_read_region</code>. Có hàm trong file không có nghĩa hàm đó luôn chạy khi bấm quét.</p>
+<h3 id="212-tra-cuu-thuat-ngu-bang-vi-du">21.2. Tra cứu thuật ngữ bằng ví dụ</h3>
+<p>Bảng này dùng để nhớ lại sau khi học. Nếu một từ vẫn chưa rõ, hãy quay về mục được ghi ở cột cuối và làm ví dụ, thay vì cố học thuộc một câu định nghĩa.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Thuật ngữ</th>
+<th>Nghĩa và ví dụ cụ thể</th>
+<th>Đọc chậm ở mục</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GUI</td>
+<td>Giao diện đồ họa: bạn bấm nút Quét và xem bảng trong cửa sổ</td>
+<td>6.7, 12.1</td>
+</tr>
+<tr>
+<td>CLI</td>
+<td>Giao diện dòng lệnh: bạn gõ lệnh chạy Python trong PowerShell</td>
+<td>2.4, 14.2</td>
+</tr>
+<tr>
+<td>API</td>
+<td>Cách một phần mềm cho phần mềm khác gọi chức năng: <code>reader.readtext(...)</code> nhận tham số rồi trả kết quả; không cần là dịch vụ web</td>
+<td>7.4</td>
+</tr>
+<tr>
+<td>OCR</td>
+<td>Đọc hình chữ từ pixel để tạo chuỗi văn bản, ví dụ hình chữ trên ảnh thành <code>"Km45+500"</code></td>
+<td>7.6</td>
+</tr>
+<tr>
+<td>ROI</td>
+<td>Vùng tập trung xử lý, ví dụ góc trên phải của ảnh</td>
+<td>7.5, 8.1</td>
+</tr>
+<tr>
+<td>Bounding box</td>
+<td>Khung tọa độ bao chữ, ví dụ riêng một dòng lý trình trong ROI</td>
+<td>7.3, 7.5</td>
+</tr>
+<tr>
+<td>Overlay</td>
+<td>Thông tin được phủ lên ảnh thành phần nhìn thấy, như ba dòng ngày/làn/lý trình</td>
+<td>0.1, 8.3</td>
+</tr>
+<tr>
+<td>Pipeline</td>
+<td>Chuỗi bước nối đầu ra bước trước với đầu vào bước sau: ảnh → chữ → các trường → tên</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>Parser</td>
+<td>Phần phân tích chuỗi: tách <code>Km45+500</code> thành km và mét để dùng tiếp</td>
+<td>9.8</td>
+</tr>
+<tr>
+<td>Normalization</td>
+<td>Chuẩn hóa cách viết: <code>Km41+50</code> được parser OCR đưa về <code>km41+050</code></td>
+<td>9.2, 9.8</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>Kiểm tra hợp lệ: hỏi ngày 31 tháng 2 có tồn tại; chỉ đổi dấu <code>/</code> thành <code>-</code> chưa làm việc này</td>
+<td>10.7</td>
+</tr>
+<tr>
+<td>Heuristic</td>
+<td>Quy tắc theo kinh nghiệm: thử góc trên phải trước vì nhiều ảnh có chữ ở đó; ảnh khác có thể không phù hợp</td>
+<td>8.1, 9.9</td>
+</tr>
+<tr>
+<td>Threshold</td>
+<td>Mốc so sánh: mức sáng lớn hơn 230 được đổi thành đen trong phép ngưỡng này</td>
+<td>9.4, 9.9</td>
+</tr>
+<tr>
+<td>Confidence</td>
+<td>Điểm mô hình cho một lần đọc, ví dụ 0.95; không phải tỷ lệ đúng đã đo trên bộ ảnh</td>
+<td>7.6</td>
+</tr>
+<tr>
+<td>Candidate</td>
+<td>Một đáp án đang được xét, như <code>km45+500</code> hoặc <code>km45+800</code></td>
+<td>9.9</td>
+</tr>
+<tr>
+<td>Observation</td>
+<td>Một lần quan sát có giá trị và điểm; nhiều quan sát có thể cùng ủng hộ một candidate</td>
+<td>9.9</td>
+</tr>
+<tr>
+<td>Fallback</td>
+<td>Đường dự phòng: cache không có bố cục phù hợp thì quay về dò vùng</td>
+<td>8.5</td>
+</tr>
+<tr>
+<td>Cache</td>
+<td>Giữ thứ có thể dùng lại: tọa độ chữ được giữ, nội dung của ảnh mới vẫn phải đọc</td>
+<td>8.5</td>
+</tr>
+<tr>
+<td>Lazy initialization</td>
+<td>Đợi lần đầu cần OCR mới tạo Reader trong <code>get_reader</code>, rồi dùng lại Reader đó</td>
+<td>5.3, 8.5</td>
+</tr>
+<tr>
+<td>Callback</td>
+<td>Hàm đăng ký để gọi khi có sự kiện, như <code>_start_scan</code> khi bấm Quét</td>
+<td>6.7</td>
+</tr>
+<tr>
+<td>Event loop</td>
+<td>Vòng tiếp nhận thao tác và lịch cập nhật; nó gọi hàm phù hợp khi xử lý sự kiện</td>
+<td>6.7</td>
+</tr>
+<tr>
+<td>Thread</td>
+<td>Một luồng thực hiện công việc trong tiến trình; app có luồng giao diện và luồng OCR</td>
+<td>2.5, 6.7</td>
+</tr>
+<tr>
+<td>Race condition</td>
+<td>Tình huống phụ thuộc thứ tự xen kẽ: app thấy tên đích chưa có, nhưng chương trình khác tạo tên đó trước khi app ghi</td>
+<td>11.4</td>
+</tr>
+<tr>
+<td>EXIF</td>
+<td>Metadata có thể kèm ngày chụp và hướng ảnh; khác ngày nhìn thấy bằng mắt trên ảnh</td>
+<td>7.2, 10.7</td>
+</tr>
+<tr>
+<td>Unicode/UTF-8</td>
+<td>Unicode xác định ký tự; UTF-8 biểu diễn chúng thành byte để lưu, như lưu chữ tiếng Việt trong JSON</td>
+<td>4.14, 10.7</td>
+</tr>
+<tr>
+<td>JSON</td>
+<td>Văn bản có cấu trúc, ví dụ cặp <code>"Làn 1 trái tuyến": "L1TT"</code> trong một đối tượng JSON</td>
+<td>4.14</td>
+</tr>
+<tr>
+<td>Mock</td>
+<td>Bộ đọc giả trả dữ liệu định trước để kiểm tra nhánh quyết định, chưa đo khả năng OCR thật</td>
+<td>15.7</td>
+</tr>
+<tr>
+<td>Regression test</td>
+<td>Test giữ lại để phát hiện một thay đổi làm hỏng hành vi cũ, như tạo tên dù thiếu lý trình</td>
+<td>15.7</td>
+</tr>
+<tr>
+<td>Baseline</td>
+<td>Phiên bản mốc: giữ kết quả của bản A để so bản B trên cùng bộ ảnh</td>
+<td>16.6</td>
+</tr>
+<tr>
+<td>Ground truth</td>
+<td>Đáp án dùng để chấm, như lý trình đã được người kiểm tra xác nhận trên ảnh</td>
+<td>16.6</td>
+</tr>
+<tr>
+<td>Holdout</td>
+<td>Bộ ảnh giữ riêng để đánh giá sau khi chỉnh trên bộ khác</td>
+<td>16.6</td>
+</tr>
+<tr>
+<td>SHA-256</td>
+<td>Dấu vân tay nội dung tệp giúp đối chiếu phiên bản mã; không đo chất lượng OCR</td>
+<td>16.6</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="213-nguon-hoc-va-cach-dung-nguon">21.3. Nguồn học và cách dùng nguồn</h3>
+<p>Nguồn chính để hiểu hành vi ứng dụng là mã nguồn trong thư mục này. Khi code và câu mô tả cũ khác nhau, đối chiếu đường gọi thực sự và phép thử cụ thể. Không lấy mọi lời chú thích làm bằng chứng tính năng đã chạy đúng.</p>
+<ul>
+<li><a href="https://docs.python.org/3/tutorial/">Python Tutorial chính thức</a>: đọc thêm về biến, điều kiện, hàm, lớp sau phần nền tảng trong tài liệu này; hướng dẫn gốc có giả định người đọc đã biết lập trình cơ bản.</li>
+<li><a href="https://docs.python.org/3/library/tkinter.html">Tkinter chính thức</a>: tra cơ chế cửa sổ, sự kiện, biến và mô hình luồng.</li>
+<li><a href="https://www.jaided.ai/easyocr/documentation/">EasyOCR API chính thức</a>: tra Reader, readtext, recognize và tham số.</li>
+<li><a href="https://pillow.readthedocs.io/en/stable/reference/ImageOps.html">Pillow ImageOps</a>: tra xử lý hướng EXIF.</li>
+<li><code>test_ocr_regressions.py</code>: các ví dụ đầu vào–kết quả mong đợi cụ thể của dự án.</li>
+<li><code>OCR_BENCHMARK.md</code> và JSON trong <code>benchmark_results</code>: bằng chứng phép đo lịch sử, luôn đọc cùng thông tin phiên bản.</li>
+</ul>
+<h2 id="22-phieu-mot-trang-truoc-khi-vao-bao-ve">22. Phiếu một trang trước khi vào bảo vệ</h2>
+<p><strong>Mình phải nói đúng:</strong> ChainageTag là app desktop Python; GUI gọi EasyOCR chạy CPU; không huấn luyện mô hình trong mã này; quét ảnh nối tiếp bằng worker; cache chỉ nhớ mô hình/vị trí; đầu ra tự động cần lý trình; ngày/làn tùy chọn; nút lưu copy ảnh; sai và trống là hai loại khác nhau; số liệu phải gắn với phiên bản đã đo.</p>
+<p><strong>Mình phải vẽ được:</strong> chọn thư mục → <code>_start_scan</code> → <code>_scan_worker</code> → <code>extract_all</code> → <code>run_ocr</code> → kiểm chứng → ngày/làn → tên → bảng → sửa → <code>_rename_all</code> → <code>copy_to_folder</code>.</p>
+<p><strong>Mình phải tính được:</strong> crop 42%–100% chiều rộng và 0%–40% chiều cao; chuẩn hóa 41+50 thành km41+050 trong parser OCR; ngưỡng sáng &gt;230; điều kiện dừng sớm; hai nhánh quyết định cuối; hậu tố trùng tên; tỷ lệ 70/80.</p>
+<p><strong>Mình phải chỉ được:</strong> một hàm giao diện, một hàm OCR, một hàm parser, một hàm thao tác tệp và một test liên quan đến câu đang trả lời.</p>
+<p><strong>Mình phải biết giới hạn:</strong> ngày OCR chưa xác thực lịch; nhập tay chưa kiểm tra đầy đủ; trạng thái sau sửa chưa đồng bộ hết; số liệu benchmark lưu trước không đồng nhất mã hiện tại; 17 test logic không thay được đánh giá ảnh thật.</p>
+<p><strong>Bài tập cuối:</strong> không nhìn tài liệu, tự lấy một ảnh, dự đoán từng bước xử lý, chạy ứng dụng để kiểm tra, giải thích một kết quả không như dự đoán và chỉ đúng chỗ cần sửa. Làm được điều đó là bằng chứng bạn đang làm chủ dự án, thay vì chỉ nhớ lời mô tả.</p>
+<footer>Bản giải thích mở rộng ngày 26/10/2026. Ví dụ minh họa không phải số đo OCR mới. Các bài cải tiến trong tài liệu chưa tự thay đổi chương trình.</footer>
+</main>
+</div>
+<a id="top-link" href="#dau-trang">↑ Đầu trang</a>
+</body>
+</html>

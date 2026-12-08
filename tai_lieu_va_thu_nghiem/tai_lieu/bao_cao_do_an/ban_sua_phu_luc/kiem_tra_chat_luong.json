@@ -1,0 +1,74 @@
+{
+  "pages": 80,
+  "chapters": [
+    "CHƯƠNG 1. TỔNG QUAN VỀ ĐỀ TÀI",
+    "CHƯƠNG 2. CƠ SỞ LÝ THUYẾT VÀ CÔNG NGHỆ",
+    "CHƯƠNG 3. PHÂN TÍCH HỆ THỐNG",
+    "CHƯƠNG 4. THIẾT KẾ HỆ THỐNG",
+    "CHƯƠNG 5. SẢN PHẨM VÀ KẾT QUẢ THỰC NGHIỆM"
+  ],
+  "media": 36,
+  "captions": {
+    "('Hình', '2')": 12,
+    "('Hình', '3')": 14,
+    "('Bảng', '3')": 7,
+    "('Hình', '4')": 1,
+    "('Bảng', '5')": 4,
+    "('Hình', '5')": 8
+  },
+  "thin_pages": [],
+  "chapter_pages": [
+    [
+      4,
+      [
+        "CHƯƠNG 1. TỔNG QUAN VỀ ĐỀ TÀI.....................................................................11",
+        "CHƯƠNG 2. CƠ SỞ LÝ THUYẾT VÀ CÔNG NGHỆ ..............................................14",
+        "CHƯƠNG 3. PHÂN TÍCH HỆ THỐNG ......................................................................25"
+      ]
+    ],
+    [
+      5,
+      [
+        "CHƯƠNG 4. THIẾT KẾ HỆ THỐNG..........................................................................58"
+      ]
+    ],
+    [
+      6,
+      [
+        "CHƯƠNG 5. SẢN PHẨM VÀ KẾT QUẢ THỰC NGHIỆM......................................67"
+      ]
+    ],
+    [
+      11,
+      [
+        "CHƯƠNG 1. TỔNG QUAN VỀ ĐỀ TÀI"
+      ]
+    ],
+    [
+      14,
+      [
+        "CHƯƠNG 2. CƠ SỞ LÝ THUYẾT VÀ CÔNG NGHỆ"
+      ]
+    ],
+    [
+      25,
+      [
+        "CHƯƠNG 3. PHÂN TÍCH HỆ THỐNG"
+      ]
+    ],
+    [
+      58,
+      [
+        "CHƯƠNG 4. THIẾT KẾ HỆ THỐNG"
+      ]
+    ],
+    [
+      67,
+      [
+        "CHƯƠNG 5. SẢN PHẨM VÀ KẾT QUẢ THỰC NGHIỆM"
+      ]
+    ]
+  ],
+  "source_original": "D:\\Tài liệu học\\Đồ án\\Test1\\tai_lieu_va_thu_nghiem\\tai_lieu\\Đồ án_LuongXuanBach_2221050484.docx",
+  "source_preserved": true
+}

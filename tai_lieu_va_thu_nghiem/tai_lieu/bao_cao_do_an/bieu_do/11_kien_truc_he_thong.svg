@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1060" role="img">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="380" y="20" width="440" height="100" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="505.5" y="79.46" font-family="Arial, sans-serif" font-size="28" font-weight="normal">Người sử dụng</text>
+<rect x="220" y="210" width="760" height="130" rx="16" fill="#EFF6FF" stroke="#334155" stroke-width="2"/>
+<text x="465.75" y="267.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">Giao diện và điều phối</text>
+<text x="346.5" y="301.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">main.py · project_ui.py · adaptive_table.py</text>
+<polyline points="600,120 600,210" fill="none" stroke="#334155" stroke-width="2"/>
+<polygon points="600,210 594.7804135906653,199.19463477176788 605.2195864093347,199.19463477176788" fill="#334155"/>
+<text x="620" y="161.68" font-family="Arial, sans-serif" font-size="24" font-weight="normal">Thao tác, dữ liệu</text>
+<rect x="20" y="450" width="260" height="130" rx="16" fill="#EFF6FF" stroke="#334155" stroke-width="2"/>
+<text x="88.5" y="507.5" font-family="Arial, sans-serif" font-size="25" font-weight="normal">Nhận dạng</text>
+<text x="71.0" y="539.5" font-family="Arial, sans-serif" font-size="25" font-weight="normal">ocr_engine.py</text>
+<polyline points="600,340 600,390 150,390 150,450" fill="none" stroke="#334155" stroke-width="2"/>
+<polygon points="150,450 144.78041359066523,439.1946347717679 155.21958640933477,439.1946347717679" fill="#334155"/>
+<rect x="320" y="450" width="260" height="130" rx="16" fill="#EFF6FF" stroke="#334155" stroke-width="2"/>
+<text x="408.25" y="507.5" font-family="Arial, sans-serif" font-size="25" font-weight="normal">Lưu trữ</text>
+<text x="360.5" y="539.5" font-family="Arial, sans-serif" font-size="25" font-weight="normal">project_store.py</text>
+<polyline points="600,340 600,390 450,390 450,450" fill="none" stroke="#334155" stroke-width="2"/>
+<polygon points="450,450 444.78041359066526,439.1946347717679 455.21958640933474,439.1946347717679" fill="#334155"/>
+<rect x="620" y="450" width="260" height="130" rx="16" fill="#EFF6FF" stroke="#334155" stroke-width="2"/>
+<text x="672.5" y="507.5" font-family="Arial, sans-serif" font-size="25" font-weight="normal">Sao chép ảnh</text>
+<text x="663.26171875" y="539.5" font-family="Arial, sans-serif" font-size="25" font-weight="normal">file_renamer.py</text>
+<polyline points="600,340 600,390 750,390 750,450" fill="none" stroke="#334155" stroke-width="2"/>
+<polygon points="750,450 744.7804135906653,439.1946347717679 755.2195864093347,439.1946347717679" fill="#334155"/>
+<rect x="920" y="450" width="260" height="130" rx="16" fill="#EFF6FF" stroke="#334155" stroke-width="2"/>
+<text x="1004.0" y="507.5" font-family="Arial, sans-serif" font-size="25" font-weight="normal">Báo cáo</text>
+<text x="964.0" y="539.5" font-family="Arial, sans-serif" font-size="25" font-weight="normal">excel_report.py</text>
+<polyline points="600,340 600,390 1050,390 1050,450" fill="none" stroke="#334155" stroke-width="2"/>
+<polygon points="1050,450 1044.7804135906651,439.1946347717679 1055.2195864093349,439.1946347717679" fill="#334155"/>
+<polyline points="20,730 280,730" fill="none" stroke="#334155" stroke-width="2"/>
+<polyline points="20,860 280,860" fill="none" stroke="#334155" stroke-width="2"/>
+<polyline points="20,730 20,860" fill="none" stroke="#334155" stroke-width="2"/>
+<text x="55.0" y="772.18" font-family="Arial, sans-serif" font-size="24" font-weight="normal">EasyOCR / Pillow</text>
+<text x="76.5" y="803.18" font-family="Arial, sans-serif" font-size="24" font-weight="normal">Mô hình OCR</text>
+<text x="70.0" y="834.18" font-family="Arial, sans-serif" font-size="24" font-weight="normal">Từ điển viết tắt</text>
+<polyline points="320,730 580,730" fill="none" stroke="#334155" stroke-width="2"/>
+<polyline points="320,860 580,860" fill="none" stroke="#334155" stroke-width="2"/>
+<polyline points="320,730 320,860" fill="none" stroke="#334155" stroke-width="2"/>
+<text x="411.75" y="787.5" font-family="Arial, sans-serif" font-size="25" font-weight="normal">SQLite</text>
+<text x="369.75" y="819.5" font-family="Arial, sans-serif" font-size="25" font-weight="normal">6 bảng dữ liệu</text>
+<polyline points="620,730 880,730" fill="none" stroke="#334155" stroke-width="2"/>
+<polyline points="620,860 880,860" fill="none" stroke="#334155" stroke-width="2"/>
+<polyline points="620,730 620,860" fill="none" stroke="#334155" stroke-width="2"/>
+<text x="665.25" y="787.5" font-family="Arial, sans-serif" font-size="25" font-weight="normal">Tệp ảnh nguồn</text>
+<text x="659.25" y="819.5" font-family="Arial, sans-serif" font-size="25" font-weight="normal">Bản sao kết quả</text>
+<polyline points="920,730 1180,730" fill="none" stroke="#334155" stroke-width="2"/>
+<polyline points="920,860 1180,860" fill="none" stroke="#334155" stroke-width="2"/>
+<polyline points="920,730 920,860" fill="none" stroke="#334155" stroke-width="2"/>
+<text x="975.5" y="787.5" font-family="Arial, sans-serif" font-size="25" font-weight="normal">Báo cáo .xlsx</text>
+<text x="999.75" y="819.5" font-family="Arial, sans-serif" font-size="25" font-weight="normal">openpyxl</text>
+<polyline points="150,580 150,730" fill="none" stroke="#334155" stroke-width="2"/>
+<polygon points="150,730 144.78041359066523,719.1946347717678 155.21958640933477,719.1946347717678" fill="#334155"/>
+<polyline points="450,580 450,730" fill="none" stroke="#334155" stroke-width="2"/>
+<polygon points="450,730 444.78041359066526,719.1946347717678 455.21958640933474,719.1946347717678" fill="#334155"/>
+<polyline points="750,580 750,730" fill="none" stroke="#334155" stroke-width="2"/>
+<polygon points="750,730 744.7804135906653,719.1946347717678 755.2195864093347,719.1946347717678" fill="#334155"/>
+<polyline points="1050,580 1050,730" fill="none" stroke="#334155" stroke-width="2"/>
+<polygon points="1050,730 1044.7804135906651,719.1946347717678 1055.2195864093349,719.1946347717678" fill="#334155"/>
+<polyline points="1050,580 1050,660 450,660 450,580" fill="none" stroke="#334155" stroke-width="2"/>
+<polygon points="450,580 455.21958640933474,590.8053652282322 444.78041359066526,590.8053652282322" fill="#334155"/>
+<rect x="505.25" y="615" width="469.5" height="29" fill="white"/>
+<text x="507.25" y="633.86" font-family="Arial, sans-serif" font-size="23" font-weight="normal">Báo cáo gọi môđun lưu trữ để đọc / đối chiếu</text>
+<text x="326.0" y="941.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">Các môđun cùng chạy trong ứng dụng desktop.</text>
+<text x="347.5" y="974.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">Ảnh và Excel được lưu ngoài cơ sở dữ liệu.</text>
+</svg>

@@ -1,0 +1,4 @@
+easyocr
+customtkinter
+pillow
+openpyxl

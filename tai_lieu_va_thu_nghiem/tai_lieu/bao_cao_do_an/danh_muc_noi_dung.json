@@ -1,0 +1,837 @@
+[
+  {
+    "kind": "heading",
+    "level": 1,
+    "text": "CHƯƠNG 1. TỔNG QUAN VỀ ĐỀ TÀI"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "text": "1.1. Lý do chọn đề tài"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "text": "1.2. Mục tiêu của đề tài"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 1.1. Mục tiêu cụ thể và căn cứ đánh giá",
+    "rows": 6
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "text": "1.3. Nội dung nghiên cứu"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "text": "1.4. Phạm vi nghiên cứu"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 1.2. Phạm vi và giới hạn của đề tài",
+    "rows": 6
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "text": "1.5. Bố cục của đồ án"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "text": "CHƯƠNG 2. KHẢO SÁT HỆ THỐNG"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "text": "2.1. Nhiệm vụ cơ bản"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 2.1. Nguồn thông tin khảo sát và giá trị sử dụng",
+    "rows": 4
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "text": "2.2. Cơ cấu tổ chức"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 2.2. Vai trò trong quy trình nghiệp vụ",
+    "rows": 3
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "text": "2.3. Quy trình xử lý"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "2.3.1. Quy trình nghiệp vụ trước khi có công cụ hỗ trợ"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 2.3. Các bước xử lý thủ công và điểm dễ sai sót",
+    "rows": 5
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "2.3.2. Quy trình đề xuất với ChainageTag"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 2.4. Dữ liệu vào và ra của quy trình đề xuất",
+    "rows": 4
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "text": "2.4. Phê phán hiện trạng của hệ thống"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "text": "2.5. Yêu cầu đối với hệ thống mới"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "2.5.1. Yêu cầu chức năng"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 2.5. Yêu cầu chức năng và nhóm xử lý",
+    "rows": 8
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "2.5.2. Yêu cầu phi chức năng và dữ liệu"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "text": "CHƯƠNG 3. CƠ SỞ LÝ THUYẾT VÀ CÔNG NGHỆ"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "text": "3.1. Phân tích và thiết kế theo hướng chức năng"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "text": "3.2. Nhận dạng ký tự và trích xuất thông tin"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "3.2.1. Khái niệm OCR và quy trình xử lý"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "3.2.2. Vùng quan tâm và kiểm tra kết quả"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "3.2.3. Trích xuất lý trình, ngày và mã làn"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "text": "3.3. Mô hình dữ liệu và lưu lịch sử"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "text": "3.4. Giao diện và các thư viện hỗ trợ"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "text": "3.5. Nguyên tắc đối chiếu và đánh giá"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 3.1. Các đại lượng đánh giá",
+    "rows": 5
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "text": "3.6. Lựa chọn công nghệ cho đề tài"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 3.2. Công nghệ được chọn và lý do",
+    "rows": 6
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "text": "CHƯƠNG 4. PHÂN TÍCH HỆ THỐNG"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "text": "4.1. Phân tích hệ thống về chức năng"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "4.1.1. Bài toán và phương pháp tiếp cận"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 4.1. Phạm vi và thành phần của bài toán",
+    "rows": 5
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "4.1.2. Yêu cầu và quy tắc nghiệp vụ"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 4.2. Quy tắc nghiệp vụ",
+    "rows": 9
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "4.1.3. Biểu đồ phân cấp chức năng"
+  },
+  {
+    "kind": "figure",
+    "text": "Hình 4.1. Biểu đồ phân cấp chức năng (BFD)",
+    "file": "D:\\Tài liệu học\\Đồ án\\Test1\\tai_lieu_va_thu_nghiem\\tai_lieu\\bao_cao_do_an\\bieu_do\\01_phan_cap_chuc_nang.png"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 4.3. Các nhóm chức năng chính và kết quả",
+    "rows": 5
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 4.4. Giải thích các kho dữ liệu D1–D6",
+    "rows": 6
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "text": "4.1.3.1. Mô tả chức năng lá — Quản lý dự án và đợt khảo sát"
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "text": "4.1.3.2. Mô tả chức năng lá — Nhận dạng và cập nhật thông tin ảnh"
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "text": "4.1.3.3. Mô tả chức năng lá — Xuất ảnh theo tên mới"
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "text": "4.1.3.4. Mô tả chức năng lá — Tra cứu lịch sử"
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "text": "4.1.3.5. Mô tả chức năng lá — Đối chiếu và lập báo cáo"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "4.1.4. Biểu đồ luồng dữ liệu các mức"
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "text": "4.1.4.1. Sơ đồ ngữ cảnh"
+  },
+  {
+    "kind": "figure",
+    "text": "Hình 4.2. DFD ngữ cảnh",
+    "file": "D:\\Tài liệu học\\Đồ án\\Test1\\tai_lieu_va_thu_nghiem\\tai_lieu\\bao_cao_do_an\\bieu_do\\02_dfd_ngu_canh.png"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 4.5. Dữ liệu vào và ra ở sơ đồ ngữ cảnh",
+    "rows": 2
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "text": "4.1.4.2. DFD mức 1"
+  },
+  {
+    "kind": "figure",
+    "text": "Hình 4.3. DFD mức đỉnh — chức năng 1, 2, 3",
+    "file": "D:\\Tài liệu học\\Đồ án\\Test1\\tai_lieu_va_thu_nghiem\\tai_lieu\\bao_cao_do_an\\bieu_do\\03_dfd_muc_1_a.png"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 4.6. Các luồng dữ liệu – DFD mức 1",
+    "rows": 21
+  },
+  {
+    "kind": "figure",
+    "text": "Hình 4.4. DFD mức đỉnh — chức năng 4, 5",
+    "file": "D:\\Tài liệu học\\Đồ án\\Test1\\tai_lieu_va_thu_nghiem\\tai_lieu\\bao_cao_do_an\\bieu_do\\03_dfd_muc_1_b.png"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 4.7. Các luồng dữ liệu – DFD mức 1",
+    "rows": 12
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "text": "4.1.4.3. DFD mức 2 — chức năng 1: Quản lý dự án và đợt khảo sát"
+  },
+  {
+    "kind": "figure",
+    "text": "Hình 4.5. DFD mức 2 của chức năng 1",
+    "file": "D:\\Tài liệu học\\Đồ án\\Test1\\tai_lieu_va_thu_nghiem\\tai_lieu\\bao_cao_do_an\\bieu_do\\04_dfd_muc_2_1.png"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 4.8. Các luồng dữ liệu – DFD mức 2 — chức năng 1: Quản lý dự án và đợt khảo sát",
+    "rows": 13
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "text": "4.1.4.4. DFD mức 2 — chức năng 2: Nhận dạng và cập nhật thông tin ảnh"
+  },
+  {
+    "kind": "figure",
+    "text": "Hình 4.6. DFD mức 2 của chức năng 2",
+    "file": "D:\\Tài liệu học\\Đồ án\\Test1\\tai_lieu_va_thu_nghiem\\tai_lieu\\bao_cao_do_an\\bieu_do\\05_dfd_muc_2_2.png"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 4.9. Các luồng dữ liệu – DFD mức 2 — chức năng 2: Nhận dạng và cập nhật thông tin ảnh",
+    "rows": 15
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "text": "4.1.4.5. DFD mức 2 — chức năng 3: Xuất ảnh theo tên mới"
+  },
+  {
+    "kind": "figure",
+    "text": "Hình 4.7. DFD mức 2 của chức năng 3",
+    "file": "D:\\Tài liệu học\\Đồ án\\Test1\\tai_lieu_va_thu_nghiem\\tai_lieu\\bao_cao_do_an\\bieu_do\\06_dfd_muc_2_3.png"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 4.10. Các luồng dữ liệu – DFD mức 2 — chức năng 3: Xuất ảnh theo tên mới",
+    "rows": 11
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "text": "4.1.4.6. DFD mức 2 — chức năng 4: Tra cứu lịch sử"
+  },
+  {
+    "kind": "figure",
+    "text": "Hình 4.8. DFD mức 2 của chức năng 4",
+    "file": "D:\\Tài liệu học\\Đồ án\\Test1\\tai_lieu_va_thu_nghiem\\tai_lieu\\bao_cao_do_an\\bieu_do\\07_dfd_muc_2_4.png"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 4.11. Các luồng dữ liệu – DFD mức 2 — chức năng 4: Tra cứu lịch sử",
+    "rows": 6
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "text": "4.1.4.7. DFD mức 2 — chức năng 5: Đối chiếu và lập báo cáo"
+  },
+  {
+    "kind": "figure",
+    "text": "Hình 4.9. DFD mức 2 của chức năng 5",
+    "file": "D:\\Tài liệu học\\Đồ án\\Test1\\tai_lieu_va_thu_nghiem\\tai_lieu\\bao_cao_do_an\\bieu_do\\08_dfd_muc_2_5.png"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 4.12. Các luồng dữ liệu – DFD mức 2 — chức năng 5: Đối chiếu và lập báo cáo",
+    "rows": 12
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "text": "4.1.4.8. Kiểm tra cân bằng giữa các mức"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 4.13. Đối chiếu tiến trình cha và các tiến trình con",
+    "rows": 5
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "4.1.5. Đặc tả ngắn chức năng đối chiếu"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 4.14. Quy tắc tính số liệu đối chiếu",
+    "rows": 7
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "text": "4.2. Phân tích hệ thống về dữ liệu"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "4.2.1. Xây dựng mô hình thực thể–liên kết"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 4.15. Thực thể, thuộc tính và định danh",
+    "rows": 6
+  },
+  {
+    "kind": "figure",
+    "text": "Hình 4.10. Mô hình thực thể–liên kết (ER)",
+    "file": "D:\\Tài liệu học\\Đồ án\\Test1\\tai_lieu_va_thu_nghiem\\tai_lieu\\bao_cao_do_an\\bieu_do\\09_mo_hinh_thuc_the_lien_ket.png"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 4.16. Bội số các liên kết thực thể",
+    "rows": 6
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "4.2.2. Xây dựng mô hình quan hệ"
+  },
+  {
+    "kind": "figure",
+    "text": "Hình 4.11. Mô hình quan hệ theo lược đồ SQLite hiện tại",
+    "file": "D:\\Tài liệu học\\Đồ án\\Test1\\tai_lieu_va_thu_nghiem\\tai_lieu\\bao_cao_do_an\\bieu_do\\10_mo_hinh_quan_he.png"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 4.17. Ánh xạ khóa ngoại trong mô hình quan hệ",
+    "rows": 6
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "4.2.3. Xây dựng cơ sở dữ liệu logic"
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "text": "4.2.3.1. Quan hệ projects"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 4.18. Đặc tả thuộc tính – Quan hệ projects",
+    "rows": 3
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "text": "4.2.3.2. Quan hệ surveys"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 4.19. Đặc tả thuộc tính – Quan hệ surveys",
+    "rows": 5
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "text": "4.2.3.3. Quan hệ images"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 4.20. Đặc tả thuộc tính – Quan hệ images",
+    "rows": 5
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "text": "4.2.3.4. Quan hệ events"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 4.21. Đặc tả thuộc tính – Quan hệ events",
+    "rows": 5
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "text": "4.2.3.5. Quan hệ exports"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 4.22. Đặc tả thuộc tính – Quan hệ exports",
+    "rows": 4
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "text": "4.2.3.6. Quan hệ export_items"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 4.23. Đặc tả thuộc tính – Quan hệ export_items",
+    "rows": 9
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "text": "4.2.3.7. Ánh xạ thuộc tính nghiệp vụ vào JSON"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 4.24. Ánh xạ dữ liệu nghiệp vụ vào JSON",
+    "rows": 7
+  },
+  {
+    "kind": "heading",
+    "level": 4,
+    "text": "4.2.3.8. Ràng buộc toàn vẹn và trách nhiệm kiểm tra"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 4.25. Cơ chế bảo đảm ràng buộc dữ liệu",
+    "rows": 8
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "4.2.4. Liên hệ giữa chức năng và dữ liệu"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 4.26. Quan hệ giữa chức năng và dữ liệu",
+    "rows": 5
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "text": "CHƯƠNG 5. THIẾT KẾ HỆ THỐNG"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "text": "5.1. Thiết kế hệ thống"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "5.1.1. Thiết kế tổng thể"
+  },
+  {
+    "kind": "figure",
+    "text": "Hình 5.1. Kiến trúc môđun của ứng dụng ChainageTag",
+    "file": "D:\\Tài liệu học\\Đồ án\\Test1\\tai_lieu_va_thu_nghiem\\tai_lieu\\bao_cao_do_an\\bieu_do\\11_kien_truc_he_thong.png"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "5.1.2. Thiết kế giao diện"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 5.1. Đặc tả các màn hình",
+    "rows": 5
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "5.1.3. Thiết kế kiểm soát"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 5.2. Cơ chế kiểm soát đầu vào và phạm vi thao tác",
+    "rows": 6
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 5.3. Cơ chế kiểm soát dữ liệu và lỗi xử lý",
+    "rows": 7
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "text": "5.2. Thiết kế các tệp dữ liệu"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "5.2.1. Môi trường phát triển và hệ quản trị dữ liệu"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 5.4. Tệp dữ liệu, cấu hình và sản phẩm đầu ra",
+    "rows": 6
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "5.2.2. Thiết kế lưu trữ vật lý"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "5.2.3. Giao dịch và khôi phục trạng thái"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "text": "5.3. Thiết kế chương trình"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "5.3.1. Đặc tả và đóng gói môđun"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 5.5. Trách nhiệm và giao tiếp các môđun",
+    "rows": 8
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "5.3.2. Thiết kế xử lý tiếp nhận và nhận dạng ảnh"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 5.6. Đặc tả quy trình quét bổ sung",
+    "rows": 6
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "5.3.3. Thiết kế tạo tên và lưu thông tin"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "5.3.4. Thiết kế xuất ảnh và ghi lịch sử"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 5.7. Đặc tả quy trình xuất ảnh",
+    "rows": 6
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "5.3.5. Thiết kế đối chiếu và báo cáo"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "5.3.6. Triển khai và bảo trì"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "text": "CHƯƠNG 6. KẾT QUẢ THỰC NGHIỆM"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "text": "6.1. Môi trường và phương pháp thực nghiệm"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "6.1.1. Môi trường kiểm tra chức năng"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 6.1. Môi trường được ghi nhận ngày 11/11/2026",
+    "rows": 9
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "6.1.2. Bộ dữ liệu và phương pháp đo OCR"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "text": "6.2. Giao diện và kết quả các chức năng"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "6.2.1. Quản lý dự án và đợt khảo sát"
+  },
+  {
+    "kind": "figure",
+    "text": "Hình 6.1. Cửa sổ chọn dự án và đợt khảo sát",
+    "file": "D:\\Tài liệu học\\Đồ án\\Test1\\tai_lieu_va_thu_nghiem\\tai_lieu\\bao_cao_do_an\\minh_chung\\02_chon_du_an_dot.png"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "6.2.2. Tiếp nhận, hiệu chỉnh và tạo tên ảnh"
+  },
+  {
+    "kind": "figure",
+    "text": "Hình 6.2. Giao diện chính và bảng thông tin ảnh",
+    "file": "D:\\Tài liệu học\\Đồ án\\Test1\\tai_lieu_va_thu_nghiem\\tai_lieu\\bao_cao_do_an\\minh_chung\\01_giao_dien_chinh.png"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "6.2.3. Xuất ảnh và xem lịch sử"
+  },
+  {
+    "kind": "figure",
+    "text": "Hình 6.3. Bảng lịch sử xuất ảnh của đợt minh họa",
+    "file": "D:\\Tài liệu học\\Đồ án\\Test1\\tai_lieu_va_thu_nghiem\\tai_lieu\\bao_cao_do_an\\minh_chung\\03_lich_su_xuat.png"
+  },
+  {
+    "kind": "figure",
+    "text": "Hình 6.4. Bảng lịch sử ghi nhận và chỉnh sửa ảnh",
+    "file": "D:\\Tài liệu học\\Đồ án\\Test1\\tai_lieu_va_thu_nghiem\\tai_lieu\\bao_cao_do_an\\minh_chung\\04_lich_su_xu_ly.png"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "6.2.4. Báo cáo Excel và đối chiếu"
+  },
+  {
+    "kind": "figure",
+    "text": "Hình 6.5. Hộp thoại lựa chọn báo cáo Excel",
+    "file": "D:\\Tài liệu học\\Đồ án\\Test1\\tai_lieu_va_thu_nghiem\\tai_lieu\\bao_cao_do_an\\minh_chung\\05_chon_bao_cao.png"
+  },
+  {
+    "kind": "figure",
+    "text": "Hình 6.6. Trang Tổng quan trong báo cáo Excel minh họa",
+    "file": "D:\\Tài liệu học\\Đồ án\\Test1\\tai_lieu_va_thu_nghiem\\tai_lieu\\bao_cao_do_an\\minh_chung\\06_excel_tong_quan.png"
+  },
+  {
+    "kind": "figure",
+    "text": "Hình 6.7. Trang Cần bổ sung trong báo cáo Excel minh họa",
+    "file": "D:\\Tài liệu học\\Đồ án\\Test1\\tai_lieu_va_thu_nghiem\\tai_lieu\\bao_cao_do_an\\minh_chung\\07_excel_can_bo_sung.png"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "text": "6.3. Kết quả kiểm thử chức năng"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 6.2. Kết quả các bộ kiểm thử ngày 11/11/2026",
+    "rows": 4
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 6.3. Các tình huống tiêu biểu đã kiểm tra",
+    "rows": 10
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "text": "6.4. Kết quả thực nghiệm OCR đã lưu"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "6.4.1. Kết quả trên bộ 80 ảnh"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 6.4. So sánh OCR trên 80 ảnh của phiên bản đã đo",
+    "rows": 8
+  },
+  {
+    "kind": "figure",
+    "text": "Hình 6.8. Phân bố kết quả nhận dạng lý trình trên bộ 80 ảnh",
+    "file": "D:\\Tài liệu học\\Đồ án\\Test1\\tai_lieu_va_thu_nghiem\\tai_lieu\\bao_cao_do_an\\minh_chung\\08_bieu_do_ocr.png"
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "6.4.2. Kết quả trên bộ bổ sung 12 ảnh"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 6.5. So sánh lý trình trên 12 ảnh bổ sung",
+    "rows": 4
+  },
+  {
+    "kind": "heading",
+    "level": 3,
+    "text": "6.4.3. Phân tích sai số và giới hạn đánh giá"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "text": "6.5. Đánh giá mức độ đáp ứng mục tiêu"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng 6.6. Đối chiếu mục tiêu với kết quả",
+    "rows": 6
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "text": "KẾT LUẬN"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "text": "TÀI LIỆU THAM KHẢO"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "text": "PHỤ LỤC A. LƯỢC ĐỒ CƠ SỞ DỮ LIỆU"
+  },
+  {
+    "kind": "heading",
+    "level": 1,
+    "text": "PHỤ LỤC B. HƯỚNG DẪN SỬ DỤNG VÀ KIỂM CHỨNG"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "text": "B.1. Quy trình sử dụng"
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "text": "B.2. Danh mục minh chứng và khả năng tái lập"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng B.1. Tệp minh chứng đi kèm",
+    "rows": 7
+  },
+  {
+    "kind": "heading",
+    "level": 2,
+    "text": "B.3. Đối chiếu với hướng dẫn học phần"
+  },
+  {
+    "kind": "table",
+    "text": "Bảng B.2. Vị trí đáp ứng yêu cầu cấu trúc báo cáo",
+    "rows": 7
+  }
+]

@@ -1,0 +1,408 @@
+<section class="chapter" id="c1">
+<h1>1. Đọc tài liệu này thế nào khi mới bắt đầu?</h1>
+<p>Đây là sổ tay học và ôn bảo vệ cho <strong>mã nguồn ChainageTag đang có trong thư mục chuong_trinh</strong>, sau khi tổ chức lại thư mục. Không cần học thuộc hơn hai nghìn dòng code. Mục tiêu là hiểu một ảnh đi qua những bước nào, biết tìm đúng hàm khi được hỏi và giải thích được vì sao chương trình làm như vậy.</p>
+<div class="note"><strong>Ba lượt đọc:</strong> Lượt 1 đọc chương 2–6 để biết chương trình làm gì và chạy ra sao. Lượt 2 đọc chương 7–12, mở ứng dụng và làm theo ví dụ. Lượt 3 luyện chương 13–16 và dùng phụ lục từng dòng để tra cứu những chỗ chưa hiểu.</div>
+<p>Phần đầu giải thích bằng lời và ví dụ. Phụ lục giữ nguyên mã, số dòng thật, rồi chú giải từng dòng vật lý; các dòng trải dài của cùng một lệnh được chỉ về lệnh gốc. “Định nghĩa hàm” và “gọi hàm” là hai thời điểm khác nhau. Không phải đọc từ trên xuống hết file là mọi hàm đã chạy.</p>
+<p>Những đoạn ghi <em>ví dụ minh họa</em> dùng để học, không phải ảnh mới đã chạy OCR. Số lượng dữ liệu được chụp tại lúc tạo tài liệu và sẽ thay đổi khi bạn tiếp tục sử dụng. Tài liệu giải thích mã ứng dụng tự viết; không chú giải từng dòng bên trong thư viện EasyOCR, PyTorch, Tk hay Windows.</p>
+<h2>1.1. Bài tự kiểm tra đầu tiên</h2>
+<p>Hãy trả lời bằng lời: “Em chọn một thư mục ảnh. Chương trình đọc chữ trên ảnh, tách lý trình/ngày/làn, cho em sửa, rồi sao chép ảnh sang thư mục kết quả với tên dễ hiểu. SQLite lưu thông tin, lịch sử xử lý và xuất ảnh.” Nếu chưa nói được câu này, chưa cần học công thức ngưỡng OCR.</p>
+<h2>1.2. Kế hoạch học trong bảy buổi</h2>
+<table><thead><tr><th>Buổi</th><th>Học và thực hành</th><th>Tự chứng minh đã hiểu</th></tr></thead><tbody>
+<tr><td>1</td><td>Bài toán, đầu vào, đầu ra; phân biệt ảnh gốc, tên dự kiến, bản xuất.</td><td>Vẽ được luồng một ảnh bằng năm ô.</td></tr>
+<tr><td>2</td><td>Biến, hàm, list, dict, if, for, class; đọc file_renamer.py.</td><td>Tự tính tên hậu tố khi ba ảnh trùng tên.</td></tr>
+<tr><td>3</td><td>Khởi động, giao diện, callback và luồng nền.</td><td>Chỉ được nút Quét ảnh gắn với hàm nào.</td></tr>
+<tr><td>4</td><td>OCR và các nhánh cần người kiểm tra.</td><td>Giải thích vì sao không lấy đại kết quả đầu tiên.</td></tr>
+<tr><td>5</td><td>SQLite, sáu bảng, khóa chính/ngoại, JSON.</td><td>Mở database và chạy SELECT, JOIN.</td></tr>
+<tr><td>6</td><td>Xuất ảnh, Excel, kiểm thử, giới hạn.</td><td>Phân biệt lưu thông tin với lưu ảnh.</td></tr>
+<tr><td>7</td><td>Thuyết trình và vấn đáp giả định.</td><td>Nói trong 7 phút, trả lời câu hỏi không đọc nguyên văn.</td></tr>
+</tbody></table>
+</section>
+
+<section class="chapter" id="c2">
+<h1>2. Chương trình giải quyết việc gì?</h1>
+<p>Ảnh hiện trường thường có tên như IMG_001.jpg. Tên đó không nói ảnh ở vị trí nào trên tuyến đường. Trên ảnh có thể có chữ “Km45+500”, “28 July 2026”, “Làn 1 trái tuyến”. Nếu làm thủ công, bạn mở ảnh, đọc chữ, gõ tên mới và lưu lại. ChainageTag hỗ trợ những công việc đó.</p>
+<p><strong>Lý trình</strong> là vị trí theo tuyến: km45+500 có nghĩa km 45 cộng 500 mét tính theo mốc tuyến, tương đương 45.500 mét. Không phải cộng 45 với 500 mà bỏ qua đơn vị. <strong>Ngày</strong> là ngày suy ra từ metadata EXIF hoặc chữ trên ảnh. <strong>Làn</strong> là trường nghiệp vụ, ví dụ L1TT; không được tự đồng nhất “trái tuyến” với phía trái của bức ảnh.</p>
+<pre>Đầu vào: ảnh JPG/JPEG/PNG + từ điển mã làn + lựa chọn định dạng
+Xử lý: OCR → xác minh → tách trường → người dùng sửa → tạo tên
+Đầu ra: ảnh sao chép với tên mới + dữ liệu/lịch sử SQLite + báo cáo Excel</pre>
+<h2>2.1. Bốn thứ phải phân biệt</h2>
+<p>Đầu ra SQLite, lịch sử và Excel áp dụng cho chế độ dự án/đợt khảo sát. Chế độ đổi tên nhanh chỉ giữ thông tin trong phiên và xuất bản sao ảnh.</p>
+<table><thead><tr><th>Thứ đang thấy</th><th>Bản chất</th><th>Ví dụ</th></tr></thead><tbody>
+<tr><td>Chữ trong ảnh</td><td>Các điểm ảnh, chưa phải chuỗi mà Python xử lý trực tiếp.</td><td>Nét chữ trắng trên ảnh công trường.</td></tr>
+<tr><td>Kết quả OCR</td><td>Chuỗi do mô hình đọc ra; có thể sai.</td><td>“Km45+800” dù ảnh thật là 45+500.</td></tr>
+<tr><td>Thông tin đã tách</td><td>Các trường có ý nghĩa nghiệp vụ.</td><td>chainage, date, lane_abbr.</td></tr>
+<tr><td>Tên dự kiến / file thật</td><td>Tên dự kiến là chuỗi; file thật chỉ được tạo khi sao chép.</td><td>km45+500_28-07-2026_L1TT.jpg.</td></tr>
+</tbody></table>
+<h2>2.2. Một ví dụ xuyên suốt</h2>
+<p>Giả sử ảnh A.jpg ở đợt “Tháng 11” của dự án “Tuyến A”. OCR xác minh được km45+500, ngày 28-07-2026, làn L1TT. Giao diện đề xuất tên tương ứng. Bạn sửa làn thành L2TT: tên dự kiến được tạo lại, sau khoảng 700 ms ngừng sửa thì dữ liệu được lưu. Khi bấm Lưu ảnh đã đổi tên, chương trình tạo bản sao mang tên mới, ghi kết quả xuất và giữ A.jpg ở chỗ cũ.</p>
+<p>Nếu bấm xuất lần nữa, tên trùng được thêm _2, rồi _3. Số bản ghi ảnh của đợt không vì vậy tăng lên: cùng một ảnh có thể có nhiều lần xuất. Đây là lý do cần tách bảng images và export_items.</p>
+<h2>2.3. Những gì sản phẩm hiện tại không tự làm</h2>
+<p><strong>Phát biểu bài toán:</strong> xây dựng ứng dụng hỗ trợ chuẩn hóa và quản lý ảnh khảo sát công trình theo dự án, đợt và vị trí lý trình; dùng OCR để đề xuất thông tin, người sử dụng kiểm tra và hiệu chỉnh, sau đó xuất bản sao, lưu lịch sử và tổng hợp báo cáo theo phạm vi làm việc.</p>
+<p>Khó khăn nghiệp vụ gồm đọc và đặt tên thủ công lặp lại, thông tin không thống nhất, khó truy vết các lần xuất và dễ đếm bản sao thành ảnh khảo sát mới. Đánh giá hiệu quả cần tính cả thời gian rà soát và sửa, không chỉ thời gian OCR.</p>
+<h2>2.4. Hai chế độ làm việc</h2>
+<table><thead><tr><th>Nội dung</th><th>Đổi tên nhanh</th><th>Theo dự án / đợt</th></tr></thead><tbody>
+<tr><td>Mục đích</td><td>Xử lý một danh sách ảnh và xuất ngay.</td><td>Lưu hồ sơ, tiếp tục xử lý và tổng hợp nhiều đợt.</td></tr>
+<tr><td>Quét, sửa và xuất bản sao</td><td>Có.</td><td>Có.</td></tr>
+<tr><td>Lưu thông tin sau khi đóng</td><td>Không; bản sao đã xuất vẫn còn.</td><td>Có, trong SQLite.</td></tr>
+<tr><td>Lịch sử và Excel theo đợt</td><td>Không.</td><td>Có.</td></tr>
+</tbody></table>
+<p>Khi chưa chọn cách làm việc, chọn thư mục sẽ dẫn tới lựa chọn chế độ. Nút Đổi tên nhanh lưu thông tin đợt đang mở trước khi chuyển sang danh sách trống. Khi rời phiên nhanh đang có ảnh để mở đợt hoặc đóng ứng dụng, chương trình hỏi trước khi bỏ thông tin phiên.</p>
+<p>Ứng dụng không phải hệ thống đăng nhập nhiều người qua Internet; không lưu nội dung nhị phân ảnh vào SQLite; không chứng minh hai ảnh có cùng nội dung bằng mã băm; không tự bảo đảm OCR đúng 100%. Người dùng vẫn cần kiểm tra những trường mơ hồ và chịu trách nhiệm xác nhận thông tin nghiệp vụ.</p>
+</section>
+
+<section class="chapter" id="c3">
+<h1>3. Kiến thức lập trình tối thiểu, giải thích bằng ví dụ</h1>
+<h2>3.1. File, chương trình, thư viện, môi trường</h2>
+<p><strong>File .py</strong> là văn bản chứa lệnh Python. <strong>Python interpreter</strong> là chương trình đọc và thực hiện các lệnh ấy. <strong>Thư viện</strong> là bộ chức năng có sẵn: Pillow đọc ảnh, EasyOCR đọc chữ, customtkinter dựng giao diện, openpyxl viết Excel. <strong>Môi trường Python</strong> là một bản Python cùng các thư viện được cài cho nó. Cài thư viện vào Python A không tự làm Python B có thư viện đó.</p>
+<p>File .bat chạy lệnh Windows; .ps1 là script PowerShell; .json chứa dữ liệu có cấu trúc; .sqlite3 là file cơ sở dữ liệu; .ico là biểu tượng. __pycache__ chứa bytecode Python có thể tạo lại, không phải dữ liệu khảo sát. .git giữ lịch sử quản lý mã nguồn; .gitignore chỉ quy định những file Git nên bỏ qua, không điều khiển thuật toán.</p>
+<h2>3.2. Biến và kiểu dữ liệu</h2>
+<pre>chainage = "km45+500"     # str: chuỗi chữ
+count = 3                 # int: số nguyên
+confidence = 0.82         # float: số thực
+processing = True         # bool: đúng/sai
+date = None               # chưa có giá trị
+files = ["A.jpg", "B.jpg"] # list: danh sách có thứ tự
+record = {"lane": "L1TT"}  # dict: tra giá trị bằng khóa</pre>
+<p>Dấu = gán giá trị, dấu == so sánh bằng. None không phải chuỗi “None”; chuỗi rỗng "" cũng không phải None, dù cả hai thường được coi là sai trong if. List giữ thứ tự; set bỏ phần tử trùng; tuple thường dùng cho nhóm giá trị cố định. Trong dự án, tập accepted giúp biết có một hay nhiều lý trình được chấp nhận.</p>
+<h2>3.3. Hàm: đầu vào, công việc, đầu ra</h2>
+<pre>def make_name(chainage, ext):
+    if not chainage:
+        return None
+    return chainage + ext
+
+name = make_name("km45+500", ".jpg")</pre>
+<p>Dòng def đăng ký công thức có tên make_name; thân hàm chưa chạy ngay. Lời gọi make_name(...) truyền hai đối số, chạy thân hàm và nhận kết quả. return rời hàm ngay, nên nhánh thiếu lý trình không chạy câu ghép tên. Thụt lề là cấu trúc bắt buộc của Python, không chỉ để đẹp.</p>
+<p><strong>Tham số</strong> là tên trong định nghĩa; <strong>đối số</strong> là giá trị lúc gọi. Giá trị trả về khác tác động phụ: một hàm có thể trả True đồng thời đã tạo file. Ví dụ copy_to_folder trả cặp thành công/kết quả và ghi ảnh lên ổ đĩa.</p>
+<h2>3.4. Điều kiện và vòng lặp</h2>
+<pre>for path in files:
+    if path.endswith(".jpg"):
+        print(path)</pre>
+<p>for lần lượt lấy từng phần tử. if quyết định có chạy khối bên dưới không. continue bỏ phần còn lại của lượt hiện tại; break dừng vòng lặp gần nhất; return dừng toàn bộ hàm. and yêu cầu cả hai vế đúng, or chỉ cần một vế đúng; Python đánh giá ngắn mạch nên có thể không chạy vế sau.</p>
+<p>Ví dụ <code>extract_exif_date(path) or extract_date(lines)</code>: gọi EXIF trước; chỉ khi kết quả EXIF không có thì mới gọi cách đọc ngày từ chữ. Đây là hành vi thật trong extract_all.</p>
+<h2>3.5. Cách đọc những cú pháp thường gây khó</h2>
+<table><thead><tr><th>Cú pháp</th><th>Cách đọc</th><th>Trong dự án</th></tr></thead><tbody>
+<tr><td>row["lane"]</td><td>Lấy giá trị của khóa lane; thiếu khóa thì có thể lỗi.</td><td>Thông tin một ảnh.</td></tr>
+<tr><td>row.get("lane", "")</td><td>Lấy giá trị, dùng rỗng nếu thiếu khóa.</td><td>Đọc cấu hình có giá trị mặc định.</td></tr>
+<tr><td>f"{km}+{metres:03d}"</td><td>Chèn giá trị vào chuỗi; mét đủ ba chữ số.</td><td>5 thành 005.</td></tr>
+<tr><td>[f(x) for x in rows if ...]</td><td>Tạo danh sách mới bằng cách lọc rồi biến đổi từng phần tử.</td><td>Danh sách ảnh đủ tên để xuất.</td></tr>
+<tr><td>lambda e: f()</td><td>Tạo hàm ngắn, chưa gọi f cho đến khi callback được chạy.</td><td>Nhấp tên file để mở ảnh.</td></tr>
+<tr><td>*args / **kwargs</td><td>Nhận hoặc trải nhiều đối số vị trí / theo tên.</td><td>Chuyển sự kiện và các thuộc tính giao diện.</td></tr>
+<tr><td>with ... as f</td><td>Làm việc trong phạm vi quản lý tài nguyên.</td><td>Đóng file khi ra khỏi khối; giao dịch DB tùy context manager.</td></tr>
+<tr><td>try / except / finally</td><td>Thử thực hiện; xử lý lỗi; phần dọn dẹp luôn được đi qua khi rời khối theo cách thông thường.</td><td>Đóng kết nối, xóa file Excel tạm.</td></tr>
+</tbody></table>
+<h2>3.6. Class, object, self và kế thừa</h2>
+<p>Class giống bản thiết kế; object là một đối tượng tạo từ bản thiết kế đó. App() tạo cửa sổ ứng dụng. self là đối tượng hiện tại; self.rows là danh sách ảnh thuộc cửa sổ đó. __init__ chuẩn bị trạng thái ban đầu. App(ProjectMixin, ctk.CTk) nhận các phương thức nghiệp vụ từ ProjectMixin và chức năng cửa sổ từ CTk.</p>
+<p>ProjectMixin không phải cửa sổ thứ hai hay tiến trình riêng. Khi App gọi self._save_project_data(), Python tìm phương thức trong các lớp theo thứ tự phân giải. Vì vậy một hàm được viết trong project_ui.py vẫn thao tác được self.rows do main.py tạo. super().__init__() tiếp tục chuỗi khởi tạo của lớp kế thừa.</p>
+<h2>3.7. Import khác với gọi hàm</h2>
+<p><code>from ocr_engine import extract_all</code> nạp module và lấy tên hàm. Python chạy các câu lệnh cấp module khi nạp lần đầu trong tiến trình; các thân hàm chờ được gọi. Module thường được giữ trong sys.modules nên import lại không có nghĩa chạy lại toàn bộ file mỗi lần. Trong OCR, _fix_torchvision_import() được gọi ngay ở cấp module, nhưng Reader của EasyOCR chỉ được tạo khi get_reader() cần nó.</p>
+<p><code>if __name__ == "__main__":</code> phân biệt chạy file làm điểm vào với nạp nó bằng import. Ở main.py, điều kiện này tạo App rồi chạy mainloop. Khi kiểm thử chỉ nạp module để xem lớp App, phần tự mở cửa sổ ở cuối file không tự chạy.</p>
+</section>
+
+<section class="chapter" id="c4">
+<h1>4. Bản đồ file: ai phụ trách việc gì?</h1>
+{{FILE_MAP}}
+<h2>4.1. Nhìn ứng dụng như một nhóm người làm việc</h2>
+<p>main.py là người điều phối bàn làm việc. project_ui.py phụ trách hồ sơ dự án và các hộp thoại. ocr_engine.py đọc ảnh và trả kết quả, không biết bạn muốn tô nút màu gì. project_store.py làm việc với SQLite. file_renamer.py làm việc với file ảnh. excel_report.py tổng hợp thành Excel. adaptive_table.py lo bảng hiển thị vừa với màn hình.</p>
+{{ARCHITECTURE}}
+<h2>4.2. Những file không tự chạy cùng ứng dụng</h2>
+<p>Các file trong tai_lieu_va_thu_nghiem/kiem_thu kiểm tra hành vi hoặc đo OCR. go_loi chứa các script thử trên ảnh, có script ghi ảnh cắt/thu nhỏ. bao_cao_mau tạo ví dụ Excel. tai_lieu chứa báo cáo và script soạn tài liệu. Việc để các thư mục này cạnh ứng dụng không khiến chúng tự được thực thi: phải có lệnh chạy hoặc import tương ứng.</p>
+<p>run.bat và launch.ps1 không xử lý ảnh; chúng chọn Python và mở chương trình. install.bat chỉ cài thư viện khi bạn chủ động chạy. create_shortcut.bat tạo lối tắt. xem_co_so_du_lieu.bat mở DB Browser; nó không phải một bước bắt buộc của quá trình OCR.</p>
+<h2>4.3. Tên dễ gây hiểu nhầm</h2>
+<p>_rename_all là tên hàm lịch sử, nhưng luồng nút “Lưu ảnh đã đổi tên” thực tế gọi copy_to_folder. rename_file có trong file_renamer.py và được import trong main.py, song không phải hàm được gọi bởi nút xuất hiện tại. crop_region và _ocr_image còn phục vụ tương thích/công cụ thử, không phải toàn bộ quy trình chính run_ocr. Khi bảo vệ, hãy chỉ đúng dòng gọi, không suy đoán chỉ từ tên file.</p>
+</section>
+
+<section class="chapter" id="c5">
+<h1>5. Từ nhấp đúp đến khi cửa sổ xuất hiện</h1>
+<ol>
+<li><strong>run.bat</strong> gọi PowerShell với đường dẫn launch.ps1 ở cùng thư mục. %~dp0 biểu thị thư mục chứa file BAT, nên không phụ thuộc bạn đang đứng ở thư mục nào.</li>
+<li><strong>launch.ps1</strong> tìm Python trong môi trường ảo, Conda và các vị trí cài thường gặp. Nó kiểm tra khả năng tìm thấy một số thư viện bằng find_spec; kiểm tra này chưa chứng minh mọi import/runtime đều thành công.</li>
+<li>Nếu dùng <strong>-CheckOnly</strong>, chỉ in Python và main.py rồi thoát. Nếu dùng <strong>-CreateShortcut</strong>, tạo shortcut. Nếu chạy bình thường, mở pythonw.exe (hoặc python.exe) với launch_app.py.</li>
+<li><strong>launch_app.py</strong> lấy thư mục hiện tại của file, chuyển thư mục làm việc về đó và dùng runpy.run_path chạy main.py như chương trình chính.</li>
+<li><strong>main.py</strong> nạp thư viện và các module nội bộ; đọc abbreviations.json; thiết lập giao diện; định nghĩa lớp/hàm.</li>
+<li>Cuối file, <strong>App()</strong> khởi tạo cửa sổ. _init_projects tạo ProjectStore trỏ tới data/chainagetag.sqlite3. ProjectStore bảo đảm tồn tại cấu trúc bảng và kiểm tra phiên bản schema.</li>
+<li><strong>_build_ui()</strong> tạo nút, ô nhập, bảng, thanh tiến trình; gắn callback cho thao tác người dùng.</li>
+<li><strong>app.mainloop()</strong> chạy vòng lặp sự kiện: chờ nhấp chuột, gõ phím, hẹn giờ; khi có sự kiện thì gọi hàm phù hợp.</li>
+</ol>
+<h2>5.1. Vì sao mở ứng dụng không quét OCR ngay?</h2>
+<p>Lệnh <code>command=self._start_scan</code> truyền một đối tượng hàm để nút nhớ. Không có dấu () nên chưa gọi hàm. Khi người dùng bấm nút, Tk mới gọi callback. Nếu viết <code>command=self._start_scan()</code>, hàm sẽ bị gọi trong lúc dựng giao diện và kết quả trả về được đem gán cho command: khác hoàn toàn ý định.</p>
+<h2>5.2. Đường dẫn có dấu và thông báo lỗi</h2>
+<p>Shortcut dùng lệnh PowerShell mã hóa UTF-16/Base64 để giữ đường dẫn tiếng Việt. Đó là cách biểu diễn lệnh, không phải mã hóa bảo mật mật khẩu. Biểu tượng được sao chép vào thư mục LOCALAPPDATA của người dùng để tương thích Explorer. Khi lỗi khởi động Python bị bắt ở launch_app.py, traceback được ghi vào LOCALAPPDATA/ChainageTag/startup.log và hộp thoại báo lỗi hiện ra.</p>
+<p>launch.ps1 ở thư mục gốc Test1 chỉ chuyển tiếp tới chuong_trinh/launch.ps1 để giữ shortcut cũ. Mã xử lý, cấu hình và cơ sở dữ liệu đang dùng đều nằm trong chuong_trinh.</p>
+</section>
+
+<section class="chapter" id="c6">
+<h1>6. Mỗi thao tác trên màn hình gọi những hàm nào?</h1>
+{{EVENT_MAP}}
+<h2>6.1. Chọn dự án và đợt</h2>
+<p>_project_picker mở hộp thoại. Các hàm nhỏ create_project và create_survey lấy tên người dùng nhập rồi gọi ProjectStore. Khi chọn mở đợt, _load_survey lấy settings và images từ SQLite, xóa các hàng hiển thị cũ rồi dựng hàng mới. Cờ _loading_project ngăn các thay đổi tự động khi nạp dữ liệu bị hiểu thành sửa mới và kích hoạt tự lưu.</p>
+<h2>6.2. Quét ảnh</h2>
+<p>_start_scan kiểm tra trạng thái bận, gọi _ensure_work_mode để xác định chế độ và lưu thông tin nếu đang làm việc theo đợt. get_image_files chỉ liệt kê ảnh ngay trong thư mục chọn. Đường dẫn đã có trong self.rows được loại khỏi lượt quét. Trong chế độ dự án, ảnh đã lưu trong đợt nhưng chưa có trên bảng được khôi phục từ SQLite, giữ thông tin đã sửa; chỉ ảnh mới đi qua OCR. Đổi nội dung file tại cùng đường dẫn không tự kích hoạt nhận dạng lại.</p>
+<p>Sau đó tạo một luồng nền chạy _scan_worker. Mỗi ảnh đi qua extract_all. Kết quả được gom thành row_data. Lời gọi self.after(0, self._receive_scan_row, row_data) hẹn vòng lặp giao diện tiếp nhận dữ liệu, thay vì luồng OCR trực tiếp dựng các ô nhập.</p>
+<p>_receive_scan_row thêm hàng, dựng giao diện và tính tên theo lựa chọn hiện tại. Nếu survey_id là None, hàm kết thúc mà không lưu hồ sơ ảnh. Khi đang mở đợt, hàm lưu từng ảnh hoàn tất vào SQLite để giữ phần việc đã ghi nhận nếu lượt quét bị gián đoạn.</p>
+<h2>6.3. Một luồng nền không có nghĩa nhiều ảnh được quét song song</h2>
+<p>Trong _scan_worker, vòng for vẫn xử lý từng ảnh tuần tự. Thread giúp tách công việc OCR lâu khỏi callback giao diện; không chứng minh tốc độ tăng theo số lõi. PyTorch có thể sử dụng các luồng nội bộ riêng. self.after(0, ...) có nghĩa hẹn chạy sớm khi vòng lặp sự kiện xử lý được, không bảo đảm thời gian chính xác bằng 0 ms.</p>
+<h2>6.4. Sửa dữ liệu và tự lưu</h2>
+<p>Các ô nhập gắn với tk.StringVar. trace_add("write", ...) được gọi khi biến thay đổi. Sửa lý trình/ngày/làn gọi _compute_name; sau đó _queue_project_save hủy lịch lưu cũ và hẹn lưu sau 700 ms. Cách này gọi là debounce: gõ nhiều phím liên tiếp không cần ghi DB sau từng phím.</p>
+<p>Sửa trực tiếp ô tên mới được lưu; nhưng nếu sau đó đổi lý trình/ngày/làn hoặc định dạng, tên tự động có thể được tính lại và thay thế tên tự gõ. _serialize_row chỉ lấy dữ liệu cần lưu, không đưa widget, StringVar hay lambda vào JSON. _save_project_data ghi ảnh rồi ghi settings; đó là hai lời gọi lưu, không phải một giao dịch chung duy nhất.</p>
+<h2>6.5. Ba loại lưu khác nhau</h2>
+<p>Tự lưu sau khoảng 700 ms chỉ hoạt động khi đang có đợt và không nạp/quét. Trong chế độ nhanh, Lưu thông tin chỉ giải thích giới hạn của phiên; Lưu ảnh đã đổi tên vẫn xuất bản sao nhưng không ghi lịch sử vào đợt.</p>
+<table><thead><tr><th>Thao tác</th><th>Thứ được tạo/cập nhật</th><th>Có tạo ảnh mới?</th></tr></thead><tbody>
+<tr><td>Lưu thông tin / tự lưu</td><td>SQLite: trường ảnh, lịch sử, cấu hình đợt.</td><td>Không.</td></tr>
+<tr><td>Lưu ảnh đã đổi tên</td><td>Bản sao ảnh; thêm lịch sử xuất nếu đang mở đợt.</td><td>Có, nếu sao chép thành công.</td></tr>
+<tr><td>Báo cáo Excel</td><td>File .xlsx tổng hợp dữ liệu hiện có.</td><td>Không.</td></tr>
+</tbody></table>
+<h2>6.6. Phiên làm việc khác hồ sơ đợt khảo sát</h2>
+<p>Khi bảng đang có ảnh, chọn thư mục mới đưa ra hai lựa chọn:</p>
+<ul><li><strong>Tiếp tục với phiên cũ:</strong> giữ các hàng đang có và bổ sung ảnh mới khi bấm Quét ảnh bằng OCR. Khi xuất, những hàng có tên mới của cả danh sách được xử lý.</li>
+<li><strong>Chỉ quét thư mục mới:</strong> làm trống bảng rồi quét thư mục vừa chọn. Trong chế độ dự án, hồ sơ ảnh cũ vẫn ở SQLite. Trong chế độ nhanh, thông tin chỉnh sửa của danh sách cũ bị bỏ.</li></ul>
+<p>Hủy chọn hoặc chọn thư mục không có ảnh giữ nguyên phiên hiện tại. Chọn thư mục chưa tự chạy OCR. _clear_table chỉ xóa widget và self.rows, không xóa bản ghi của đợt.</p>
+<p><strong>Ví dụ:</strong> đợt có 10 ảnh ở thư mục A. Chọn chỉ quét thư mục B có 3 ảnh mới: bảng có 3 ảnh, xuất theo bảng xử lý 3 ảnh có tên hợp lệ, nhưng hồ sơ đợt có 13 ảnh. Mở lại đợt hiển thị 13 ảnh; lịch sử và Excel lấy toàn bộ đợt. Chọn lại A sẽ khôi phục các thông tin đã sửa.</p>
+</section>
+
+<section class="chapter" id="c7">
+<h1>7. OCR: từ điểm ảnh đến thông tin có nghĩa</h1>
+<h2>7.1. OCR không phải tìm chữ bằng mắt</h2>
+<p>OCR là nhận dạng ký tự quang học: biến hình chữ trong ảnh thành chuỗi. Mô hình cần biết vùng nào có chữ rồi đọc chữ trong vùng đó. Dự án dùng EasyOCR có sẵn, cấu hình tiếng Việt và tiếng Anh, chạy CPU với gpu=False. Mã hiện tại không huấn luyện một mô hình học sâu mới. Đóng góp ở phía ứng dụng là quy trình chọn vùng, xác minh, trích xuất, giao diện kiểm tra và quản lý dữ liệu.</p>
+<p>get_reader tạo Reader lần đầu, lưu vào biến _reader; các lần sau dùng lại để tránh nạp lại mô hình cho từng ảnh. Máy cần sẵn thư viện và trọng số; nếu thiếu trọng số, lần khởi tạo Reader có thể cần tải. Có thể xem nguồn EasyOCR tại tài liệu tham khảo [4].</p>
+<h2>7.2. Luồng thật của run_ocr</h2>
+<ol>
+<li>Mở ảnh bằng Pillow; exif_transpose xử lý hướng xoay theo metadata; chuyển sang RGB.</li>
+<li>Nếu có OCRSession, thử đọc theo bố cục đã nhớ. Nếu session.read trả OCRLines, dùng kết quả đó; nếu trả None thì quay về phát hiện vùng bình thường.</li>
+<li>Ưu tiên vùng từ 42% chiều rộng tới mép phải, từ đỉnh xuống 40% chiều cao. Ví dụ ảnh 1.000 × 800 thì vùng thử là x=420..1.000, y=0..320.</li>
+<li>_read_region phát hiện/đọc chữ; sắp kết quả theo vị trí. canvas_size=640 giới hạn kích thước xử lý phát hiện theo cấu hình thư viện, không có nghĩa file ảnh gốc bị ghi đè thành ảnh 640 pixel.</li>
+<li>Tìm các vùng có vẻ là lý trình. Nếu trên 3 vùng phù hợp, trả trạng thái cần kiểm tra để giới hạn đọc lại và tránh mơ hồ.</li>
+<li>_verify_chainage đọc lại từng vùng. Nếu chỉ một giá trị được chấp nhận, trả kết quả. Nếu có vùng lý trình nhưng chưa thống nhất, trả yêu cầu kiểm tra ngay.</li>
+<li>Chỉ khi chưa tìm thấy vùng lý trình ở vùng ưu tiên mới chuyển sang thử toàn ảnh. Vì vậy không nói “cứ OCR sai là luôn quét toàn ảnh để cứu”.</li>
+</ol>
+<h2>7.3. Kiểm chứng lý trình diễn ra thế nào?</h2>
+<p>_verify_chainage thu lần đọc ban đầu, cắt bớt đệm trên/dưới khoảng 10% chiều cao, rồi tạo ba biến thể: ngưỡng sáng 230, ngưỡng 210, và ảnh xám. Với ảnh ngưỡng, pixel sáng hơn ngưỡng được đổi thành 0 (đen), phần còn lại 255 (trắng), giúp tách chữ sáng khỏi nền trong loại ảnh mục tiêu. Đây là quy tắc theo kiểu ảnh, không bảo đảm phù hợp mọi ảnh tối/màu.</p>
+<p>Nhận dạng lại dùng decoder="greedy" và allowlist gồm ký tự thường xuất hiện ở lý trình. allowlist giới hạn ký tự đầu ra, không đoán thêm vị trí km bị mất. Hàm collect chỉ nhận chuỗi tách được đúng một ứng viên.</p>
+<table><thead><tr><th>Điều kiện</th><th>Cách hiểu</th></tr></thead><tbody>
+<tr><td>Một giá trị duy nhất, ít nhất hai lần đọc và hai điểm ≥ 0,8</td><td>Dừng sớm vì các lần đọc rõ và thống nhất.</td></tr>
+<tr><td>support ≥ 2, điểm tốt nhất ≥ 0,75, đối thủ &lt; 0,7</td><td>Có đủ hỗ trợ và không có kết quả khác mạnh.</td></tr>
+<tr><td>Hoặc điểm tốt nhất ≥ 0,85 và hơn đối thủ ít nhất 0,25</td><td>Một ứng viên nổi trội theo tiêu chí cài đặt.</td></tr>
+<tr><td>Không thỏa điều kiện</td><td>Trả None cho lý trình và giữ ứng viên để người dùng xem.</td></tr>
+</tbody></table>
+<p><strong>Ví dụ minh họa:</strong> hai lần đọc km45+500 có điểm 0,91 và 0,88 thì có thể dừng sớm. Nếu km45+500 đạt 0,90 nhưng km45+800 đạt 0,86, đối thủ quá mạnh: không được nói thuật toán luôn chọn số điểm cao nhất. Điểm tin cậy là tín hiệu của mô hình, không phải chứng nhận “90% chắc chắn đúng” cho mọi bộ ảnh.</p>
+<h2>7.4. Bộ nhớ đệm bố cục</h2>
+<p>OCRSession.learn học tọa độ vùng ngày, làn, lý trình khi có điều kiện phù hợp: một vùng ngày, vùng làn có thể ghép từ các phần thẳng hàng, và các mép phải tương đối gần nhau. self.size và self.boxes được giữ để thử dùng ở ảnh sau.</p>
+<p>OCRSession.read yêu cầu kích thước ảnh phù hợp, đọc lại ngày và làn để kiểm tra mốc, rồi phát hiện và xác minh lại lý trình trong vùng nhớ. Nếu không đủ mốc, trả None để run_ocr dùng quy trình bình thường. Các bộ đếm layout_hits/layout_misses phục vụ quan sát hiệu quả, không phải trường ngày/lý trình của ảnh.</p>
+<div class="note">“Học” trong OCRSession.learn chỉ là nhớ vị trí trong một lượt quét. Không cập nhật trọng số mạng học sâu. Cache mới được tạo ở _scan_worker mỗi lượt; không sao chép lý trình của ảnh A sang ảnh B.</div>
+<h2>7.5. Trích xuất lý trình</h2>
+<p>_chainage_candidates dùng biểu thức chính quy để tìm km + mét. Nhóm km có 1–4 ký tự số hoặc ký tự dễ nhầm; mét có 2–3 ký tự; cần dấu +. Một số lỗi hình dạng được chuẩn hóa: O/o thành 0, I/l/| thành 1. Hàm không tùy tiện nối chuỗi “404050” thành 40+050. Nếu không có tiền tố, cặp số phải chiếm toàn bộ dòng.</p>
+<pre>“Km40 + 050” → km40+050
+“Krn48+7OO” → km48+700
+“Km50+00”   → km50+000
+“2026”     → không có lý trình
+“Km40+8001” → không hợp lệ theo mẫu
+Hai ứng viên khác nhau → cần xác minh / kiểm tra</pre>
+<p>extract_chainage phân biệt danh sách chuỗi thường và OCRLines. Với OCRLines, nó tôn trọng quyết định đã xác minh trên ảnh trong lines.chainage, kể cả None; không tự lấy lại một chuỗi có vẻ đúng để bỏ qua quyết định đó.</p>
+<h2>7.6. Ngày và làn</h2>
+<p>extract_exif_date thử các thẻ 36867 (ngày chụp gốc), 36868 (ngày số hóa), 306 (ngày sửa). Nếu đọc được, ngày EXIF được ưu tiên. Nếu không, extract_date tìm dạng tiếng Việt “2 thg 8, 2026”, tiếng Anh “28 July 2026”, hoặc số “28/07/2026”. Nhánh ngày OCR hiện chỉ tách và định dạng chuỗi, chưa kiểm chứng đầy đủ ngày lịch như 31/02. EXIF cũng có thể sai do đồng hồ máy ảnh hoặc chỉnh sửa metadata.</p>
+<p>extract_lane thử từ “Làn” kèm số, mẫu gần đúng để chịu lỗi OCR, mã viết tắt như 1pt, rồi các trường hợp chỉ có hướng tuyến. _lookup_abbreviation ưu tiên từ điển cấu hình, sau đó mã rõ ràng, cuối cùng một số quy tắc và so khớp gần đúng. _fold_text bỏ dấu để so sánh; SequenceMatcher cho độ giống nhau chuỗi, không phải một mô hình AI tự học mới.</p>
+<p>Không có số làn thì không tự bịa L1 hay L2. Từ “phải tuyến” có thể ra PT. Với vùng không đủ thông tin có thể trả LX hoặc None; khi ghép tên, LX được bỏ qua. Khóa _comment trong JSON là ghi chú được chủ động bỏ qua.</p>
+<h2>7.7. Kết quả cuối cùng</h2>
+<p>extract_all trả dict có đường dẫn, danh sách chữ, lý trình, ngày, làn thô, mã làn, lỗi, lý do cần kiểm tra và ứng viên. Giao diện dùng nó tạo hàng. build_new_filename tạo tên khởi đầu; sau đó _compute_name/_format_filename áp dụng tùy chọn định dạng của người dùng. Thiếu lý trình thì không có tên tự động; ngày và làn có thể bị bỏ qua.</p>
+</section>
+
+<section class="chapter" id="c8">
+<h1>8. Cơ sở dữ liệu từ con số 0</h1>
+<h2>8.1. Cơ sở dữ liệu, hệ quản trị, công cụ xem</h2>
+<p><strong>Cơ sở dữ liệu</strong> là tập dữ liệu được tổ chức để lưu lâu dài, tìm kiếm và cập nhật. Hình dung một tủ hồ sơ: mỗi bảng giống một sổ, mỗi dòng là một hồ sơ, mỗi cột là một loại thông tin. <strong>SQLite</strong> là bộ máy quản lý dữ liệu nhúng. <strong>sqlite3</strong> là module Python để chương trình gọi SQLite. <strong>DB Browser for SQLite</strong> là giao diện giúp con người xem và chạy truy vấn. Bốn tên này không chỉ cùng một thứ.</p>
+<p>File thật: <code>chuong_trinh/data/chainagetag.sqlite3</code>. SQLite không đòi một dịch vụ máy chủ riêng cho ứng dụng này. File nằm trên ổ đĩa; self.rows nằm trong bộ nhớ lúc chạy. Đóng chương trình làm mất các đối tượng trong bộ nhớ, nhưng dữ liệu đã commit trong SQLite vẫn còn. [1][2]</p>
+{{DATABASE_SNAPSHOT}}
+<h2>8.2. Khóa chính, khóa ngoại và quan hệ</h2>
+<p>id là số nhận diện bản ghi, không phải số thứ tự hiển thị luôn liên tiếp. INTEGER PRIMARY KEY trong SQLite có quan hệ đặc biệt với rowid; mã này không khai báo AUTOINCREMENT, nên không nên cam kết “id đã xóa sẽ không bao giờ dùng lại”. Khóa ngoại là cột tham chiếu bản ghi ở bảng khác, ví dụ surveys.project_id trỏ projects.id.</p>
+{{DATABASE_DIAGRAM}}
+{{DATABASE_SCHEMA}}
+<p>projects cho phép tên trùng; giao diện thêm #id để phân biệt. surveys có UNIQUE(project_id, name), nên không tạo được hai đợt cùng tên chính xác trong cùng dự án. images có UNIQUE(survey_id, source_path), nên một đường dẫn chỉ có một bản ghi trong một đợt; cùng ảnh ở hai đợt khác nhau vẫn là hai bản ghi.</p>
+<h2>8.3. Vì sao sáu bảng thay vì một bảng khổng lồ?</h2>
+<p>Một dự án có nhiều đợt; một đợt có nhiều ảnh; một ảnh có nhiều thay đổi và có thể xuất nhiều lần. Tách bảng tránh lặp tên dự án và đợt trong mọi sự kiện, giúp lưu riêng trạng thái hiện tại với lịch sử. export_items là chi tiết liên kết một lần xuất với từng ảnh, kèm tên yêu cầu, đường dẫn thật, trạng thái và lỗi.</p>
+<p>Không nên khẳng định toàn bộ dữ liệu đã chuẩn hóa quan hệ tuyệt đối: payload/snapshot là JSON dạng TEXT, chứa nhiều trường trong một giá trị. Đây là lựa chọn linh hoạt cho ứng dụng nhỏ nhưng làm truy vấn theo ngày/làn và ràng buộc từng trường khó hơn so với cột riêng.</p>
+<h2>8.4. JSON không phải một database thứ hai</h2>
+<pre>{"chainage": "km45+500", "date": "28-07-2026", "lane": "L1TT"}</pre>
+<p>json.dumps biến dict Python thành chuỗi JSON để ghi vào TEXT. json.loads biến chuỗi trở lại dict. ensure_ascii=False giữ tiếng Việt dễ đọc; sort_keys=True tạo thứ tự khóa ổn định, giúp so sánh payload cũ và mới. JSON là cách biểu diễn dữ liệu; file database vẫn là SQLite.</p>
+<h2>8.5. Giao dịch và kết nối</h2>
+<p>ProjectStore.connect mở kết nối có timeout=10, đặt row_factory để đọc cột theo tên, bật PRAGMA foreign_keys=ON cho kết nối đó. @contextmanager cùng yield cho phép dùng with self.connect() as db. Khối with db quản lý commit/rollback của giao dịch theo chế độ kết nối; finally đóng kết nối. Cấu trúc này không có nghĩa giữ một kết nối toàn cục chạy mãi.</p>
+<p><strong>Commit</strong> là xác nhận các thay đổi của giao dịch. <strong>Rollback</strong> là bỏ các thay đổi chưa commit của giao dịch khi lỗi. Ví dụ begin_export gặp ảnh không thuộc đợt sẽ ném ValueError; các bản ghi tạo trong giao dịch đó không được hoàn tất một phần như thể xuất hợp lệ.</p>
+<p>Schema có PRAGMA user_version=1. Khi số phiên bản lớn hơn 1, mã hiện tại từ chối để tránh dùng cấu trúc mới không hiểu được. Đây mới là kiểm tra phiên bản đơn giản, chưa phải hệ thống nâng cấp schema nhiều phiên bản đầy đủ.</p>
+<h2>8.6. Lưu ảnh và lịch sử</h2>
+<p>save_images chuẩn hóa đường dẫn để tìm bản ghi hiện có. Nếu payload giống hệt thì giữ id, không thêm sự kiện vô nghĩa. Nếu khác thì cập nhật ảnh và thêm events.snapshot chứa bản dữ liệu ở lúc đó. Lần đầu ghi action là “Ghi nhận ảnh”, kể cả lời gọi truyền action="OCR"; ở lần cập nhật mới dùng action được truyền.</p>
+<p>Snapshot nghĩa là bản chụp dữ liệu tại một thời điểm. Sửa tên hiện tại không làm lịch sử xuất cũ đổi theo. Lịch sử được ứng dụng giữ nguyên theo thiết kế, nhưng không có chữ ký số hay cơ chế chống người có quyền ghi trực tiếp sửa database; đừng gọi đó là nhật ký chống giả mạo.</p>
+<h2>8.7. SQL để tự tay chứng minh</h2>
+<pre>SELECT sqlite_version();
+PRAGMA database_list;
+SELECT id, name FROM projects;
+SELECT s.id, s.name, p.name AS project_name
+FROM surveys AS s JOIN projects AS p ON p.id = s.project_id;
+SELECT id, json_extract(payload, '$.chainage') AS ly_trinh
+FROM images LIMIT 10;</pre>
+<p>SELECT chọn cột; FROM chọn bảng; WHERE lọc hàng; JOIN ghép hai bảng dựa trên điều kiện; ORDER BY sắp xếp; LIMIT giới hạn số dòng; AS đặt tên hiển thị. Trong mã, dấu ? là vị trí tham số: execute(SQL, (value,)) truyền dữ liệu riêng, tránh ghép trực tiếp nội dung người nhập vào câu SQL.</p>
+<p>Chạy <code>PRAGMA foreign_key_list(images);</code> để xem quan hệ. <code>PRAGMA foreign_key_check;</code> trả không có dòng nghĩa là không phát hiện vi phạm khóa ngoại tại lúc kiểm tra. Nếu DB Browser hiển thị foreign_keys tắt ở kết nối riêng, không được suy ra ứng dụng cũng tắt: ProjectStore bật nó mỗi khi kết nối.</p>
+</section>
+
+<section class="chapter" id="c9">
+<h1>9. Xuất ảnh, chống trùng tên và báo cáo Excel</h1>
+<h2>9.1. Lưu ảnh theo thứ tự nào?</h2>
+<ol>
+<li>_rename_all kiểm tra đang rảnh và lưu thông tin nếu có đợt; chế độ nhanh cũng được xuất ảnh.</li>
+<li>Lấy những dòng có tên mới không rỗng, yêu cầu người dùng xác nhận thư mục đích.</li>
+<li>Trong chế độ dự án, begin_export tạo exports và export_items ở trạng thái “Chưa xác nhận”, chụp snapshot trước khi sao chép file.</li>
+<li>copy_to_folder tạo thư mục nếu cần, gọi get_unique_path, rồi shutil.copy2 tạo bản sao.</li>
+<li>Trong chế độ dự án, finish_item ghi “Thành công” và đường dẫn thật, hoặc “Thất bại” và thông báo lỗi.</li>
+<li>Hiển thị số thành công/thất bại; người dùng có thể mở thư mục kết quả.</li>
+</ol>
+<p>SQLite và hệ thống file không cùng một giao dịch nguyên tử. Nếu sao chép xong rồi bị ngắt trước finish_item, ảnh có thể đã tồn tại nhưng lịch sử còn “Chưa xác nhận”. Trạng thái này được dùng để nhận biết và kiểm tra, không phải bằng chứng chắc chắn chưa tạo file. Nếu ghi kết quả xuất lỗi, ứng dụng dừng xuất tiếp để người dùng đối chiếu.</p>
+<h2>9.2. Giải thích get_unique_path bằng tay</h2>
+<pre>Yêu cầu: km45+500.jpg
+Đã tồn tại → thử km45+500_2.jpg
+Vẫn tồn tại → thử km45+500_3.jpg
+Chưa tồn tại → trả đường dẫn này cho hàm sao chép</pre>
+<p>counter bắt đầu bằng 2; while True thử cho đến khi tìm được tên trống. Hậu tố không thay đổi lý trình hay ngày, chỉ phân biệt file. Kiểm tra tồn tại rồi sao chép là hai bước; chưa có cơ chế đặt chỗ tên độc quyền giữa nhiều tiến trình cùng xuất một thư mục. Với một ứng dụng desktop dùng tuần tự, cơ chế này giải quyết trùng tên thường gặp.</p>
+<h2>9.3. Đối chiếu hai đợt khảo sát</h2>
+<p>location_key đổi km45+500 thành số 45500 và chuẩn hóa mã làn viết hoa. compare yêu cầu hai đợt khác nhau thuộc cùng dự án. Bản ghi thiếu/sai lý trình hoặc làn bị thống kê riêng; không tự gán vào một vị trí. Đối chiếu bỏ qua ngày vì cần so cùng vị trí giữa các đợt.</p>
+<p>inventory tìm file nguồn; nếu mất nguồn nhưng còn ít nhất một bản xuất thành công trên ổ đĩa, vẫn coi ảnh còn file để sử dụng. Đếm “đã ghi nhận” khác với đếm “còn file”. Ví dụ đợt trước có 3 ảnh tại một lý trình/làn, đợt này ghi nhận 2 nhưng chỉ còn 1 file: thiếu 1 ảnh so về số bản ghi và 1 ảnh của đợt này bị mất file. Đừng cộng mọi số mà không hiểu định nghĩa.</p>
+<p>Hai đợt bằng số lượng không chứng minh cùng góc chụp, cùng chất lượng hoặc đủ nội dung. Chương trình không so sánh ngữ nghĩa hình ảnh ở bước này.</p>
+<h2>9.4. Excel được tạo ra sao?</h2>
+<p>export_report đọc survey, inventory, history, events; nếu có tham chiếu thì đọc compare. Hàm sheet dựng các trang với tiêu đề, độ rộng cột, bộ lọc, cố định hàng tiêu đề và định dạng in. Có bốn trang cơ bản: Tổng quan, Chi tiết ảnh, Lịch sử xuất, Lịch sử xử lý. Khi có tham chiếu thì thêm Đối chiếu và Cần bổ sung.</p>
+<p>write đặt dữ liệu chuỗi thành kiểu văn bản, kể cả bắt đầu bằng dấu =, để tên người dùng nhập không tự bị hiểu là công thức Excel. Thời gian lịch sử lưu UTC; _local_time đổi sang UTC+7 rồi bỏ timezone để ghi Excel. _photo_date thử đổi ngày hợp lệ sang datetime; nếu không đổi được thì giữ giá trị.</p>
+<p>File được ghi vào file tạm trong cùng thư mục đích, sau đó os.replace thay thế đích. Cách này giảm tình trạng đích bị ghi dở nếu bước tạo workbook lỗi; không phải một cơ chế sao lưu nhiều phiên bản. Nếu file đích bị Excel giữ khóa, hệ điều hành vẫn có thể báo lỗi.</p>
+<h2>9.5. Phân biệt thiếu số lượng và mất tệp</h2>
+<p>Tại mỗi cặp lý trình và mã làn, gọi N_trước là số ảnh ghi nhận của đợt tham chiếu, N_nay là số ảnh ghi nhận hiện tại, C_nay là số ảnh hiện tại còn tìm thấy nguồn hoặc ít nhất một bản xuất thành công.</p>
+<pre>Cần bổ sung theo số lượng = max(0, N_trước − N_nay)
+Đã ghi nhận nhưng mất tệp = N_nay − C_nay</pre>
+<p>Ví dụ minh họa: đợt trước có 5 ảnh, đợt này ghi nhận 3 ảnh và còn tìm thấy tệp của 2 ảnh. Kết quả là cần bổ sung 2 ảnh theo số lượng và có 1 ảnh đã ghi nhận nhưng mất tệp. Không gộp hai chỉ tiêu rồi gọi chung là số ảnh chưa khảo sát.</p>
+<p>Đợt tham chiếu chưa phải định mức bắt buộc nếu nghiệp vụ chưa quy định. Bằng số lượng không xác nhận đủ góc chụp, nội dung hoặc chất lượng. Ảnh thiếu/sai lý trình hoặc thiếu mã làn được thống kê riêng, chưa đủ điều kiện đối chiếu.</p>
+</section>
+
+<section class="chapter" id="c10">
+<h1>10. Giao diện được bố trí và cập nhật thế nào?</h1>
+<p>CustomTkinter cung cấp khung, nhãn, nút, ô nhập và thanh cuộn có kiểu hiển thị thống nhất. Tkinter cung cấp biến giao diện, Canvas và hộp thoại; ttk được dùng cho các bảng lịch sử. Chương trình chạy bằng vòng lặp sự kiện, không phải trang web.</p>
+<h2>10.1. pack, grid và place</h2>
+<p>pack xếp widget theo cạnh; grid xếp theo hàng/cột; place đặt theo tọa độ. Chúng được dùng ở các khung cha khác nhau hoặc theo cách chuyển bố trí có chủ đích. sticky="nsew" cho giãn theo bốn phía ô grid; weight=1 phân chia chỗ dư; padx/pady là khoảng cách; fg_color là màu nền; textvariable nối nhãn/ô nhập với biến.</p>
+<h2>10.2. AdaptiveTable làm gì?</h2>
+<p>Tiêu đề và thân bảng nằm ở hai Canvas để tiêu đề không trôi theo chiều dọc. _scroll_x và _on_xview đồng bộ vị trí cuộn ngang. _layout đo văn bản, giới hạn độ rộng tối đa rồi gọi fit_columns. Các ô vẫn có độ rộng tối thiểu; khi màn hình quá hẹp, dùng thanh cuộn ngang thay vì ép chữ tới mức không đọc được.</p>
+<p>fit_columns bắt đầu từ độ rộng mong muốn. Nếu thiếu chỗ, nó thu phần dư trên mức tối thiểu theo tỷ lệ. Chỗ còn thừa được chia 40% cho cột tên gốc và 60% cho cột tên mới. shorten_filename dùng tìm kiếm nhị phân số ký tự giữ lại, đặt dấu … ở giữa; giá trị file gốc không bị đổi.</p>
+<p>schedule_layout gộp các yêu cầu trong khoảng 80 ms. _width_cache tránh đo đi đo lại chuỗi đã đo. Khi độ rộng không đổi, không cần đặt lại mọi ô. Tooltip xuất hiện sau khoảng 500 ms rê chuột để xem tên dài; cuộn hoặc rời ô thì hủy tooltip. Đây là tối ưu giao diện, không làm thay đổi độ chính xác OCR.</p>
+<h2>10.3. Tại sao một hàng có cả dữ liệu và StringVar?</h2>
+<p>self.rows chứa dữ liệu và tham chiếu tới biến ô nhập để dễ cập nhật. Đây là thiết kế thực dụng của ứng dụng, chưa tách hoàn toàn mô hình dữ liệu khỏi giao diện. Khi lưu, _serialize_row tạo bản dict chỉ gồm các giá trị thuần. Bởi vậy JSON không phải lưu cả cửa sổ.</p>
+<p>Trạng thái nhãn “Có kết quả” ban đầu dựa vào kết quả tạo tên lúc OCR. Nó không phải nhãn xác nhận chuyên gia đã kiểm tra chính xác. Các thay đổi thủ công và số sẵn sàng cần được đọc theo luồng hiện tại, không diễn giải màu xanh thành bảo đảm đúng.</p>
+</section>
+
+<section class="chapter" id="c11">
+<h1>11. Kiểm thử, gỡ lỗi và cách nói về kết quả</h1>
+<p><strong>Kiểm thử</strong> đưa đầu vào đã biết vào chương trình và so kết quả với điều mong đợi. <strong>Gỡ lỗi</strong> quan sát để tìm nguyên nhân sai. <strong>Benchmark</strong> đo chất lượng/tốc độ trên một tập dữ liệu. Ba việc liên quan nhưng không thay thế nhau.</p>
+<table><thead><tr><th>Nhóm file</th><th>Kiểm tra gì?</th><th>Không chứng minh điều gì?</th></tr></thead><tbody>
+<tr><td>test_ocr_regressions.py</td><td>17 kiểm thử quy tắc lý trình, làn, xác minh và cache; các lời gọi đọc mô hình được thay bằng kết quả giả lập ở các ca pipeline.</td><td>Không phải đo độ chính xác OCR trên toàn bộ ảnh thật.</td></tr>
+<tr><td>test_project_store.py</td><td>10 kiểm thử SQLite, lịch sử, đối chiếu, Excel, file còn/mất và tên trùng.</td><td>Không phải kiểm thử tải với hàng triệu ảnh.</td></tr>
+<tr><td>test_project_ui.py</td><td>1 ca tích hợp nhiều bước: sửa, mở lại, xuất, hộp thoại, dùng DB tạm và OCR giả lập.</td><td>Không bao phủ mọi độ phân giải/mọi thao tác GUI.</td></tr>
+<tr><td>test_scan_sessions.py</td><td>Kiểm tra chế độ nhanh, tiếp tục/thay phiên, khôi phục ảnh đã lưu và phạm vi xuất.</td><td>Không đo độ chính xác OCR ảnh thật.</td></tr>
+<tr><td>benchmark_ocr.py / benchmark_compare.py</td><td>Nhận dạng trên ảnh thật, ghi thời gian và kết quả so nhãn.</td><td>Kết quả của một bộ ảnh không bảo đảm mọi ảnh khác.</td></tr>
+<tr><td>go_loi/debug*.py</td><td>Quan sát chữ đọc được, ảnh cắt hoặc ảnh thu nhỏ.</td><td>Không cần chạy khi người dùng sử dụng ứng dụng bình thường.</td></tr>
+</tbody></table>
+<p>Hồ sơ kiểm tra trước đây ghi nhận 28 kiểm thử đạt sau sắp xếp thư mục; đó là kết quả lịch sử, chưa bao gồm bộ test_scan_sessions.py mới. Khi mã thay đổi sau này cần chạy lại. Các script thủ công test_ocr.py/test_ocr2.py dùng đường dẫn ảnh trên máy cá nhân; không chạy tràn lan mọi test_*.py rồi coi tất cả là kiểm thử tự động độc lập.</p>
+<h2>11.1. Phân biệt số liệu cũ và mã hiện tại</h2>
+<p>Hồ sơ OCR_BENCHMARK.md lưu kết quả một phiên bản trước trên 80 ảnh và 12 ảnh bổ sung. Muốn nêu phần trăm trong bảo vệ, phải nói rõ bộ ảnh, tiêu chí, thời điểm và phiên bản. Mã OCR hiện tại có thể khác bản đã đo. Sổ tay này không chạy lại benchmark toàn bộ ảnh và không suy ra tỷ lệ mới từ 28 bài test.</p>
+{{BENCHMARK_STATUS}}
+<h2>11.2. Công thức chỉ cần hiểu</h2>
+<p>Nếu có 80 ảnh đã gán nhãn và 70 lý trình đúng, tỷ lệ đúng trường lý trình là 70/80 = 87,5%. Đúng lý trình không đồng nghĩa đúng cả ngày và làn. “Không đoán sai” cũng khác “đọc được tất cả”: để trống giúp giảm sai nhưng tăng phần cần người nhập. Tốc độ giây/ảnh cần nói rõ có tính thời gian nạp mô hình hay không.</p>
+<h2>11.3. Các tình huống lỗi và cách trình bày</h2>
+<p>Thiếu thư viện: xem lỗi khởi động, kiểm tra đúng môi trường. Không thấy ảnh: kiểm tra đúng thư mục và định dạng, vì không quét đệ quy. OCR trống: mở ảnh và xem Chi tiết OCR, không tự bịa lý trình. Không lưu được Excel: kiểm tra quyền ghi và file đang mở. Mất ảnh gốc: xem bản xuất còn tồn tại không; SQLite không có bản nhị phân để tự phục hồi ảnh đã mất.</p>
+</section>
+
+<section class="chapter" id="c12">
+<h1>12. Những giới hạn cần biết trước khi hội đồng hỏi sâu</h1>
+<p>Giải thích giới hạn không làm đồ án yếu đi; nó cho thấy bạn phân biệt được điều đã làm và điều chưa làm. Những mục dưới đây được nhận ra từ mã hiện tại, không phải tuyên bố đã phát hiện sự cố thực tế trên dữ liệu của bạn.</p>
+<table><thead><tr><th>Giới hạn hiện tại</th><th>Giải thích và hướng phát triển</th></tr></thead><tbody>
+<tr><td>Tên file do người dùng sửa chưa được kiểm tra đầy đủ.</td><td>build_new_filename có lọc ký tự Windows nhưng _format_filename và tên gõ tay chưa có cùng bộ kiểm tra. Nên thêm kiểm tra tên, tên dành riêng, độ dài và đường dẫn trước khi sao chép.</td></tr>
+<tr><td>Ngày OCR chưa kiểm chứng đầy đủ lịch.</td><td>Nên chuyển qua datetime để từ chối 31/02, đồng thời báo trường không hợp lệ thay vì coi mọi chuỗi khớp mẫu là ngày thật.</td></tr>
+<tr><td>Chuẩn hóa lý trình giao diện tương đối nhẹ.</td><td>normalize_chainage không phải toàn bộ bộ xác minh OCR. Văn bản gõ tay có thể không đạt tiêu chí location_key để đối chiếu.</td></tr>
+<tr><td>Nhận diện trùng dựa trên đường dẫn.</td><td>Đổi đường dẫn hoặc thay nội dung tại cùng đường dẫn có thể không được hiểu như người dùng mong muốn. Có thể bổ sung hash nội dung và chức năng quét lại có kiểm soát.</td></tr>
+<tr><td>Không có nút hủy lượt quét; chưa có finally tổng thể cho worker.</td><td>extract_all bắt lỗi từng ảnh, nhưng lỗi ngoài phạm vi đó vẫn có thể làm processing không được đặt lại. Nên có cơ chế hủy, try/finally và thông báo lỗi cấp lượt.</td></tr>
+<tr><td>Xuất file và giao dịch SQLite tách nhau.</td><td>Trạng thái Chưa xác nhận giúp đối chiếu sự cố; chưa tạo tính nguyên tử xuyên file và DB.</td></tr>
+<tr><td>Ảnh nhiều sẽ tạo nhiều widget.</td><td>Chưa có phân trang/ảo hóa bảng. Cần đo trên tập lớn trước khi cam kết khả năng mở rộng.</td></tr>
+<tr><td>Cache và ngưỡng OCR có điều kiện áp dụng.</td><td>Cần tập ảnh đa dạng, đánh giá độc lập, không điều chỉnh rồi báo điểm trên cùng tập như kiểm chứng khách quan.</td></tr>
+<tr><td>Chưa có đăng nhập, phân quyền và mã hóa database.</td><td>Phạm vi hiện tại là ứng dụng desktop cục bộ; quyền truy cập phụ thuộc file/hệ điều hành.</td></tr>
+<tr><td>Phiên bản thư viện chưa khóa.</td><td>requirements.txt chưa ghim phiên bản. _fix_torchvision_import can thiệp API nội bộ để tương thích môi trường; nên kiểm thử bộ phiên bản ổn định và hạn chế cách vá này.</td></tr>
+<tr><td>Hàm vá torchvision có except rộng.</td><td>Nếu lỗi trước dòng khôi phục, hàm gốc có thể chưa được khôi phục; nên dùng finally và ghi lỗi rõ. Không nói đoạn này là thuật toán OCR chính.</td></tr>
+</tbody></table>
+<p><strong>Cách trả lời mẫu:</strong> “Ở phạm vi hiện tại em hỗ trợ luồng desktop và xác nhận thủ công. Em đã nhận diện giới hạn ở X; hướng phát triển là Y. Em chưa có phép đo để khẳng định Z.” Câu này chính xác hơn việc hứa mọi dữ liệu đều xử lý đúng.</p>
+</section>
+
+<section class="chapter" id="c13">
+<h1>13. Kịch bản thuyết trình và demo</h1>
+<h2>13.1. Bài nói mẫu khoảng 7 phút</h2>
+<table><thead><tr><th>Thời gian</th><th>Nói và cho xem</th></tr></thead><tbody>
+<tr><td>0:00–0:45</td><td>“Đồ án hỗ trợ tổ chức ảnh hiện trường theo lý trình, ngày và làn. Mục tiêu là giảm thao tác đọc và gõ tên thủ công, đồng thời lưu được lịch sử.” Cho xem một ảnh và tên khó hiểu ban đầu.</td></tr>
+<tr><td>0:45–1:30</td><td>Giới thiệu đầu vào, đầu ra, phạm vi desktop. Chỉ sơ đồ file; nêu EasyOCR là thư viện dùng sẵn và các phần ứng dụng tự triển khai.</td></tr>
+<tr><td>1:30–3:00</td><td>Mở dự án/đợt demo, chọn ít ảnh đã chuẩn bị, quét. Chỉ một ảnh có kết quả và một trường hợp cần kiểm tra. Giải thích OCR đề xuất để người dùng xác nhận.</td></tr>
+<tr><td>3:00–4:00</td><td>Sửa làn hoặc ngày, xem tên đổi; lưu bản sao. Mở thư mục đích và ảnh gốc để chứng minh ảnh gốc còn.</td></tr>
+<tr><td>4:00–5:15</td><td>Mở DB Browser: cấu trúc sáu bảng, Browse Data, một truy vấn JOIN hoặc json_extract. Chỉ snapshot lịch sử.</td></tr>
+<tr><td>5:15–6:00</td><td>Xuất Excel hoặc mở báo cáo đã chuẩn bị; phân biệt đếm ảnh, mất file và thiếu theo đợt tham chiếu.</td></tr>
+<tr><td>6:00–7:00</td><td>Nêu kiểm thử, giới hạn, hướng phát triển. Nếu nêu số liệu benchmark thì gắn bộ ảnh và phiên bản. Kết luận bằng việc người dùng làm được gì.</td></tr>
+</tbody></table>
+<h2>13.2. Chuẩn bị trước buổi bảo vệ</h2>
+<p>Dùng một dự án/đợt demo riêng, vài ảnh được phép trình bày, có ít nhất một ảnh rõ và một ảnh khó. Mở thử ứng dụng, DB Browser, Excel trước buổi bảo vệ; để máy có sẵn mô hình OCR. Chuẩn bị thư mục đích riêng. Khi tiếp tục demo trên dữ liệu thật, thao tác tạo dự án, sửa và xuất sẽ ghi dữ liệu như bình thường.</p>
+<p>Nếu cần dữ liệu bất biến để tập, đóng ứng dụng và sao lưu database cùng ảnh liên quan, hoặc dùng các tài liệu minh họa có sẵn. Không nói “ảnh mẫu” là số liệu thực nghiệm độc lập. Không cần chạy toàn bộ hàng trăm ảnh để chứng minh một luồng trong vài phút.</p>
+<h2>13.3. Kịch bản show database trong 90 giây</h2>
+<ol><li>Nhấp chuong_trinh/xem_co_so_du_lieu.bat. Đây là chế độ chỉ đọc để trình bày.</li>
+<li>Nói rõ SQLite là hệ quản trị nhúng, DB Browser là công cụ xem.</li>
+<li>Database Structure: chỉ projects → surveys → images; chỉ khóa ngoại của images.</li>
+<li>Browse Data: mở projects rồi surveys, đối chiếu project_id.</li>
+<li>Execute SQL: SELECT sqlite_version(); rồi PRAGMA database_list; để chỉ file đang dùng.</li>
+<li>Mở trinh_bay_co_so_du_lieu.sql, chạy truy vấn tách payload thành lý trình/ngày/làn. Kết thúc bằng lịch sử events hoặc export_items.</li></ol>
+<h2>13.4. Khi bị yêu cầu chỉ một dòng code</h2>
+<p>Trả lời theo bốn ý: đầu vào là gì; dòng đó làm gì; kết quả đi đâu; điều gì xảy ra nếu lỗi/thiếu dữ liệu. Ví dụ: “Dòng này gọi save_images với mã đợt và dữ liệu ảnh. Hàm cập nhật hoặc thêm bản ghi, ghi sự kiện nếu dữ liệu đổi, rồi trả id để hàng giao diện nhớ ảnh thuộc bản ghi nào.” Không cần đọc nguyên câu Python thành tiếng.</p>
+</section>
+
+<section class="chapter" id="c14">
+<h1>14. Hội đồng giả định: câu hỏi và câu trả lời</h1>
+<p>Các câu trả lời là mẫu dựa trên mã hiện tại, không phải khẳng định hội đồng sẽ hỏi đúng thứ tự này. Hãy nói lại bằng lời của bạn và chỉ vào minh chứng. Về quá trình tự làm, nguồn tham khảo hay công cụ hỗ trợ, phải mô tả đúng thực tế của bạn.</p>
+{{QUESTIONS}}
+</section>
+
+<section class="chapter" id="c15">
+<h1>15. Bài tập tự kiểm tra có đáp án</h1>
+<h2>Bài 1 — tên dự kiến có tạo file chưa?</h2><p>OCR đã hiện tên nhưng chưa bấm lưu ảnh. <strong>Đáp án:</strong> thông tin có thể đã vào SQLite, nhưng chưa có bản sao chỉ vì tên xuất hiện trên bảng.</p>
+<h2>Bài 2 — sửa cùng một giá trị rồi lưu nhiều lần</h2><p>Payload tuần tự giống nhau có tạo thêm events không? <strong>Đáp án:</strong> save_images so chuỗi JSON và bỏ qua bản ghi không đổi; vẫn trả id. Đừng nhầm với lịch sử xuất: mỗi lần xuất là một exports mới.</p>
+<h2>Bài 3 — một ảnh thuộc hai đợt</h2><p>Có vi phạm UNIQUE không? <strong>Đáp án:</strong> không chỉ vì cùng đường dẫn; ràng buộc là cặp survey_id và source_path.</p>
+<h2>Bài 4 — hai kết quả OCR mạnh nhưng khác nhau</h2><p>0,90 cho km40+500, 0,86 cho km40+800. <strong>Đáp án:</strong> không đạt khoảng cách 0,25; đối thủ không nhỏ hơn 0,7. Tùy các quan sát khác nhưng với đúng ví dụ này không đủ điều kiện chấp nhận.</p>
+<h2>Bài 5 — chỉ có “phải tuyến”</h2><p>Có tự thêm số làn 1 không? <strong>Đáp án:</strong> không. Có thể trả PT; không được tự bịa số làn.</p>
+<h2>Bài 6 — ảnh cũ đổi nội dung nhưng giữ tên đường dẫn</h2><p>Quét bổ sung có nhận ra không? <strong>Đáp án:</strong> hiện lọc theo đường dẫn; không tự so hash để nhận diện thay nội dung.</p>
+<h2>Bài 7 — tên xuất đã tồn tại hai lần</h2><p>A.jpg và A_2.jpg đều có. <strong>Đáp án:</strong> get_unique_path thử A_3.jpg. Thông tin actual_path trong lịch sử phải là đường dẫn thật đó.</p>
+<h2>Bài 8 — app tắt sau khi copy nhưng trước finish_item</h2><p>Ảnh có tồn tại không? <strong>Đáp án:</strong> có thể có; trạng thái Chưa xác nhận cần kiểm tra file, không suy ra chắc chắn thất bại.</p>
+<h2>Bài 9 — xóa thư mục ảnh nhưng giữ SQLite</h2><p>Khôi phục được ảnh từ DB không? <strong>Đáp án:</strong> không; DB lưu đường dẫn và metadata. Có thể dùng bản xuất còn tồn tại nếu có.</p>
+<h2>Bài 10 — so hai đợt cùng số lượng</h2><p>Có chứng minh đầy đủ nội dung không? <strong>Đáp án:</strong> không. Chỉ so số lượng theo lý trình + mã làn.</p>
+<h2>Bài 11 — viết truy vấn</h2><pre>SELECT s.id, s.name, COUNT(i.id) AS so_anh
+FROM surveys s LEFT JOIN images i ON i.survey_id = s.id
+GROUP BY s.id, s.name;</pre><p><strong>Đáp án:</strong> trả mỗi đợt và số ảnh; LEFT JOIN giữ cả đợt chưa có ảnh. COUNT(i.id) không đếm hàng ghép rỗng như một ảnh thật.</p>
+<h2>Bài 12 — giải thích lambda bắt giá trị</h2><p>Vì sao <code>lambda e, p=img_path: self._open_image(p)</code>? <strong>Đáp án:</strong> e nhận sự kiện; p có giá trị mặc định lấy tại lúc tạo lambda, để callback giữ đúng đường dẫn của hàng tương ứng.</p>
+<h2>Bài 13 — ứng dụng không có Internet</h2><p>Có thể quét không? <strong>Đáp án:</strong> nếu đã có thư viện và mô hình cần thiết thì luồng xử lý là cục bộ. Không hứa máy mới chưa tải mô hình cũng chạy ngay offline.</p>
+<h2>Bài 14 — có nên học thuộc tất cả dòng trang trí?</h2><p><strong>Đáp án:</strong> hiểu chúng tạo widget, đặt vị trí/màu/kích thước và gắn callback. Ưu tiên hiểu luồng dữ liệu, xử lý sai và giao dịch. Phụ lục giúp tra chính xác thuộc tính khi cần.</p>
+</section>
+
+<section class="chapter" id="c16">
+<h1>16. Từ điển nhanh và tài liệu kiểm chứng</h1>
+<table><thead><tr><th>Từ</th><th>Nghĩa ngắn</th></tr></thead><tbody>
+<tr><td>Callback / event</td><td>Hàm được gọi khi có sự kiện, chẳng hạn nhấp nút.</td></tr>
+<tr><td>Thread</td><td>Luồng thực thi; ở đây tách OCR lâu khỏi việc xử lý sự kiện giao diện.</td></tr>
+<tr><td>Cache</td><td>Bộ nhớ lưu kết quả trung gian để tránh làm lại công việc; phải nói rõ cache cái gì.</td></tr>
+<tr><td>Regex</td><td>Mẫu tìm chuỗi, ví dụ số + số của lý trình.</td></tr>
+<tr><td>ROI / bounding box</td><td>Vùng quan tâm / khung bao chữ trên ảnh.</td></tr>
+<tr><td>EXIF</td><td>Metadata trong ảnh, có thể chứa ngày và hướng xoay.</td></tr>
+<tr><td>Schema</td><td>Cấu trúc bảng, cột và các ràng buộc database.</td></tr>
+<tr><td>CRUD</td><td>Tạo, đọc, cập nhật, xóa; sản phẩm không nhất thiết có đủ nút cho mọi thao tác này.</td></tr>
+<tr><td>Transaction</td><td>Nhóm thao tác DB được xác nhận hoặc hoàn tác theo giao dịch.</td></tr>
+<tr><td>Snapshot</td><td>Bản dữ liệu tại một thời điểm để lưu lịch sử.</td></tr>
+<tr><td>Regression test</td><td>Kiểm thử để phát hiện hành vi từng đúng bị hỏng sau thay đổi.</td></tr>
+<tr><td>Mock / stub</td><td>Thay phụ thuộc bằng đối tượng/kết quả giả lập có kiểm soát trong kiểm thử.</td></tr>
+<tr><td>Hash SHA-256</td><td>Dấu kiểm tra nội dung file; thay nội dung thường làm mã băm thay đổi. Ở đây dùng ghi nhận phiên bản tài liệu, không phải cơ chế app chống ảnh trùng.</td></tr>
+</tbody></table>
+<p>Nguồn chính để mô tả hành vi là mã cục bộ được chụp trong manifest_nguon.json, cùng các file kiểm thử và hướng dẫn trong dự án. Các nguồn chính thức sau chỉ bổ trợ khái niệm; chúng không thay thế kiểm tra phiên bản thư viện cài trên máy.</p>
+<ol><li>[1] SQLite — Appropriate Uses: <a href="https://www.sqlite.org/whentouse.html">sqlite.org/whentouse.html</a>.</li>
+<li>[2] Python — sqlite3: <a href="https://docs.python.org/3/library/sqlite3.html">docs.python.org/3/library/sqlite3.html</a>.</li>
+<li>[3] Python — tkinter và vòng lặp sự kiện: <a href="https://docs.python.org/3/library/tkinter.html">docs.python.org/3/library/tkinter.html</a>.</li>
+<li>[4] EasyOCR chính thức: <a href="https://github.com/JaidedAI/EasyOCR">github.com/JaidedAI/EasyOCR</a>.</li>
+<li>[5] Công cụ xem DB Browser: <a href="https://sqlitebrowser.org/dl/">sqlitebrowser.org/dl/</a>.</li></ol>
+<p>Phụ lục sau đây là bản tra cứu mã nguồn đầy đủ của các file chạy/cấu hình. Đọc tên hàm, phần giải thích vai trò, rồi tra từng dòng; không cần đọc phụ lục tuần tự như tiểu thuyết.</p>
+</section>

@@ -1,0 +1,11 @@
+BẢN BIÊN TẬP GIẢM BẢNG
+
+81 trang, đã kiểm tra bằng Microsoft Word và PDF; tính toàn bộ bìa, danh mục, nội dung và phụ lục.
+
+Giảm từ 48 bảng đánh số xuống 11 bảng: 6 bảng cấu trúc dữ liệu, 1 bảng các trường JSON, 1 bảng môi trường, 1 bảng tổng hợp kiểm thử và 2 bảng kết quả OCR. Giữ bảng từ viết tắt ở đầu báo cáo, tổng cộng 12 bảng vật lý.
+
+37 bảng mô tả được viết lại thành các đoạn giải thích. Bổ sung mục 4.4 giải thích lựa chọn giữ ảnh nguồn, SQLite kết hợp JSON và bước kiểm tra sau OCR. Giữ bố cục năm chương, giữ nguyên 13 sơ đồ do sinh viên vẽ lại, không thay đổi số liệu thử nghiệm. Không bổ sung trải nghiệm phỏng vấn, triển khai hay thực nghiệm không có căn cứ.
+
+Đã cập nhật mục lục, danh mục bảng và số thứ tự bảng; kiểm tra không còn trang tràn chỉ có một câu. Bản gốc và bản hoàn thiện trước vẫn được giữ riêng.
+
+Đã thống nhất tên kho theo hình: Dự án, Đợt khảo sát, Thông tin ảnh, Lịch sử xử lý, Lịch sử xuất ảnh, Tệp ảnh trên máy. Loại bỏ ký hiệu kho viết tắt và chú thích mã tác nhân/luồng không có trên hình. Đã kiểm tra toàn văn PDF và giữ nguyên dữ liệu ảnh của 13 sơ đồ gốc. Bản bàn giao mới có hậu tố Dong_nhat_ten_kho vì tệp Bien_tap đang được mở.

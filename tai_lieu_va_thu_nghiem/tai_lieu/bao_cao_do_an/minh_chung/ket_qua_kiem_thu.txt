@@ -1,0 +1,43 @@
+test_comparison_missing_unknown_new_and_file_availability (test_project_store.ProjectTests.test_comparison_missing_unknown_new_and_file_availability) ... ok
+test_empty_report (test_project_store.ProjectTests.test_empty_report) ... ok
+test_excel_sheets_unicode_and_formula_safety (test_project_store.ProjectTests.test_excel_sheets_unicode_and_formula_safety) ... ok
+test_export_snapshot_actual_collision_path_and_missing_source (test_project_store.ProjectTests.test_export_snapshot_actual_collision_path_and_missing_source) ... ok
+test_name_constraints_and_settings (test_project_store.ProjectTests.test_name_constraints_and_settings) ... ok
+test_pending_failed_exports_and_scope_validation (test_project_store.ProjectTests.test_pending_failed_exports_and_scope_validation) ... ok
+test_reject_cross_project_or_self_comparison (test_project_store.ProjectTests.test_reject_cross_project_or_self_comparison) ... ok
+test_reopen_deduplicate_and_keep_edit_history (test_project_store.ProjectTests.test_reopen_deduplicate_and_keep_edit_history) ... ok
+test_report_distinguishes_missing_records_files_and_unknown_locations (test_project_store.ProjectTests.test_report_distinguishes_missing_records_files_and_unknown_locations) ... ok
+test_same_source_in_separate_surveys (test_project_store.ProjectTests.test_same_source_in_separate_surveys) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.647s
+
+OK
+test_ambiguous_digits_are_not_invented_chainages (test_ocr_regressions.ChainageTests.test_ambiguous_digits_are_not_invented_chainages) ... ok
+test_conflicting_values_require_review (test_ocr_regressions.ChainageTests.test_conflicting_values_require_review) ... ok
+test_image_decision_takes_precedence_over_unverified_lines (test_ocr_regressions.ChainageTests.test_image_decision_takes_precedence_over_unverified_lines) ... ok
+test_preserve_explicit_digits (test_ocr_regressions.ChainageTests.test_preserve_explicit_digits) ... ok
+test_alias_in_overlay_does_not_capture_chainage_or_date_digits (test_ocr_regressions.LaneAliasTests.test_alias_in_overlay_does_not_capture_chainage_or_date_digits) ... ok
+test_configured_mappings_are_respected (test_ocr_regressions.LaneAliasTests.test_configured_mappings_are_respected) ... ok
+test_direction_without_number_never_invents_a_lane (test_ocr_regressions.LaneAliasTests.test_direction_without_number_never_invents_a_lane) ... ok
+test_numbered_aliases_and_existing_full_names (test_ocr_regressions.LaneAliasTests.test_numbered_aliases_and_existing_full_names) ... ok
+test_clear_agreement_stops_extra_recognition (test_ocr_regressions.PipelineTests.test_clear_agreement_stops_extra_recognition) ... ok
+test_confident_conflicting_contrast_reads_require_review (test_ocr_regressions.PipelineTests.test_confident_conflicting_contrast_reads_require_review) ... ok
+test_disagreeing_recognitions_are_not_first_match_wins (test_ocr_regressions.PipelineTests.test_disagreeing_recognitions_are_not_first_match_wins) ... ok
+test_empty_image_has_only_two_region_calls (test_ocr_regressions.PipelineTests.test_empty_image_has_only_two_region_calls) ... ok
+test_layout_cache_reads_fresh_values (test_ocr_regressions.PipelineTests.test_layout_cache_reads_fresh_values) ... ok
+test_layout_cache_rejects_missing_anchors (test_ocr_regressions.PipelineTests.test_layout_cache_rejects_missing_anchors) ... ok
+test_lower_or_left_overlay_is_not_excluded (test_ocr_regressions.PipelineTests.test_lower_or_left_overlay_is_not_excluded) ... ok
+test_success_reads_one_region_for_all_fields (test_ocr_regressions.PipelineTests.test_success_reads_one_region_for_all_fields) ... ok
+test_uncertain_km_keeps_other_fields_and_raw_evidence (test_ocr_regressions.PipelineTests.test_uncertain_km_keeps_other_fields_and_raw_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.360s
+
+OK
+test_edit_reopen_export_and_dialogs (test_project_ui.ProjectUITests.test_edit_reopen_export_and_dialogs) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 5.162s
+
+OK

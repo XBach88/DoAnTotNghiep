@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1660" role="img">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="20" y="680" width="260" height="210" rx="16" fill="#EFF6FF" stroke="#334155" stroke-width="2"/>
+<text x="66.5234375" y="759.46" font-family="Arial, sans-serif" font-size="28" font-weight="normal">ChainageTag</text>
+<text x="48.75" y="794.46" font-family="Arial, sans-serif" font-size="28" font-weight="normal">Quản lý và xử lý</text>
+<text x="49.75" y="829.46" font-family="Arial, sans-serif" font-size="28" font-weight="normal">ảnh hiện trường</text>
+<polyline points="280,785 330,785 330,170 400,170" fill="none" stroke="#334155" stroke-width="2"/>
+<rect x="400" y="105" width="380" height="130" rx="16" fill="#EFF6FF" stroke="#334155" stroke-width="2"/>
+<text x="441.75" y="161.96" font-family="Arial, sans-serif" font-size="28" font-weight="normal">1. Quản lý dự án và đợt</text>
+<text x="537.0" y="196.96" font-family="Arial, sans-serif" font-size="28" font-weight="normal">khảo sát</text>
+<polyline points="780,170 830,170 830,96 900,96" fill="none" stroke="#334155" stroke-width="2"/>
+<rect x="900" y="66" width="570" height="60" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="1096.50390625" y="105.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">1.1. Tạo dự án</text>
+<polyline points="780,170 830,170 830,170 900,170" fill="none" stroke="#334155" stroke-width="2"/>
+<rect x="900" y="140" width="570" height="60" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="1057.00390625" y="179.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">1.2. Tạo đợt khảo sát</text>
+<polyline points="780,170 830,170 830,244 900,244" fill="none" stroke="#334155" stroke-width="2"/>
+<rect x="900" y="214" width="570" height="60" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="1003.25" y="253.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">1.3. Mở dự án và đợt khảo sát</text>
+<polyline points="280,785 330,785 330,480 400,480" fill="none" stroke="#334155" stroke-width="2"/>
+<rect x="400" y="415" width="380" height="130" rx="16" fill="#EFF6FF" stroke="#334155" stroke-width="2"/>
+<text x="429.5" y="471.96" font-family="Arial, sans-serif" font-size="28" font-weight="normal">2. Nhận dạng và cập nhật</text>
+<text x="509.0" y="506.96" font-family="Arial, sans-serif" font-size="28" font-weight="normal">thông tin ảnh</text>
+<polyline points="780,480 830,480 830,369 900,369" fill="none" stroke="#334155" stroke-width="2"/>
+<rect x="900" y="339" width="570" height="60" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="1045.76171875" y="378.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">2.1. Tiếp nhận ảnh mới</text>
+<polyline points="780,480 830,480 830,443 900,443" fill="none" stroke="#334155" stroke-width="2"/>
+<rect x="900" y="413" width="570" height="60" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="1015.5" y="452.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">2.2. Nhận dạng và trích xuất</text>
+<polyline points="780,480 830,480 830,517 900,517" fill="none" stroke="#334155" stroke-width="2"/>
+<rect x="900" y="487" width="570" height="60" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="1032.0" y="526.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">2.3. Hiệu chỉnh và tạo tên</text>
+<polyline points="780,480 830,480 830,591 900,591" fill="none" stroke="#334155" stroke-width="2"/>
+<rect x="900" y="561" width="570" height="60" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="1053.0" y="600.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">2.4. Lưu thông tin ảnh</text>
+<polyline points="280,785 330,785 330,790 400,790" fill="none" stroke="#334155" stroke-width="2"/>
+<rect x="400" y="725" width="380" height="130" rx="16" fill="#EFF6FF" stroke="#334155" stroke-width="2"/>
+<text x="435.5" y="799.46" font-family="Arial, sans-serif" font-size="28" font-weight="normal">3. Xuất ảnh theo tên mới</text>
+<polyline points="780,790 830,790 830,679 900,679" fill="none" stroke="#334155" stroke-width="2"/>
+<rect x="900" y="649" width="570" height="60" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="1018.51171875" y="688.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">3.1. Tiếp nhận yêu cầu xuất</text>
+<polyline points="780,790 830,790 830,753 900,753" fill="none" stroke="#334155" stroke-width="2"/>
+<rect x="900" y="723" width="570" height="60" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="1053.0" y="762.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">3.2. Ghi nhận lần xuất</text>
+<polyline points="780,790 830,790 830,827 900,827" fill="none" stroke="#334155" stroke-width="2"/>
+<rect x="900" y="797" width="570" height="60" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="1038.75" y="836.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">3.3. Sao chép và đặt tên</text>
+<polyline points="780,790 830,790 830,901 900,901" fill="none" stroke="#334155" stroke-width="2"/>
+<rect x="900" y="871" width="570" height="60" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="1026.75" y="910.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">3.4. Cập nhật kết quả xuất</text>
+<polyline points="280,785 330,785 330,1100 400,1100" fill="none" stroke="#334155" stroke-width="2"/>
+<rect x="400" y="1035" width="380" height="130" rx="16" fill="#EFF6FF" stroke="#334155" stroke-width="2"/>
+<text x="480.26171875" y="1109.46" font-family="Arial, sans-serif" font-size="28" font-weight="normal">4. Tra cứu lịch sử</text>
+<polyline points="780,1100 830,1100 830,1026 900,1026" fill="none" stroke="#334155" stroke-width="2"/>
+<rect x="900" y="996" width="570" height="60" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="1001.26171875" y="1035.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">4.1. Tiếp nhận yêu cầu tra cứu</text>
+<polyline points="780,1100 830,1100 830,1100 900,1100" fill="none" stroke="#334155" stroke-width="2"/>
+<rect x="900" y="1070" width="570" height="60" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="1046.25" y="1109.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">4.2. Đọc dữ liệu lịch sử</text>
+<polyline points="780,1100 830,1100 830,1174 900,1174" fill="none" stroke="#334155" stroke-width="2"/>
+<rect x="900" y="1144" width="570" height="60" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="1069.5" y="1183.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">4.3. Hiển thị lịch sử</text>
+<polyline points="280,785 330,785 330,1410 400,1410" fill="none" stroke="#334155" stroke-width="2"/>
+<rect x="400" y="1345" width="380" height="130" rx="16" fill="#EFF6FF" stroke="#334155" stroke-width="2"/>
+<text x="421.25" y="1419.46" font-family="Arial, sans-serif" font-size="28" font-weight="normal">5. Đối chiếu và lập báo cáo</text>
+<polyline points="780,1410 830,1410 830,1299 900,1299" fill="none" stroke="#334155" stroke-width="2"/>
+<rect x="900" y="1269" width="570" height="60" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="1003.5" y="1308.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">5.1. Xác định phạm vi báo cáo</text>
+<polyline points="780,1410 830,1410 830,1373 900,1373" fill="none" stroke="#334155" stroke-width="2"/>
+<rect x="900" y="1343" width="570" height="60" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="1055.50390625" y="1382.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">5.2. Tổng hợp dữ liệu</text>
+<polyline points="780,1410 830,1410 830,1447 900,1447" fill="none" stroke="#334155" stroke-width="2"/>
+<rect x="900" y="1417" width="570" height="60" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="1057.0" y="1456.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">5.3. Đối chiếu hai đợt</text>
+<polyline points="780,1410 830,1410 830,1521 900,1521" fill="none" stroke="#334155" stroke-width="2"/>
+<rect x="900" y="1491" width="570" height="60" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="1042.5" y="1530.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">5.4. Xuất báo cáo Excel</text>
+</svg>

@@ -1,0 +1,2510 @@
+TRANG 1
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 1
+BỘ GIÁO DỤC VÀ ĐÀO TẠO
+TRƯỜNG ĐẠI HỌC MỎ - ĐỊA CHẤT
+────────────────────
+ĐỒ ÁN TỐT NGHIỆP
+CHUYÊN NGÀNH: KHOA HỌC MÁY TÍNH
+XÂY DỰNG ỨNG DỤNG TỰ ĐỘNG NHẬN DẠNG VÀ ĐẶT TÊN ẢNH 
+HIỆN TRƯỜNG THI CÔNG CẦU ĐƯỜNG SỬ DỤNG KỸ THUẬT OCR
+Sinh viên thực hiện: LƯƠNG XUÂN BÁCH
+Mã sinh viên: 2221050484
+Lớp: DCCTCT 67-07B
+Giảng viên hướng dẫn: ThS. Đặng Văn Nam
+HÀ NỘI, 2026
+
+TRANG 2
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 2
+BỘ GIÁO DỤC VÀ ĐÀO TẠO
+TRƯỜNG ĐẠI HỌC MỎ - ĐỊA CHẤT
+────────────────────
+ĐỒ ÁN TỐT NGHIỆP
+CHUYÊN NGÀNH: KHOA HỌC MÁY TÍNH
+XÂY DỰNG ỨNG DỤNG TỰ ĐỘNG NHẬN DẠNG VÀ ĐẶT TÊN ẢNH 
+HIỆN TRƯỜNG THI CÔNG CẦU ĐƯỜNG SỬ DỤNG KỸ THUẬT OCR
+Sinh viên thực hiện: LƯƠNG XUÂN BÁCH
+Mã sinh viên: 2221050484
+Lớp: DCCTCT 67-07B
+Giảng viên hướng dẫn: ThS. Đặng Văn Nam
+HÀ NỘI, 2026
+
+TRANG 3
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 3
+LỜI CẢM ƠN
+Trong suốt quá trình học tập và thực hiện đồ án tốt nghiệp, em đã nhận được rất nhiều 
+sự quan tâm, giúp đỡ và động viên quý báu từ các thầy cô, gia đình và bạn bè. Đây 
+chính là nguồn động lực to lớn giúp em hoàn thành đồ án này.
+Trước hết, em xin bày tỏ lòng biết ơn sâu sắc tới ThS. Đặng Văn Nam – giảng viên Bộ 
+môn Khoa học máy tính ứng dụng, Trường Đại học Mỏ - Địa chất, người đã trực tiếp 
+hướng dẫn, tận tình chỉ bảo và hỗ trợ em trong suốt quá trình thực hiện đồ án. Những ý 
+kiến đóng góp quý báu và sự hướng dẫn tận tâm của thầy đã giúp em định hướng tốt 
+hơn và hoàn thiện đề tài của mình.
+Em cũng xin gửi lời cảm ơn chân thành tới quý thầy cô Trường Đại học Mỏ - Địa chất, 
+đặc biệt là các thầy cô trong Bộ môn Khoa học máy tính ứng dụng đã truyền đạt cho 
+em những kiến thức quý giá trong suốt quá trình học tập tại trường. Những kiến thức 
+đó chính là nền tảng quan trọng giúp em có thể thực hiện và hoàn thành đồ án tốt 
+nghiệp này.
+Bên cạnh đó, em xin chân thành cảm ơn gia đình và bạn bè đã luôn bên cạnh, động 
+viên, hỗ trợ và tạo điều kiện thuận lợi để em có thể yên tâm học tập và hoàn thành tốt 
+nhiệm vụ học tập của mình.
+Mặc dù đã rất cố gắng, nhưng do hạn chế về thời gian cũng như kinh nghiệm thực tế 
+nên đồ án không thể tránh khỏi những thiếu sót. Em rất mong nhận được những ý kiến 
+đóng góp quý báu từ quý thầy cô để đề tài được hoàn thiện hơn.
+Em xin chân thành cảm ơn!
+Hà Nội, năm 2026
+Sinh viên: Lương Xuân Bách – 2221050484
+
+TRANG 4
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 4
+MỤC LỤC
+LỜI CẢM ƠN..................................................................................................................3
+MỤC LỤC.......................................................................................................................4
+DANH MỤC HÌNH ẢNH...............................................................................................7
+DANH MỤC BẢNG BIỂU.............................................................................................9
+DANH MỤC TỪ VIẾT TẮT........................................................................................10
+CHƯƠNG 1. TỔNG QUAN VỀ ĐỀ TÀI.....................................................................11
+1.1. Lý do chọn đề tài ................................................................................................11
+1.2. Mục tiêu của đề tài .............................................................................................12
+1.3. Nội dung nghiên cứu ..........................................................................................12
+1.4. Phạm vi nghiên cứu ............................................................................................13
+1.5. Bố cục của đồ án.................................................................................................13
+CHƯƠNG 2. CƠ SỞ LÝ THUYẾT VÀ CÔNG NGHỆ ..............................................14
+2.1. Tổng quan về app desktop..................................................................................14
+2.2. Mô hình kiến trúc hệ thống ................................................................................14
+2.3. Ngôn ngữ Python – Ngôn ngữ lập trình chính ...................................................14
+2.4. EasyOCR (Easy Optical Character Recognition)...............................................15
+2.5. PyTorch, TorchVision ........................................................................................18
+2.6. Pillow – PIL........................................................................................................19
+2.7. Thư viện NumPy ................................................................................................20
+2.8. CustomTkinter....................................................................................................20
+2.9. SQLite.................................................................................................................21
+2.10. openpyxl ...........................................................................................................22
+2.11. Cơ sở trích xuất thông tin và đánh giá kết quả .................................................23
+2.12. Kết luận lựa chọn công nghệ ............................................................................24
+CHƯƠNG 3. PHÂN TÍCH HỆ THỐNG ......................................................................25
+3.1. Khảo sát nghiệp vụ và yêu cầu hệ thống ............................................................25
+3.1.1. Nhiệm vụ cơ bản..........................................................................................25
+3.1.2. Cơ cấu tổ chức .............................................................................................25
+3.1.3. Quy trình xử lý ............................................................................................26
+3.1.4. Phê phán hiện trạng của hệ thống................................................................27
+
+TRANG 5
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 5
+3.1.5. Yêu cầu đối với hệ thống mới .....................................................................28
+3.2. Phân tích hệ thống về chức năng........................................................................29
+3.2.1. Bài toán và phương pháp tiếp cận ...............................................................29
+3.2.2. Yêu cầu và quy tắc nghiệp vụ .....................................................................29
+3.2.3. Biểu đồ phân cấp chức năng........................................................................30
+3.2.4. Biểu đồ luồng dữ liệu các mức....................................................................37
+3.2.5. Đặc tả ngắn chức năng đối chiếu.................................................................48
+3.3. Phân tích hệ thống về dữ liệu .............................................................................49
+3.3.1. Xây dựng mô hình thực thể–liên kết ...........................................................49
+3.3.2. Xây dựng mô hình quan hệ .........................................................................51
+3.3.3. Xây dựng cơ sở dữ liệu logic ......................................................................53
+3.3.4. Liên hệ giữa chức năng và dữ liệu ..............................................................57
+CHƯƠNG 4. THIẾT KẾ HỆ THỐNG..........................................................................58
+4.1. Thiết kế hệ thống ................................................................................................58
+4.1.1. Thiết kế tổng thể..........................................................................................58
+4.1.2. Thiết kế giao diện ........................................................................................59
+4.1.3. Thiết kế kiểm soát .......................................................................................60
+4.2. Thiết kế các tệp dữ liệu.......................................................................................61
+4.2.1. Môi trường phát triển và hệ quản trị dữ liệu ...............................................61
+4.2.2. Thiết kế lưu trữ vật lý ..................................................................................61
+4.2.3. Giao dịch và khôi phục trạng thái ...............................................................62
+4.3. Thiết kế chương trình .........................................................................................62
+4.3.1. Đặc tả và đóng gói môđun...........................................................................62
+4.3.2. Thiết kế xử lý tiếp nhận và nhận dạng ảnh..................................................63
+4.3.3. Thiết kế tạo tên và lưu thông tin..................................................................63
+4.3.4. Thiết kế xuất ảnh và ghi lịch sử...................................................................64
+4.3.5. Thiết kế đối chiếu và báo cáo ......................................................................64
+4.3.6. Triển khai và bảo trì ....................................................................................64
+4.4. Giải thích một số lựa chọn trong thiết kế ...........................................................65
+4.4.1. Giữ ảnh nguồn và quản lý từng lần xuất .....................................................65
+4.4.2. Kết hợp các bảng quan hệ với dữ liệu JSON ..............................................65
+
+TRANG 6
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 6
+4.4.3. Duy trì bước kiểm tra sau nhận dạng ..........................................................66
+CHƯƠNG 5. SẢN PHẨM VÀ KẾT QUẢ THỰC NGHIỆM......................................67
+5.1. Môi trường và phương pháp thực nghiệm..........................................................67
+5.1.1. Môi trường kiểm tra chức năng...................................................................67
+5.1.2. Bộ dữ liệu và phương pháp đo OCR ...........................................................67
+5.2. Giao diện và kết quả các chức năng ...................................................................68
+5.2.1. Quản lý dự án và đợt khảo sát .....................................................................68
+5.2.2. Tiếp nhận, hiệu chỉnh và tạo tên ảnh...........................................................69
+5.2.3. Xuất ảnh và xem lịch sử ..............................................................................70
+5.2.4. Báo cáo Excel và đối chiếu .........................................................................71
+5.3. Kết quả kiểm thử chức năng...............................................................................72
+5.4. Kết quả thực nghiệm OCR đã lưu ......................................................................73
+5.4.1. Kết quả trên bộ 80 ảnh.................................................................................73
+5.4.2. Kết quả trên bộ bổ sung 12 ảnh...................................................................74
+5.4.3. Phân tích sai số và giới hạn đánh giá ..........................................................75
+5.5. Đánh giá mức độ đáp ứng mục tiêu....................................................................75
+5.6. Quy trình vận hành sản phẩm.............................................................................75
+5.6.1. Xử lý các tình huống thường gặp ................................................................76
+5.6.2. Điều kiện bàn giao và phạm vi sử dụng ......................................................76
+KẾT LUẬN ...................................................................................................................77
+TÀI LIỆU THAM KHẢO.............................................................................................78
+PHỤ LỤC A. LƯỢC ĐỒ CƠ SỞ DỮ LIỆU ................................................................79
+PHỤ LỤC B. HƯỚNG DẪN SỬ DỤNG VÀ KIỂM CHỨNG....................................80
+B.1. Quy trình sử dụng ..............................................................................................80
+B.2. Danh mục minh chứng và khả năng tái lập .......................................................80
+B.3. Đối chiếu với hướng dẫn học phần....................................................................81
+
+TRANG 7
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 7
+DANH MỤC HÌNH ẢNH
+Hình 2.1. Ngôn ngữ lập trình Python ............................................................................15
+Hình 2.2. Thư viện EasyOCR........................................................................................15
+Hình 2.3. Chuẩn bị và làm sạch dữ liệu trong thử nghiệm lựa chọn OCR....................16
+Hình 2.4. Lấy mẫu ảnh theo nhóm làn trong notebook.................................................17
+Hình 2.5. Đoạn chương trình chạy hai bộ nhận dạng trên cùng ảnh.............................17
+Hình 2.6. Ví dụ kết quả đọc của EasyOCR và Tesseract trong bản thảo......................18
+Hình 2.7. Biểu đồ so sánh hai bộ nhận dạng trên mẫu 100 ảnh trong bản thảo ............18
+Hình 2.8. PyTorch và TorchVision ...............................................................................19
+Hình 2.9. Thư viện NumPy ...........................................................................................20
+Hình 2.10. Thư viện CustomTkinter .............................................................................21
+Hình 2.11. SQLite..........................................................................................................21
+Hình 2.12. Thư viện openpyxl.......................................................................................22
+Hình 3.1. Biểu đồ phân cấp chức năng (BFD) ..............................................................30
+Hình 3.2. DFD ngữ cảnh ...............................................................................................37
+Hình 3.3. Biểu đồ luồng dữ liệu mức đỉnh – nhóm chức năng 1 ..................................38
+Hình 3.4. Biểu đồ luồng dữ liệu mức đỉnh – nhóm chức năng 2 ..................................39
+Hình 3.5. Biểu đồ luồng dữ liệu mức đỉnh – nhóm chức năng 3 ..................................39
+Hình 3.6. Biểu đồ luồng dữ liệu mức đỉnh – nhóm chức năng 4 ..................................39
+Hình 3.7. Biểu đồ luồng dữ liệu mức đỉnh – nhóm chức năng 5 ..................................40
+Hình 3.8. DFD mức 2 của chức năng 1 .........................................................................41
+Hình 3.9. DFD mức 2 của chức năng 2 .........................................................................43
+Hình 3.10. DFD mức 2 của chức năng 3.......................................................................44
+Hình 3.11. DFD mức 2 của chức năng 4.......................................................................45
+Hình 3.12. DFD mức 2 của chức năng 5.......................................................................47
+Hình 3.13. Mô hình thực thể–liên kết (ER)...................................................................50
+Hình 3.14. Mô hình quan hệ theo lược đồ SQLite hiện tại ...........................................52
+Hình 4.1. Kiến trúc môđun của ứng dụng ChainageTag...............................................58
+Hình 5.1. Cửa sổ chọn dự án và đợt khảo sát................................................................68
+Hình 5.2. Giao diện chính và bảng thông tin ảnh..........................................................69
+Hình 5.3. Bảng lịch sử xuất ảnh của đợt minh họa .......................................................70
+
+TRANG 8
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 8
+Hình 5.4. Bảng lịch sử ghi nhận và chỉnh sửa ảnh ........................................................70
+Hình 5.5. Hộp thoại lựa chọn báo cáo Excel.................................................................71
+Hình 5.6. Trang Tổng quan trong báo cáo Excel minh họa ..........................................71
+Hình 5.7. Trang Cần bổ sung trong báo cáo Excel minh họa........................................72
+Hình 5.8. Phân bố kết quả nhận dạng lý trình trên bộ 80 ảnh .......................................74
+
+TRANG 9
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 9
+DANH MỤC BẢNG BIỂU
+Bảng 3.1. Đặc tả thuộc tính – Quan hệ projects............................................................53
+Bảng 3.2. Đặc tả thuộc tính – Quan hệ surveys ............................................................53
+Bảng 3.3. Đặc tả thuộc tính – Quan hệ images .............................................................54
+Bảng 3.4. Đặc tả thuộc tính – Quan hệ events ..............................................................54
+Bảng 3.5. Đặc tả thuộc tính – Quan hệ exports.............................................................55
+Bảng 3.6. Đặc tả thuộc tính – Quan hệ export_items....................................................55
+Bảng 3.7. Ánh xạ dữ liệu nghiệp vụ vào JSON.............................................................56
+Bảng 5.1. Môi trường được ghi nhận ngày 11/11/2026 ................................................67
+Bảng 5.2. Kết quả các bộ kiểm thử ngày 11/11/2026 ...................................................72
+Bảng 5.3. So sánh OCR trên 80 ảnh của phiên bản đã đo.............................................73
+Bảng 5.4. So sánh lý trình trên 12 ảnh bổ sung.............................................................74
+
+TRANG 10
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 10
+DANH MỤC TỪ VIẾT TẮT
+Các thuật ngữ sử dụng trong báo cáo
+Viết tắt Tên đầy đủ / ý nghĩa
+OCR Optical Character Recognition – nhận dạng ký tự quang 
+học
+CSDL Cơ sở dữ liệu
+BFD Business Function Diagram – biểu đồ phân cấp chức năng
+DFD Data Flow Diagram – biểu đồ luồng dữ liệu
+ER Entity–Relationship – mô hình thực thể liên kết
+GUI Graphical User Interface – giao diện đồ họa
+CPU Central Processing Unit – bộ xử lý trung tâm
+GPU Graphics Processing Unit – bộ xử lý đồ họa
+EXIF Exchangeable Image File Format – siêu dữ liệu ảnh
+SQL Structured Query Language – ngôn ngữ truy vấn có cấu 
+trúc
+JSON JavaScript Object Notation – định dạng trao đổi dữ liệu
+ROI Region of Interest – vùng quan tâm
+UTC Coordinated Universal Time – giờ quốc tế phối hợp
+PK / FK Primary Key / Foreign Key – khóa chính / khóa ngoại
+GT Ground truth – nhãn đối chiếu được xác lập trước phép đo
+
+TRANG 11
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 11
+CHƯƠNG 1. TỔNG QUAN VỀ ĐỀ TÀI
+1.1. Lý do chọn đề tài
+Trong công tác thi công và giám sát đường bộ, ảnh hiện trường là nguồn tư liệu hỗ trợ 
+theo dõi tiến độ và đối chiếu hồ sơ. Ảnh cần được tổ chức theo vị trí lý trình, thời điểm 
+và làn đường để người phụ trách có thể tìm lại khi cần. Khi mỗi đợt khảo sát có nhiều 
+ảnh, việc quản lý bằng tên mặc định của thiết bị trở nên khó khăn; số lượng ảnh tiếp 
+tục tăng khi cùng một đoạn tuyến được khảo sát ở nhiều thời điểm.
+Tuy nhiên, thực tế cho thấy phần lớn ảnh hiện trường được lưu theo tên mặc định do 
+thiết bị tự đặt, thường có dạng IMG_0001.jpg, DSC_0042.jpg hay một dãy số tự tăng 
+tương tự. Những tên này hoàn toàn không mang thông tin về vị trí hay nội dung, khiến 
+người dùng không thể biết ảnh đó chụp ở lý trình nào, ngày nào, hay thuộc làn đường 
+nào chỉ bằng cách nhìn vào tên file. Hậu quả là khi cần tổng hợp hồ sơ hoặc tra cứu 
+một đoạn tuyến cụ thể, người phụ trách phải mở từng ảnh để xem nội dung — một 
+việc làm mất rất nhiều thời gian và rất dễ gây nhầm lẫn khi số lượng ảnh lớn.
+Để khắc phục vấn đề trên, giải pháp phổ biến hiện nay tại các đơn vị thi công là đổi tên 
+file thủ công theo quy ước nội bộ, chẳng hạn đặt tên theo dạng km45+500_28-07-
+2026_L1TT.jpg. Công việc này tuy đơn giản nhưng lại lặp đi lặp lại, chiếm nhiều thời 
+gian của kỹ thuật viên, và tiềm ẩn nguy cơ sai sót cao — đặc biệt khi thực hiện vào 
+cuối ngày với hàng trăm ảnh cùng lúc. Một ký tự sai trong lý trình hay nhầm làn 
+đường có thể dẫn đến sai lệch trong hồ sơ nghiệm thu, ảnh hưởng trực tiếp đến tiến độ 
+và chất lượng bàn giao công trình.
+Nhiều ảnh trong bộ dữ liệu của đề tài chứa chữ phủ trên ảnh thể hiện lý trình, ngày 
+chụp và làn đường. Ngoài ra, một số ảnh có ngày chụp trong siêu dữ liệu EXIF. Đây là 
+cơ sở để áp dụng OCR trích xuất văn bản, kết hợp quy tắc chuẩn hóa và bước kiểm tra 
+của người dùng trước khi tạo tên ảnh.
+EasyOCR cung cấp khả năng nhận dạng văn bản từ ảnh và tích hợp vào chương trình 
+Python [4]. Sau khi đã cài các thư viện và có tệp mô hình, quá trình nhận dạng có thể 
+chạy cục bộ. Đề tài kết hợp kết quả đọc với kiểm tra định dạng, xác minh vùng ảnh và 
+đối chiếu các lần đọc; trường hợp không đủ căn cứ được chuyển cho người sử dụng 
+kiểm tra thay vì tự đoán một giá trị.
+Từ những phân tích trên, em quyết định xây dựng ứng dụng ChainageTag — một công 
+cụ desktop dành cho hệ điều hành Windows, giúp người dùng tải lên thư mục ảnh hiện 
+trường, tự động nhận diện lý trình, ngày chụp và làn đường từ từng ảnh bằng OCR, sau 
+đó cho phép xem lại, chỉnh sửa và lưu ảnh với tên mới theo đúng quy chuẩn. Ứng 
+dụng được thiết kế để phù hợp với người dùng không có nền tảng kỹ thuật, với giao 
+diện trực quan và quy trình thao tác đơn giản chỉ qua vài bước bấm nút.
+Đề tài là cơ hội vận dụng kiến thức xử lý ảnh, nhận dạng văn bản, phân tích hệ thống 
+và xây dựng phần mềm desktop vào một bài toán cụ thể. Sản phẩm được triển khai và 
+
+TRANG 12
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 12
+kiểm tra trong môi trường phát triển của đồ án; khả năng áp dụng rộng hơn cần tiếp tục 
+được đánh giá trên nhiều thiết bị và nguồn ảnh.
+1.2. Mục tiêu của đề tài
+Đề tài hướng đến việc xây dựng một ứng dụng desktop hoàn chỉnh có 
+tên ChainageTag, phục vụ nhu cầu tổ chức và đặt tên ảnh hiện trường trong công tác 
+giám sát thi công đường bộ. Cụ thể, đề tài đặt ra các mục tiêu sau:
+MT01 – Tổ chức dữ liệu: quản lý dự án và đợt khảo sát, lưu kết quả và mở lại phiên 
+làm việc.
+MT02 – Nhận dạng và hiệu chỉnh: trích xuất lý trình, ngày và làn bằng OCR/EXIF; 
+hiển thị thông tin cần kiểm tra và cho phép sửa trực tiếp.
+MT03 – Xuất ảnh: tạo tên theo quy tắc lựa chọn, sao chép sang thư mục kết quả và giữ 
+nguyên tệp nguồn.
+MT04 – Truy vết: lưu lịch sử xử lý, bản chụp dữ liệu và kết quả từng lần xuất.
+MT05 – Báo cáo: xuất Excel, tổng hợp dữ liệu và đối chiếu số lượng ảnh theo lý trình–
+làn giữa hai đợt cùng dự án. MT06 – Phân tích, thiết kế và đánh giá và đánh giá: hoàn 
+thiện các mô hình chức năng/dữ liệu, thiết kế môđun và đánh giá bằng hồ sơ kiểm thử, 
+thực nghiệm có căn cứ.
+1.3. Nội dung nghiên cứu
+Để đạt được các mục tiêu đề ra, đề tài tập trung nghiên cứu và thực hiện các nội dung 
+sau:
+1. Nghiên cứu công nghệ OCR phù hợp với bài toán Tìm hiểu, so sánh và lựa chọn thư 
+viện OCR phù hợp (EasyOCR, Tesseract, PaddleOCR,...) để nhận dạng chữ overlay 
+trên ảnh chụp hiện trường, có hỗ trợ tiếng Việt và hoạt động offline.
+2. Phân tích đặc điểm ảnh đầu vào và xây dựng quy trình xử lý Phân tích cấu trúc chữ 
+overlay thường gặp trên ảnh camera giám sát (vị trí, màu sắc, phông chữ), từ đó xây 
+dựng quy trình tiền xử lý ảnh (cắt vùng, tăng tương phản,...) nhằm nâng cao tỉ lệ nhận 
+dạng đúng.
+3. Xây dựng cơ chế lọc và xác minh kết quả OCR Nghiên cứu và triển khai các 
+phương pháp đánh giá độ tin cậy của kết quả đọc, bao gồm: ngưỡng confidence, phân 
+tích độ sáng vùng ảnh, đối chiếu định dạng chuẩn (lý trình, ngày tháng, ký hiệu làn 
+đường).
+4. Thiết kế và lập trình ứng dụng desktop Xây dựng ứng dụng GUI trên Python 
+(Tkinter/CustomTkinter) với các chức năng: nhập thư mục ảnh, hiển thị kết quả nhận 
+dạng, cho phép chỉnh sửa thủ công, và thực hiện đổi tên hàng loạt.
+5. Kiểm thử và đánh giá Thử nghiệm ứng dụng trên bộ ảnh thực tế, xây dựng bộ 
+ground truth để đo tỉ lệ nhận đúng, phân tích các trường hợp lỗi và đề xuất hướng cải 
+thiện.
+
+TRANG 13
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 13
+1.4. Phạm vi nghiên cứu
+Phạm vi không gian: Ứng dụng được xây dựng hướng đến các kỹ thuật viên, giám sát 
+viên tại các đơn vị thi công và giám sát công trình đường bộ tại Việt Nam.
+Phạm vi nội dung gồm nhận dạng ảnh JPG/JPEG/PNG, quản lý thông tin ảnh theo dự 
+án và đợt, hiệu chỉnh kết quả, tạo tên, xuất bản sao, tra cứu lịch sử và lập báo cáo 
+Excel. Hệ thống chạy cục bộ trên Windows, sử dụng SQLite để lưu thông tin; không 
+bao gồm đồng bộ đám mây, tài khoản nhiều người dùng hoặc đánh giá chất lượng thi 
+công từ nội dung ảnh.
+1.5. Bố cục của đồ án
+Báo cáo được trình bày thành 5 chương chính, cụ thể như sau:
+Chương 1 – Tổng quan về đề tài: lý do lựa chọn, mục tiêu, nội dung nghiên cứu và 
+phạm vi thực hiện.
+Chương 2 – Cơ sở lý thuyết và công nghệ: kiến trúc desktop, OCR, Python, các thư 
+viện và cơ sở lựa chọn công nghệ.
+Chương 3 – Phân tích hệ thống: khảo sát nghiệp vụ, xác định yêu cầu, phân cấp chức 
+năng, luồng dữ liệu và mô hình dữ liệu.
+Chương 4 – Thiết kế hệ thống: thiết kế tổng thể, giao diện, kiểm soát, tệp dữ liệu và 
+các môđun chương trình.
+Chương 5 – Sản phẩm và kết quả thực nghiệm: môi trường triển khai, giao diện, quy 
+trình sử dụng, kết quả kiểm thử và đánh giá OCR.
+Cuối cùng là phần Kết luận và Tài liệu tham khảo nhằm tổng kết lại kết quả đạt được 
+và liệt kê các nguồn tài liệu đã sử dụng.
+Trong chương này, đề tài đã trình bày tổng quan về lý do lựa chọn, mục tiêu, nội dung 
+nghiên cứu và phạm vi thực hiện của ứng dụng tự động nhận dạng và đặt tên ảnh hiện 
+trường thi công cầu đường theo lý trình bằng kỹ thuật OCR. Đây là cơ sở quan trọng 
+để triển khai các bước phân tích, thiết kế và xây dựng hệ thống trong các chương tiếp 
+theo.
+
+TRANG 14
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 14
+CHƯƠNG 2. CƠ SỞ LÝ THUYẾT VÀ CÔNG NGHỆ
+2.1. Tổng quan về app desktop
+Desktop app là ứng dụng được thiết kế để cài đặt và chạy trực tiếp trên máy tính.
+Desktop app có thể hoạt động mà không cần sử dụng internet.
+Truy cập được các tài nguyên của máy tính như là CPU, RAM, ổ cứng.
+Giao tiếp được với máy in, máy quét và camera.
+Dữ liệu có thể được lưu cục bộ dưới dạng tệp hoặc cơ sở dữ liệu nhúng.
+Có giao diện gồm cửa sổ, nút bấm.
+2.2. Mô hình kiến trúc hệ thống
+ChainageTag được xây dựng theo kiến trúc ứng dụng độc lập (standalone application). 
+Các môđun giao diện, nghiệp vụ và truy cập dữ liệu được tổ chức trong cùng một 
+chương trình chạy trên máy cá nhân [2].
+Mô hình Standalone Application
+Mã nguồn được chia thành ba nhóm trách nhiệm: giao diện người dùng, xử lý nghiệp 
+vụ và truy cập tệp/cơ sở dữ liệu. Việc phân chia theo trách nhiệm giúp thay đổi cách 
+nhận dạng hoặc xuất báo cáo mà không phải viết lại toàn bộ giao diện.
+Luồng hoạt động:
+Người dung chọn thư mục ảnh
+Chương trình đọc và xử lý ảnh
+Kết quả nhận dạng được chuyển về bảng thông tin ảnh để người sử dụng theo dõi.
+Người dung tự kiểm tra và sửa
+Chương trình sao chép ảnh sang thư mục kết quả theo tên đã kiểm tra; ảnh nguồn được 
+giữ nguyên.
+2.3. Ngôn ngữ Python – Ngôn ngữ lập trình chính
+Python là ngôn ngữ lập trình được sử dụng để triển khai các môđun của ChainageTag. 
+Cú pháp rõ ràng, thư viện phong phú và khả năng tích hợp giao diện, xử lý ảnh, OCR 
+và SQLite giúp đề tài xây dựng toàn bộ quy trình trong cùng môi trường.
+Trong đề tài, phiên bản môi trường được ghi cụ thể tại Chương 5 để phục vụ tái lập kết 
+quả. Việc lựa chọn phiên bản cần tương thích đồng thời với PyTorch, EasyOCR và các 
+thư viện giao diện.
+Các tính năng chính của python:
+Cú pháp đơn giản dễ học, gần gũi với ngôn ngữ tự nhiên. Giúp người học dễ học dễ 
+viết và bảo trì
+
+TRANG 15
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 15
+Ngôn ngữ thông dịch: Mã nguồn thường được thực thi thông qua trình thông dịch 
+Python mà không cần bước biên dịch thủ công như C/C++
+Chạy được đa nền tảng như Windows, macOS, Linux,…
+Lập trình hướng đối tượng: hỗ trợ lớp, đối tượng, đa hình và đóng gói
+Thư viện phong phú như NumPy, Pandas, Matplotlib, OpenCV, Pillow, PyTorch,…
+Khả năng mở rộng và tích hợp với C/C++, API, cơ sở dữ liệu và các hệ thống khác.
+Có mã nguồn mở và miễn phí bởi được phát triển bởi nhiều cộng đồng lớn, tài liệu 
+phong phú
+Hình 2.1. Ngôn ngữ lập trình Python
+2.4. EasyOCR (Easy Optical Character Recognition)
+EasyOCR là một thư viện mã nguồn mở được phát triển bằng ngôn ngữ Python, sử 
+dụng công nghệ nhận dạng ký tự quang học (OCR) kết hợp với Deep Learning (học 
+sâu) để phát hiện và nhận dạng văn bản từ hình ảnh.
+EasyOCR do JaidedAI phát triển, cung cấp mô hình phát hiện và nhận dạng văn bản 
+cho nhiều ngôn ngữ [4]. Chương trình sử dụng thư viện để lấy văn bản cùng thông tin 
+vùng chữ, sau đó áp dụng quy tắc nghiệp vụ riêng để trích xuất các trường cần thiết.
+Hình 2.2. Thư viện EasyOCR
+Thư viện có khả năng nhận dạng văn bản từ ảnh chụp, tài liệu được quét, biển báo, 
+nhãn sản phẩm và các hình ảnh chứa ký tự.
+Các tính năng của OCR này:
+Nhận dạng đa ngôn ngữ: lựa chọn danh sách ngôn ngữ phù hợp khi khởi tạo bộ đọc.
+Phát hiện văn bản, Xác định tọa độ vùng chứa chữ
+Nhận dạng ký tự Chuyển nội dung ảnh thành văn bản
+Sử dụng các mô hình học sâu Deeplearning để nhận dạng
+Có thể tăng tốc xử lý bằng GPU CUDA tương thích
+Hoạt động được khi không có GPU
+Tích hợp Python
+
+TRANG 16
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 16
+Lý do chọn EasyOCR mà không sử dụng OCR khác:
+Bản thảo ban đầu trình bày thử nghiệm lựa chọn OCR từ bộ dữ liệu sau làm sạch gồm 
+2.332 bản ghi và một mẫu 100 ảnh. Các hình dưới đây được giữ từ bản thảo; notebook 
+SoSanhOCR.ipynb mô tả cách lấy mẫu theo nhóm làn với hạt giống ngẫu nhiên 42 
+[11]. Notebook hiện không lưu đầu ra các ô, vì vậy số liệu trên hình được trình bày 
+như kết quả thử nghiệm ban đầu, tách biệt với bộ benchmark 80 ảnh và 12 ảnh có dữ 
+liệu chi tiết tại Chương 5.
+Hình 2.3. Chuẩn bị và làm sạch dữ liệu trong thử nghiệm lựa chọn OCR
+Hình được giữ từ bản báo cáo gốc của sinh viên.
+Mẫu được lấy theo từng nhóm làn, với số lượng tối đa phụ thuộc số ảnh có trong từng 
+nhóm. Sau khi lấy mẫu, thứ tự được xáo trộn bằng cùng hạt giống để có thể lặp lại 
+cách chọn khi dùng cùng bộ dữ liệu.
+
+TRANG 17
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 17
+Hình 2.4. Lấy mẫu ảnh theo nhóm làn trong notebook
+Hình được giữ từ bản báo cáo gốc của sinh viên.
+Hai bộ nhận dạng được gọi trên cùng ảnh; đầu ra được đưa qua hàm trích xuất lý trình 
+và ngày trước khi so sánh với nhãn chuẩn.
+Hình 2.5. Đoạn chương trình chạy hai bộ nhận dạng trên cùng ảnh
+Hình được giữ từ bản báo cáo gốc của sinh viên.
+Ví dụ trong hình cho thấy đầu ra văn bản thô của hai bộ nhận dạng khác nhau. Một 
+trường hợp minh họa không đủ để suy ra chất lượng trên toàn bộ tập ảnh.
+Kết quả EasyOCR trong ví dụ chứa thông tin thuận lợi hơn cho bước trích xuất lý 
+trình.
+
+TRANG 18
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 18
+Kết quả Tesseract trong ví dụ chưa trùng nhãn mong đợi với cấu hình đang sử dụng; 
+điều này không đồng nghĩa thư viện không phù hợp với mọi loại ảnh.
+Hình 2.6. Ví dụ kết quả đọc của EasyOCR và Tesseract trong bản thảo
+Hình được giữ từ bản báo cáo gốc của sinh viên.
+Biểu đồ trong bản thảo tổng hợp tỷ lệ nhận đúng lý trình và ngày của mẫu đã thử 
+nghiệm. Kết quả phụ thuộc bộ ảnh, bước tiền xử lý và cấu hình của từng bộ nhận dạng.
+Hình 2.7. Biểu đồ so sánh hai bộ nhận dạng trên mẫu 100 ảnh trong bản thảo
+Hình được giữ từ bản báo cáo gốc của sinh viên.
+EasyOCR được lựa chọn cho ChainageTag dựa trên khả năng tích hợp Python, đầu ra 
+vùng chữ và kết quả thử nghiệm ban đầu phù hợp với ảnh của đề tài. Việc đánh giá các 
+cải tiến trong quy trình xử lý được trình bày riêng ở Chương 5; không gộp các bộ dữ 
+liệu khác nhau để tính một tỷ lệ chung.
+2.5. PyTorch, TorchVision
+PyTorch và Torchvision là hai thư viện thuộc hệ sinh thái học sâu (Deep Learning), 
+được sử dụng rộng rãi trong lĩnh vực trí tuệ nhân tạo (AI), học máy (Machine 
+Learning) và thị giác máy tính (Computer Vision).
+
+TRANG 19
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 19
+Hình 2.8. PyTorch và TorchVision
+PyTorch là một framework học sâu mã nguồn mở, cung cấp các công cụ để xây dựng, 
+huấn luyện và triển khai mô hình mạng nơ-ron nhân tạo
+PyTorch hỗ trợ thực hiện các phép toán trên Tensor, tự động tính đạo hàm và tăng tốc 
+tính toán bằng GPU tương thích.
+Torchvision là thư viện thuộc hệ sinh thái PyTorch, được thiết kế nhằm hỗ trợ các bài 
+toán liên quan đến hình ảnh và thị giác máy tính.
+Torchvision cung cấp các công cụ xử lý và biến đổi ảnh, bộ dữ liệu mẫu cùng các mô 
+hình thị giác máy tính được xây dựng sẵn.
+Việc sử dụng PyTorch và Torchvision giúp hệ thống tận dụng các mô hình học sâu đã 
+được xây dựng và huấn luyện sẵn, giảm nhu cầu phát triển thuật toán nhận dạng từ 
+đầu. Đồng thời, hệ thống có thể thực hiện quá trình nhận dạng trên CPU hoặc GPU 
+tương thích, tùy thuộc vào cấu hình phần cứng của máy tính.
+2.6. Pillow – PIL
+Pillow là một thư viện xử lý hình ảnh mã nguồn mở dành cho ngôn ngữ lập trình 
+Python, được phát triển dựa trên thư viện Python Imaging Library (PIL). Thư viện 
+cung cấp nhiều chức năng hỗ trợ đọc, chỉnh sửa, chuyển đổi và lưu trữ hình ảnh dưới 
+các định dạng phổ biến như JPEG, PNG, BMP và TIFF.
+Pillow cho phép thực hiện các thao tác xử lý ảnh cơ bản như cắt vùng ảnh, thay đổi 
+kích thước, xoay ảnh, chuyển đổi chế độ màu và áp dụng các bộ lọc hình ảnh. Bên 
+cạnh đó, thư viện còn hỗ trợ truy xuất siêu dữ liệu (metadata), đọc thông tin EXIF và 
+điều chỉnh hướng hiển thị của ảnh dựa trên thông tin EXIF được lưu trong tệp.
+Trong hệ thống ứng dụng Desktop xử lý ảnh, Pillow được sử dụng để hỗ trợ quá trình 
+đọc, chuẩn hóa và xử lý hình ảnh đầu vào. Các chức năng như cắt vùng ảnh, chuyển 
+ảnh sang thang xám và điều chỉnh hướng ảnh giúp chuẩn bị dữ liệu trước khi đưa vào 
+các bước xử lý hoặc nhận dạng văn bản.
+Ngoài ra, khả năng đọc siêu dữ liệu của Pillow giúp hệ thống khai thác các thông tin 
+liên quan đến hình ảnh như kích thước, định dạng và thông tin EXIF khi có sẵn. Việc 
+kết hợp Pillow với NumPy và EasyOCR tạo điều kiện xây dựng quy trình xử lý ảnh và 
+trích xuất văn bản linh hoạt, phù hợp với yêu cầu của ứng dụng.
+Nhờ cú pháp đơn giản, khả năng tích hợp tốt với Python và các chức năng xử lý hình 
+ảnh đa dạng, Pillow là một thư viện hữu ích trong quá trình phát triển các công cụ xử 
+lý ảnh trên nền tảng Desktop.
+
+TRANG 20
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 20
+2.7. Thư viện NumPy
+NumPy (Numerical Python) là một thư viện mã nguồn mở của ngôn ngữ lập trình 
+Python, được phát triển nhằm hỗ trợ các phép tính toán số học, xử lý mảng đa chiều và 
+các phép toán ma trận với hiệu suất cao. Thư viện cung cấp cấu trúc dữ liệu ndarray, 
+cho phép lưu trữ và thao tác trên các tập dữ liệu số một cách hiệu quả.
+Hình 2.9. Thư viện NumPy
+Một trong những đặc điểm nổi bật của NumPy là khả năng thực hiện các phép toán 
+trực tiếp trên toàn bộ mảng dữ liệu mà không cần sử dụng nhiều vòng lặp thủ công. 
+Bên cạnh đó, NumPy còn hỗ trợ các phép toán đại số tuyến tính, thống kê và biến đổi 
+dữ liệu, góp phần nâng cao hiệu quả xử lý trong các ứng dụng tính toán khoa học và 
+xử lý hình ảnh.
+Trong lĩnh vực xử lý ảnh, NumPy được sử dụng để biểu diễn hình ảnh kỹ thuật số dưới 
+dạng mảng nhiều chiều. Đối với ảnh xám, dữ liệu thường được biểu diễn bằng mảng 
+hai chiều, trong khi ảnh màu RGB thường được biểu diễn bằng mảng ba chiều tương 
+ứng với chiều cao, chiều rộng và các kênh màu. Thông qua cấu trúc này, chương trình 
+có thể truy cập, phân tích và thay đổi giá trị của từng điểm ảnh.
+Trong hệ thống ứng dụng Desktop xử lý ảnh, NumPy đóng vai trò hỗ trợ biểu diễn và 
+xử lý dữ liệu hình ảnh, đồng thời tạo điều kiện trao đổi dữ liệu giữa các thư viện như 
+Pillow, thư viện nhận dạng và EasyOCR. Việc sử dụng NumPy giúp hệ thống thực 
+hiện các thao tác tính toán trên pixel, chuyển đổi dữ liệu và chuẩn bị hình ảnh cho quá 
+trình nhận dạng văn bản.
+Nhờ khả năng xử lý mảng hiệu quả, tính linh hoạt và khả năng tích hợp với nhiều thư 
+viện Python, NumPy là một thành phần quan trọng trong quá trình xây dựng và phát 
+triển các ứng dụng xử lý ảnh và thị giác máy tính.
+2.8. CustomTkinter
+Tkinter là thư viện giao diện đồ họa tiêu chuẩn của ngôn ngữ lập trình Python, được sử 
+dụng để xây dựng các ứng dụng Desktop có khả năng tương tác trực tiếp với người 
+dùng. Thư viện cung cấp các thành phần giao diện cơ bản như cửa sổ, nút bấm, nhãn, ô 
+nhập liệu, bảng dữ liệu, menu và hộp thoại.
+
+TRANG 21
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 21
+Hình 2.10. Thư viện CustomTkinter
+CustomTkinter là thư viện giao diện được phát triển dựa trên Tkinter, cung cấp các 
+thành phần giao diện có thiết kế hiện đại, hỗ trợ tùy chỉnh màu sắc, kiểu dáng và chế 
+độ hiển thị sáng hoặc tối. Việc sử dụng CustomTkinter giúp cải thiện tính trực quan và 
+khả năng tương tác của ứng dụng.
+Trong hệ thống ứng dụng Desktop xử lý ảnh, CustomTkinter và Tkinter được sử dụng 
+để xây dựng tầng giao diện người dùng (Presentation Layer). Các thành phần giao diện 
+cho phép người dùng lựa chọn hình ảnh hoặc thư mục đầu vào, thiết lập các tùy chọn 
+xử lý, khởi chạy quá trình nhận dạng và theo dõi trạng thái thực hiện.
+Trong mã nguồn thực tế, bảng kết quả sử dụng các hàng gồm nhãn và ô nhập 
+CustomTkinter, kết hợp AdaptiveTable để điều chỉnh bố cục. Các cửa sổ lịch sử dùng 
+bảng danh sách; hộp thoại chọn tệp và thông báo hỗ trợ tương tác với hệ điều hành. 
+Nhờ vậy, người dùng có thể sửa dữ liệu ngay tại từng ảnh [2].
+Việc kết hợp CustomTkinter và Tkinter giúp hệ thống xây dựng giao diện Desktop 
+trực quan, dễ sử dụng và thuận tiện trong việc tích hợp với các thư viện xử lý ảnh như 
+Pillow, NumPy và EasyOCR. Đồng thời, cách tổ chức này tạo điều kiện phân tách rõ 
+ràng giữa tầng giao diện và các thành phần xử lý nghiệp vụ, góp phần nâng cao khả 
+năng bảo trì và mở rộng ứng dụng.
+2.9. SQLite
+Hình 2.11. SQLite
+SQLite là hệ quản trị cơ sở dữ liệu nhúng được sử dụng trong ChainageTag qua 
+môđun sqlite3. Chương trình lưu dữ liệu nghiệp vụ trong một tệp cục bộ, không cần 
+triển khai máy chủ cơ sở dữ liệu riêng. Quyền truy cập trong phạm vi ứng dụng phụ 
+thuộc tài khoản hệ điều hành và quyền đối với tệp [7], [8].
+Việc lựa chọn SQLite phù hợp với phạm vi một người sử dụng trên máy cá nhân. Ảnh 
+nguồn và ảnh xuất nằm ngoài cơ sở dữ liệu; SQLite lưu đường dẫn, thông tin trích 
+xuất, thiết lập và lịch sử. Cách tổ chức này giúp mở lại một đợt mà không cần nhận 
+dạng lại toàn bộ ảnh.
+
+TRANG 22
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 22
+Các thay đổi có liên quan được đặt trong giao dịch để có thể hoàn tất hoặc hoàn tác 
+cùng nhau. Thao tác sao chép tệp ảnh nằm ngoài giao dịch SQLite, vì vậy lịch sử xuất 
+cần trạng thái riêng để phản ánh tình huống gián đoạn.
+Khóa chính, khóa ngoại và ràng buộc duy nhất hỗ trợ bảo đảm tính nhất quán. Ứng 
+dụng bật kiểm tra khóa ngoại trên mỗi kết nối bằng PRAGMA foreign_keys = ON [7].
+Các bảng projects, surveys, images, events, exports và export_items biểu diễn dự án, 
+đợt, ảnh và lịch sử. Thiết kế chi tiết được trình bày trong Chương 3 và Chương 4.
+Lựa chọn cơ sở dữ liệu cần xét cách truy cập thực tế và khả năng sao lưu, không chỉ 
+dung lượng tối đa mà phần mềm có thể hỗ trợ.
+Tích hợp trong chương trình
+Môđun sqlite3 cung cấp kết nối, truy vấn tham số hóa và quản lý giao dịch.
+Các chỉ mục được tạo để hỗ trợ truy xuất lịch sử theo ảnh và theo đợt. Hiệu năng trên 
+tập dữ liệu lớn vẫn cần được đo trong thử nghiệm mở rộng.
+Các trường JSON giữ dữ liệu linh hoạt và bản chụp tại thời điểm xử lý.
+Khi sao lưu cần sao chép tệp cơ sở dữ liệu cùng các thư mục ảnh liên quan.
+Việc thay đổi vị trí ảnh có thể làm đường dẫn đã lưu mất hiệu lực; ứng dụng kiểm tra 
+sự tồn tại của tệp khi lập báo cáo.
+Trong phạm vi đồ án, môi trường triển khai và kiểm tra là Windows. Khả năng sử 
+dụng trên hệ điều hành khác cần được kiểm chứng riêng.
+2.10. openpyxl
+Hình 2.12. Thư viện openpyxl
+openpyxl là thư viện Python hỗ trợ đọc và ghi tệp bảng tính Office Open XML [10]. 
+Trong ChainageTag, thư viện được dùng để tạo báo cáo .xlsx từ dữ liệu SQLite và tình 
+trạng tệp ảnh tại thời điểm xuất.
+Đọc và ghi file Excel: Cho phép mở file có sẵn, sửa đổi dữ liệu hoặc tạo một file Excel 
+hoàn toàn mới từ đầu.
+Định dạng và tùy biến giao diện: Hỗ trợ thay đổi font chữ, màu sắc ô, kẻ khung 
+(border), căn chỉnh, và trộn ô.
+Tạo biểu đồ (Chart): Cho phép chèn các loại biểu đồ trực quan hóa dữ liệu từ bảng 
+tính.
+Quản lý siêu dữ liệu (Metadata): Đọc và chỉnh sửa thông tin thuộc tính của tài liệu như 
+tác giả, tiêu đề, ngày tạo.
+
+TRANG 23
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 23
+Việc tạo tệp Excel bằng openpyxl không yêu cầu khởi chạy Microsoft Excel.
+Chương trình ghi trực tiếp các bảng dữ liệu và định dạng bằng openpyxl; pandas được 
+sử dụng trong notebook nghiên cứu, không phải thành phần bắt buộc của quy trình 
+xuất báo cáo hiện tại.
+2.11. Cơ sở trích xuất thông tin và đánh giá kết quả
+OCR chuyển vùng chữ trong ảnh thành văn bản, nhưng văn bản chưa phải dữ liệu 
+nghiệp vụ hoàn chỉnh. ChainageTag cần nhận biết lý trình, ngày và mã làn, chuẩn hóa 
+cách biểu diễn rồi kiểm tra tính nhất quán. Lỗi ở một ký tự của lý trình có thể chuyển 
+ảnh sang vị trí khác trong báo cáo, vì vậy chất lượng bước trích xuất quan trọng không 
+kém chất lượng nhận dạng chữ.
+Lý trình dạng kmK+M được quy đổi về số mét bằng L = 1000 × K + M. Ví dụ 
+km45+500 được quy đổi thành 45.500 m. Khóa đối chiếu dùng cặp (L, mã làn chuẩn 
+hóa); ngày chụp là thông tin mô tả và không nằm trong khóa để có thể so sánh cùng vị 
+trí giữa các đợt khác ngày.
+Vùng quan tâm là phần ảnh có khả năng chứa chữ cần đọc. Cắt vùng phù hợp giúp 
+giảm lượng nền không liên quan, nhưng cắt sai có thể bỏ mất ký tự. Các biến đổi độ 
+sáng, tương phản hoặc kích thước chỉ hỗ trợ việc đọc; kết quả sau biến đổi vẫn phải 
+được kiểm tra về định dạng và sự đồng thuận của các ứng viên.
+Cần phân biệt độ tin cậy do bộ nhận dạng trả về với tỷ lệ đúng đo trên dữ liệu có nhãn. 
+Điểm tin cậy cao không tự bảo đảm đúng lý trình. Khi có nhiều kết quả hợp lệ nhưng 
+khác nhau, hướng xử lý thận trọng là để người sử dụng kiểm tra ảnh thay vì lựa chọn 
+theo thứ tự xuất hiện.
+Trong đề tài, kết quả nhận dạng được đánh giá riêng cho từng trường thông tin. Tỷ 
+lệ đúng lý trình được tính bằng số ảnh có lý trình trùng với nhãn chuẩn chia cho tổng 
+số ảnh được chấm lý trình. Cách tính này bao gồm cả những ảnh chưa đọc được, nhờ 
+đó thể hiện được khả năng xử lý trên toàn bộ tập kiểm tra thay vì chỉ trên các ảnh đã 
+có kết quả.
+Ngoài tỷ lệ đúng, cần tách hai trường hợp là trả về một lý trình sai và không trả 
+được lý trình. Hai trường hợp đều chưa đạt yêu cầu tự động hóa, nhưng ảnh có kết quả 
+sai dễ bị đưa vào hồ sơ mà người dùng không nhận ra. Ngược lại, ảnh để trống lý trình 
+buộc phải được kiểm tra trước khi tạo tên tự động. Vì vậy, số kết quả sai được chấp 
+nhận và số ảnh cần kiểm tra được trình bày riêng trong phần thực nghiệm.
+Đối với bộ ảnh có đủ nhãn lý trình, ngày và làn, báo cáo còn sử dụng tỷ lệ đúng 
+đồng thời cả ba trường. Một ảnh chỉ được tính đúng ở chỉ tiêu này khi cả ba giá trị đều 
+trùng nhãn chuẩn. Tỷ lệ đúng lý trình cao chưa có nghĩa toàn bộ tên ảnh đã đúng, vì 
+ngày hoặc làn vẫn có thể bị nhận dạng sai.
+
+TRANG 24
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 24
+Thời gian trung bình được tính bằng tổng thời gian quét chia cho số ảnh của bộ 
+kiểm tra. Thời gian nạp mô hình được ghi riêng để tránh nhầm chi phí khởi tạo với 
+thời gian xử lý từng ảnh. Các chỉ tiêu trên được dùng thống nhất khi trình bày kết quả 
+ở Chương 5; việc so sánh chỉ có ý nghĩa khi biết rõ bộ dữ liệu và phiên bản chương 
+trình đã được đo.
+2.12. Kết luận lựa chọn công nghệ
+Python được chọn làm ngôn ngữ chung để kết nối các thành phần. EasyOCR đảm 
+nhiệm nhận dạng, Pillow và NumPy hỗ trợ thao tác ảnh, CustomTkinter/Tkinter đảm 
+nhiệm tương tác, SQLite lưu thông tin và lịch sử, còn openpyxl tạo báo cáo. Các thành 
+phần phối hợp trong kiến trúc desktop cục bộ phù hợp với phạm vi đề tài [2], [4]–[10].
+Lựa chọn này tận dụng mô hình đã huấn luyện và các thư viện sẵn có, giúp tập trung 
+vào xử lý nghiệp vụ ảnh hiện trường. Đổi lại, chất lượng kết quả phụ thuộc dữ liệu đầu 
+vào và cấu hình, môi trường cần chuẩn bị mô hình trước khi sử dụng ngoại tuyến, còn 
+người dùng vẫn phải kiểm tra các trường hợp không rõ. Các giới hạn đó được đưa vào 
+phân tích yêu cầu và thiết kế kiểm soát ở các chương tiếp theo.
+
+TRANG 25
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 25
+CHƯƠNG 3. PHÂN TÍCH HỆ THỐNG
+3.1. Khảo sát nghiệp vụ và yêu cầu hệ thống
+Phần khảo sát được xây dựng từ bộ ảnh, quy trình mô tả trong hồ sơ đề tài và mã 
+nguồn ứng dụng. Báo cáo chưa có biên bản phỏng vấn hoặc số liệu khảo sát tại một 
+đơn vị thi công cụ thể; vì vậy các vai trò dưới đây mô tả trách nhiệm nghiệp vụ cần hỗ 
+trợ, không khẳng định cơ cấu tổ chức của một doanh nghiệp đã được khảo sát.
+3.1.1. Nhiệm vụ cơ bản
+Nhiệm vụ cơ bản của hệ thống nghiệp vụ là tiếp nhận ảnh khảo sát, tổ chức ảnh theo 
+công việc và thời điểm khảo sát, xác định thông tin vị trí, tạo bộ ảnh thuận tiện cho tra 
+cứu và tổng hợp kết quả. Các ảnh được gắn với dự án và đợt khảo sát để phân biệt 
+những lần thu thập dữ liệu khác nhau trên cùng công trình.
+Đối với từng ảnh, cần biết tệp nguồn nằm ở đâu, thông tin lý trình/ngày/làn hiện hành 
+là gì và tên dự kiến dùng khi xuất. Đối với quá trình xử lý, cần biết những lần thông tin 
+thay đổi và kết quả xuất ảnh. Đối với báo cáo, cần tổng hợp số ảnh đã ghi nhận, số ảnh 
+còn tìm thấy tệp và các vị trí chênh lệch số lượng khi có đợt tham chiếu.
+Nguồn khảo sát đầu tiên là ảnh hiện trường và bảng nhãn đi kèm. Qua nguồn này 
+có thể xác định những thông tin cần đọc, cách lý trình và mã làn xuất hiện trên ảnh, 
+cũng như các trường hợp chữ mờ hoặc nằm trên nền khó nhận dạng. Tuy nhiên, đặc 
+điểm của tập ảnh hiện có chỉ đại diện cho dữ liệu của đề tài, chưa thể coi là đặc điểm 
+chung của mọi ảnh công trường.
+Hướng dẫn sử dụng và hồ sơ thử nghiệm OCR được dùng để tìm hiểu quy trình đã 
+xây dựng. Sau đó, các mô tả được đối chiếu với mã nguồn để xác định thao tác nào đã 
+có trên giao diện, thông tin nào được lưu và trường hợp nào mới chỉ là hướng phát 
+triển. Chẳng hạn, chương trình đã quản lý dự án và đợt nhưng chưa có chức năng đăng 
+nhập hoặc chia sẻ dữ liệu giữa nhiều máy.
+Lược đồ SQLite cho biết mối liên hệ giữa ảnh, đợt khảo sát và lịch sử xuất. Các kết 
+quả kiểm thử với dữ liệu minh họa giúp kiểm tra việc mở lại dữ liệu, sửa thông tin và 
+xuất ảnh. Những nguồn này cung cấp căn cứ kỹ thuật cho phần phân tích; báo cáo 
+không sử dụng chúng để thay thế một cuộc phỏng vấn hay nghiệm thu tại đơn vị thi 
+công.
+3.1.2. Cơ cấu tổ chức
+Do tài liệu đầu vào chưa có sơ đồ tổ chức của một đơn vị triển khai cụ thể, đề tài mô tả 
+các vai trò theo công việc thay vì gán tên phòng ban hoặc nhân sự thực tế. Các vai trò 
+có thể do cùng một người đảm nhiệm. Trong phạm vi phần mềm, chúng được quy về 
+một tác nhân ngoài là Người sử dụng, vì phiên bản hiện tại không quản lý đăng nhập 
+và phân quyền.
+
+TRANG 26
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 26
+Người thu thập ảnh thực hiện việc chụp và tập hợp ảnh theo từng đợt khảo sát. Khi 
+chuyển dữ liệu cho người xử lý, cần giữ được thông tin về dự án và đợt chụp để tránh 
+đưa nhầm ảnh vào một lần khảo sát khác. Sản phẩm ở bước này là thư mục ảnh nguồn, 
+chưa phải bộ ảnh đã được chuẩn hóa tên.
+Người xử lý ảnh tiếp nhận thư mục, chọn đợt làm việc, chạy nhận dạng rồi kiểm tra 
+các trường lý trình, ngày và làn. Đây là người trực tiếp sửa thông tin và quyết định tên 
+dùng khi xuất. Việc có OCR hỗ trợ giúp giảm số lần nhập liệu, nhưng trách nhiệm đối 
+chiếu thông tin với ảnh gốc vẫn thuộc người xử lý.
+Người tổng hợp sử dụng kết quả đã lưu để xem lịch sử và lập báo cáo. Khi đối 
+chiếu hai đợt, người này cần phân biệt vị trí thiếu số lượng ảnh với trường hợp đã có 
+bản ghi nhưng mất tệp. Trong phạm vi đồ án, ba trách nhiệm có thể do cùng một người 
+thực hiện; chương trình vì thế sử dụng một tác nhân Người sử dụng, không xây dựng 
+các vai trò đăng nhập riêng.
+Việc mô hình hóa vai trò giúp xác định trách nhiệm nghiệp vụ, nhưng không đồng 
+nghĩa chương trình đã có ba loại tài khoản. Các bước chụp ảnh và chuyển giao ngoài 
+hiện trường nằm ngoài phạm vi tự động hóa của ứng dụng; ChainageTag bắt đầu xử lý 
+khi ảnh đã có trong thư mục trên máy.
+3.1.3. Quy trình xử lý
+3.1.3.1. Quy trình nghiệp vụ trước khi có công cụ hỗ trợ
+Quy trình thủ công được sử dụng làm mô hình đối chiếu: người xử lý nhận thư mục 
+ảnh, xem từng ảnh để đọc thông tin, nhập hoặc sửa tên tệp, phân loại kết quả và tổng 
+hợp bằng bảng tính. Khi cần đối chiếu các đợt, người tổng hợp phải quy các ảnh về 
+cùng vị trí và đếm số lượng. Đây là mô tả quy trình nghiệp vụ của bài toán; báo cáo 
+chưa có số đo thời gian lao động hoặc biên bản phỏng vấn để định lượng hiệu quả của 
+cách làm thủ công.
+Ở bước tiếp nhận thủ công, người xử lý thường sắp xếp ảnh vào các thư mục tương 
+ứng với công việc hoặc đợt khảo sát. Nếu ảnh bị đưa nhầm thư mục, các bước đọc và 
+đổi tên phía sau vẫn có thể được thực hiện nhưng kết quả đã thuộc sai phạm vi. Do đó, 
+xác định đúng dự án và đợt là yêu cầu đầu tiên, trước cả việc nhận dạng chữ.
+Tiếp theo, người xử lý mở từng ảnh để đọc lý trình, ngày và làn rồi nhập các thông 
+tin vào tên tệp. Công việc này lặp lại với từng ảnh và dễ nhầm ở những chữ số gần 
+giống nhau. Ngoài lỗi đọc, việc dùng nhiều cách viết cho cùng một làn cũng gây khó 
+khăn khi tìm kiếm hoặc tổng hợp theo tên ảnh.
+Khi sao chép sang thư mục kết quả, một vấn đề khác là nhiều ảnh có cùng lý trình, 
+ngày và làn. Nếu chỉ ghép ba trường này thành tên, chương trình hoặc người dùng phải 
+giải quyết tình huống trùng tên. Việc lưu bản sao cần giữ được liên hệ với ảnh nguồn 
+và không ghi đè lên ảnh đã có.
+
+TRANG 27
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 27
+Ở bước thống kê, số tệp trong thư mục kết quả có thể lớn hơn số ảnh khảo sát vì 
+một ảnh được xuất nhiều lần. Người tổng hợp cũng có thể gặp một danh sách vẫn ghi 
+nhận đủ ảnh trong khi một số tệp đã bị di chuyển. Hai vấn đề này là lý do cần quản lý 
+thông tin ảnh và lịch sử xuất riêng, thay vì chỉ dựa vào thư mục kết quả.
+3.1.3.2. Quy trình đề xuất với ChainageTag
+Người sử dụng tạo hoặc mở dự án và đợt khảo sát, chọn thư mục ảnh rồi yêu cầu quét. 
+Hệ thống lọc các đường dẫn đã ghi nhận trong đợt, nhận dạng các ảnh mới và đưa kết 
+quả lên bảng. Người sử dụng kiểm tra lý trình, ngày, làn, lựa chọn thành phần và thứ 
+tự tên; có thể sửa trực tiếp tên dự kiến. Dữ liệu được lưu để có thể tiếp tục ở lần làm 
+việc sau.
+Khi xuất ảnh, hệ thống yêu cầu thư mục đích và xác nhận, ghi nhận lần xuất trước khi 
+sao chép, rồi cập nhật kết quả từng ảnh. Sau đó người sử dụng có thể xem lịch sử hoặc 
+xuất báo cáo. Đối chiếu là lựa chọn bổ sung: khi chọn đợt tham chiếu trong cùng dự 
+án, báo cáo có thêm các trang phản ánh chênh lệch số lượng theo lý trình và mã làn.
+Quy trình đề xuất bắt đầu bằng thông tin dự án, đợt và thư mục nguồn. Từ đó, ứng 
+dụng xác định phạm vi làm việc và danh sách ảnh chưa được ghi nhận trong đợt. 
+Người dùng không cần quét lại các ảnh đã lưu mỗi lần mở chương trình; những chỉnh 
+sửa trước đó được nạp lại cùng với thiết lập của đợt.
+Sau bước nhận dạng, dữ liệu gồm các trường đã đọc được, thông tin cần kiểm tra 
+và tên dự kiến. Tên dự kiến chỉ là dữ liệu trên bảng, chưa tác động đến ảnh nguồn. 
+Người sử dụng có thể mở ảnh để đối chiếu và sửa từng trường trước khi xuất. Việc 
+tách bước nhận dạng khỏi bước xuất giúp người dùng có thời điểm kiểm tra rõ ràng.
+Khi thông tin được lưu, ứng dụng cập nhật cơ sở dữ liệu và ghi lại thay đổi cần 
+thiết. Khi xuất, ứng dụng tạo bản sao trong thư mục đích và ghi kết quả của từng ảnh. 
+Cuối cùng, dữ liệu đã lưu được dùng để lập báo cáo cho một đợt hoặc đối chiếu với 
+đợt khác cùng dự án. Như vậy, ảnh nguồn, thông tin nhận dạng và bản sao kết quả có 
+vai trò khác nhau trong cùng quy trình.
+3.1.4. Phê phán hiện trạng của hệ thống
+Thao tác đọc và đặt tên thủ công có tính lặp lại cao, phụ thuộc vào khả năng quan sát 
+và sự nhất quán của người thực hiện. Tên tệp đơn thuần không đủ để biểu diễn toàn bộ 
+lịch sử xử lý. Ngoài ra, việc lưu các đợt trong nhiều thư mục khiến thông tin bị phân 
+tán, khó kiểm tra mối liên hệ giữa dữ liệu đã ghi nhận và tệp ảnh còn tồn tại.
+Ứng dụng OCR giúp giảm nhập liệu nhưng cũng tạo ra rủi ro nếu kết quả nhận dạng 
+được sử dụng ngay mà không kiểm tra. Một chữ số lý trình sai có thể đưa ảnh sang vị 
+trí đối chiếu khác. Vì vậy, tiêu chí thiết kế cần ưu tiên khả năng giữ nguyên thông tin 
+
+TRANG 28
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 28
+nguồn, phát hiện kết quả không chắc chắn và cho phép hiệu chỉnh, thay vì chỉ tăng tỷ 
+lệ có kết quả.
+Trong phiên bản hiện tại, các hạn chế còn tồn tại gồm phụ thuộc vào đường dẫn tệp, 
+chưa xác định ảnh trùng nội dung, chưa đánh giá góc chụp và chưa có phân quyền. 
+Những điểm này được xác định là giới hạn phạm vi hoặc hướng phát triển; không 
+được mô tả như các chức năng đã hoàn thành.
+3.1.5. Yêu cầu đối với hệ thống mới
+3.1.5.1. Yêu cầu chức năng
+Trước hết, hệ thống phải cho phép tạo dự án, tạo đợt và mở lại đợt đã làm việc. Khi 
+mở lại, người dùng cần thấy thông tin ảnh và các thiết lập trước đó, thay vì bắt đầu 
+một phiên quét mới. Đây là yêu cầu để xử lý công việc qua nhiều lần sử dụng và tránh 
+mất các giá trị đã hiệu chỉnh.
+Đối với ảnh đầu vào, ứng dụng cần nhận dạng lý trình, ngày và làn, đồng thời cho 
+phép sửa những trường này. Chức năng quét bổ sung chỉ tiếp nhận đường dẫn mới 
+trong cùng đợt. Kết quả OCR không được dùng để tự động ghi đè lên các chỉnh sửa 
+trước đó chỉ vì người dùng chọn lại cùng thư mục nguồn.
+Đối với đầu ra, hệ thống cần tạo bản sao mang tên mới, xử lý tên trùng và ghi nhận 
+kết quả riêng cho từng ảnh. Người dùng phải biết một ảnh đã xuất thành công, thất bại 
+hay chưa được xác nhận sau khi tác vụ bị gián đoạn. Tên và đường dẫn thực tế cần 
+được lưu vì chúng có thể khác với tên yêu cầu ban đầu.
+Các chức năng tra cứu và báo cáo sử dụng dữ liệu theo đợt. Lịch sử cần phản ánh 
+thông tin tại thời điểm xử lý hoặc xuất, còn báo cáo cần tách số ảnh đã ghi nhận khỏi 
+số ảnh còn tìm thấy tệp. Khi có đợt tham chiếu, hệ thống đối chiếu theo vị trí và mã 
+làn để hỗ trợ xác định những nơi cần bổ sung hoặc kiểm tra lại dữ liệu.
+3.1.5.2. Yêu cầu phi chức năng và dữ liệu
+Về tính toàn vẹn, mỗi đợt thuộc một dự án, mỗi ảnh thuộc một đợt và các bản ghi lịch 
+sử phải gắn với đối tượng tồn tại. Việc xuất tạo bản sao, không đổi tên hoặc xóa ảnh 
+gốc. Khi sao chép bị gián đoạn, hệ thống cần lưu được dấu vết chưa hoàn tất để người 
+sử dụng kiểm tra.
+Về khả năng sử dụng, giao diện sử dụng tiếng Việt, hiển thị trạng thái nhận dạng, tiến 
+độ và phản hồi khi thiếu dữ liệu. Tác vụ OCR chạy ở luồng làm việc để giao diện có 
+thể tiếp tục cập nhật. Về bảo trì, các thành phần xử lý ảnh, lưu trữ và báo cáo được 
+tách thành môđun. Về vận hành, dữ liệu có thể sao lưu bằng cách sao chép cơ sở dữ 
+liệu và các thư mục ảnh khi ứng dụng đã đóng.
+Hệ thống được phân tích theo hướng chức năng, từ mô tả bài toán và quy tắc nghiệp 
+vụ đến BFD, các DFD và mô hình dữ liệu. Các mã chức năng 1–5 và 1.1–5.4 là mã 
+
+TRANG 29
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 29
+nghiệp vụ trên sơ đồ; chúng không thay đổi theo số chương của báo cáo. Các mô hình 
+được đối chiếu với mã nguồn hiện hành [2].
+3.2. Phân tích hệ thống về chức năng
+3.2.1. Bài toán và phương pháp tiếp cận
+ChainageTag có thể được xem là một hệ thống thông tin quy mô nhỏ hỗ trợ quản lý 
+ảnh hiện trường: người sử dụng cung cấp dữ liệu, chương trình thực hiện các quy trình 
+xử lý, dữ liệu được lưu trữ và kết quả được cung cấp dưới dạng ảnh đã đặt tên, lịch sử 
+và báo cáo. Việc bổ sung cơ sở dữ liệu làm rõ khả năng lưu trữ lâu dài; các chức năng 
+phối hợp qua dữ liệu nghiệp vụ được quản lý thống nhất.
+Phân tích theo hướng chức năng vẫn phù hợp. Hệ thống được phân rã từ chức năng 
+tổng quát thành các chức năng con, sau đó mô tả dữ liệu đi vào, đi ra và các kho dữ 
+liệu mà từng chức năng sử dụng. Mô hình dữ liệu được xây dựng để phục vụ các chức 
+năng đó. 
+Bài toán đặt ra là giảm thao tác đặt tên ảnh thủ công, tổ chức ảnh theo dự án và đợt 
+khảo sát, lưu dấu vết xử lý và hỗ trợ kiểm tra số lượng ảnh giữa các đợt. Đối chiếu 
+theo lý trình và mã làn chỉ phát hiện chênh lệch số lượng hoặc file không còn tìm thấy; 
+chưa đánh giá đủ góc chụp, chất lượng hay nội dung ảnh.
+Đối tượng sử dụng trực tiếp là người phụ trách xử lý ảnh hiện trường. Các yêu cầu 
+được thực hiện trên một ứng dụng desktop chạy cục bộ, trong đó SQLite lưu thông tin 
+nghiệp vụ còn ảnh nằm trong thư mục của máy. Cách tổ chức này phù hợp với phạm vi 
+một người làm việc trên một máy và không yêu cầu thiết lập máy chủ riêng.
+Đầu vào gồm tên dự án, tên đợt, thư mục ảnh JPG/JPEG/PNG, các giá trị hiệu 
+chỉnh và quy tắc tạo tên. Ngoài ra, người dùng cung cấp thư mục kết quả hoặc nơi lưu 
+báo cáo khi cần xuất dữ liệu. Đầu ra tương ứng gồm kết quả nhận dạng, thông tin đã 
+lưu, ảnh sao chép và báo cáo Excel.
+Phạm vi hiện tại chưa bao gồm phát hiện hai tệp có cùng nội dung ảnh, quản lý góc 
+chụp bắt buộc, đồng bộ nhiều máy hoặc phân quyền người dùng. Việc ghi rõ phạm vi 
+giúp phân biệt chức năng đã triển khai với những nhu cầu có thể phát triển sau này, 
+đồng thời giữ các mô hình phân tích sát với sản phẩm của đồ án.
+3.2.2. Yêu cầu và quy tắc nghiệp vụ
+Một dự án có thể gồm nhiều đợt khảo sát, nhưng tên đợt không được trùng trong 
+cùng dự án. Mã dự án và mã đợt là các giá trị dùng để liên kết dữ liệu; tên chủ yếu 
+phục vụ nhận biết trên giao diện. Người sử dụng phải mở một đợt trước khi tiếp nhận 
+ảnh để mọi bản ghi mới đều có phạm vi lưu trữ xác định.
+Trong một đợt, một đường dẫn nguồn chỉ được ghi nhận một lần. Khi quét bổ sung, 
+chương trình bỏ qua đường dẫn đã có để giữ kết quả và chỉnh sửa trước đó. Quy tắc 
+
+TRANG 30
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 30
+này dựa trên đường dẫn, không dựa trên nội dung ảnh; vì vậy hai tệp giống nhau 
+nhưng nằm ở hai đường dẫn khác vẫn có thể được tiếp nhận riêng.
+Ngày chụp ưu tiên lấy từ EXIF khi có. Người dùng được sửa lý trình, ngày, làn và 
+tên dự kiến sau nhận dạng. Khi tạo tên tự động, lý trình là thành phần bắt buộc, còn 
+ngày và làn có thể bật hoặc tắt. Ba thành phần có sáu thứ tự sắp xếp; việc xuất hiện tại 
+lựa chọn các dòng có tên không rỗng và chưa có bộ kiểm tra đầy đủ cho mọi tên nhập 
+thủ công.
+Ảnh được xuất bằng cách sao chép để giữ nguyên tệp nguồn. Nếu tên đích đã có, 
+chương trình thêm hậu tố _2, _3… và lưu lại đường dẫn thực tế. Một ảnh có thể xuất 
+nhiều lần, nhưng số lần xuất không được dùng thay cho số ảnh của đợt. Đây là quy tắc 
+cần giữ khi tính số liệu báo cáo.
+Thông tin ảnh được tự lưu và cũng có thể lưu bằng nút thao tác. Chỉ khi dữ liệu 
+thay đổi mới phát sinh sự kiện xử lý mới; sự kiện giữ bản chụp thông tin ở thời điểm 
+đó. Đối chiếu chỉ thực hiện giữa hai đợt khác nhau thuộc cùng dự án, dựa trên lý trình 
+và mã làn đã chuẩn hóa. Ảnh thiếu khóa được thống kê riêng, còn kết quả đối chiếu 
+được tính khi người dùng yêu cầu, không lưu thành một bảng báo cáo cố định.
+3.2.3. Biểu đồ phân cấp chức năng
+Biểu đồ phân cấp thể hiện quan hệ chức năng cha–con, không mô tả thứ tự thời gian 
+hay luồng dữ liệu. Các số 1–5 tiếp tục được sử dụng làm mã tiến trình trong DFD.
+Hình 3.1. Biểu đồ phân cấp chức năng (BFD)
+Biểu đồ phân cấp chia hệ thống thành năm nhóm theo kết quả công việc. Nhóm 
+quản lý dự án và đợt xác định nơi làm việc; nhóm nhận dạng và cập nhật tạo ra thông 
+
+TRANG 31
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 31
+tin ảnh đã kiểm tra; nhóm xuất ảnh tạo bản sao để sử dụng bên ngoài chương trình. Hai 
+nhóm còn lại phục vụ xem lại lịch sử và tổng hợp dữ liệu thành báo cáo.
+Cách chia này đi theo quy trình sử dụng thực tế của ứng dụng. Ví dụ, thao tác nhận 
+dạng và sửa lý trình cùng thuộc nhóm cập nhật thông tin ảnh, trong khi sao chép tệp 
+được đưa sang nhóm xuất ảnh. Nhờ đó có thể sửa dữ liệu mà chưa xuất, hoặc xuất lại 
+dữ liệu đã có mà không phải chạy OCR lại.
+Các số 1–5 và 1.1–5.4 trên biểu đồ là mã chức năng. Chúng được giữ thống nhất 
+giữa biểu đồ phân cấp và các DFD, không phụ thuộc số chương của báo cáo. Phần tiếp 
+theo sử dụng các mã này để mô tả cụ thể đầu vào, cách xử lý và dữ liệu đầu ra của 
+từng chức năng.
+Các kho dữ liệu trên biểu đồ được ghi bằng tên đầy đủ: Dự án, Đợt khảo sát, Thông 
+tin ảnh, Lịch sử xử lý, Lịch sử xuất ảnh và Tệp ảnh trên máy. Phần diễn giải sử dụng 
+thống nhất các tên này để thuận tiện đối chiếu với hình. Năm kho đầu lưu thông tin 
+nghiệp vụ trong SQLite; kho Tệp ảnh trên máy chứa các tệp ảnh nguồn và bản sao.
+Kho Dự án chứa mã, tên và thời điểm tạo dự án. Kho Đợt khảo sát lưu dự án sở 
+hữu, tên đợt và thiết lập làm việc. Khi mở một đợt, chương trình cần đọc cả hai kho để 
+xác định đúng phạm vi và khôi phục cấu hình đã dùng.
+Kho Thông tin ảnh lưu đường dẫn, tên gốc, lý trình, ngày, làn, tên dự kiến và thông 
+tin OCR, tương ứng với bảng images. Kho này không chứa nội dung ảnh. Tệp ảnh 
+thực tế thuộc kho Tệp ảnh trên máy, gồm các ảnh nguồn và bản sao trên hệ thống tệp. 
+Sự phân biệt này giải thích vì sao một bản ghi ảnh có thể vẫn tồn tại dù tệp tại đường 
+dẫn đã lưu không còn.
+Kho Lịch sử xử lý tương ứng với bảng events. Mỗi sự kiện cho biết thời điểm, thao 
+tác và thông tin ảnh ở lần ghi nhận hoặc chỉnh sửa. Kho Lịch sử xuất ảnh được triển 
+khai bằng hai bảng exports và export_items để tách thông tin chung của một lần xuất 
+khỏi kết quả của từng ảnh.
+Một kho nghiệp vụ trên DFD không nhất thiết tương ứng với đúng một bảng cơ sở 
+dữ liệu. Kho Lịch sử xuất ảnh cần hai bảng, còn kho Tệp ảnh trên máy nằm ngoài 
+SQLite. Khi triển khai cần xác định rõ nơi lưu thông tin nghiệp vụ và nơi lưu tệp ảnh 
+thực tế; tên kho trên sơ đồ thể hiện vai trò của dữ liệu trong hệ thống.
+Ví dụ: kho Thông tin ảnh lưu đường dẫn đến một ảnh cùng lý trình và tên dự kiến; 
+kho Tệp ảnh trên máy chứa tệp ảnh thực tế tại đường dẫn đó. Khi ảnh bị di chuyển, 
+bản ghi trong kho Thông tin ảnh có thể vẫn tồn tại nhưng chức năng kiểm tra tệp sẽ 
+không tìm thấy ảnh ở đường dẫn cũ.
+Chức năng lá là chức năng ở mức thấp nhất của cây phân cấp và không được phân rã 
+tiếp trong phạm vi phân tích này. Hệ thống có 18 chức năng lá thuộc 5 nhóm; mã và 
+tên dưới đây thống nhất với BFD và các tiến trình DFD mức 2. Mỗi chức năng được 
+
+TRANG 32
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 32
+mô tả theo mục đích, đầu vào, xử lý và đầu ra. Một chức năng lá có thể được thực hiện 
+tự động trong chương trình, không nhất thiết tương ứng với một nút riêng trên giao 
+diện.
+3.2.3.1. Mô tả chức năng lá — Quản lý dự án và đợt khảo sát
+Chức năng 1.1. Tạo dự án
+Mục đích: Tạo hồ sơ dự án để tổ chức các đợt khảo sát thuộc cùng một công việc hoặc 
+công trình.
+Đầu vào: Tên dự án do người sử dụng nhập.
+Xử lý: Loại bỏ khoảng trắng ở hai đầu tên, kiểm tra tên không rỗng và lưu dự án cùng 
+mã định danh, thời điểm tạo. Các dự án có thể trùng tên nhưng được phân biệt bằng 
+mã.
+Đầu ra: Bản ghi dự án mới trong kho Dự án và danh mục dự án được cập nhật; 
+thông báo lỗi nếu tên không hợp lệ hoặc không lưu được dữ liệu.
+Chức năng 1.2. Tạo đợt khảo sát
+Mục đích: Tạo một đợt khảo sát để tập hợp ảnh và lịch sử xử lý theo từng lần khảo sát 
+của dự án.
+Đầu vào: Dự án đã chọn và tên đợt khảo sát mới.
+Xử lý: Kiểm tra tên đợt không rỗng và không trùng tên đợt khác trong cùng dự án; lưu 
+mã đợt, mã dự án, tên, thời điểm tạo và thiết lập ban đầu.
+Đầu ra: Bản ghi đợt khảo sát mới trong kho Đợt khảo sát và danh mục đợt được 
+cập nhật; thông báo nếu tên trống, trùng hoặc xảy ra lỗi lưu trữ.
+Chức năng 1.3. Mở dự án và đợt khảo sát
+Mục đích: Thiết lập phạm vi làm việc và khôi phục dữ liệu để người sử dụng tiếp tục 
+xử lý một đợt đã có.
+Đầu vào: Dự án và đợt khảo sát do người sử dụng lựa chọn.
+Xử lý: Lưu thông tin đang làm việc trước khi chuyển đợt; đọc thông tin dự án, đợt, 
+danh sách ảnh và thiết lập đã lưu. Nạp lại thư mục nguồn, thư mục kết quả, tùy chọn 
+đặt tên và các thông tin ảnh đã hiệu chỉnh.
+Đầu ra: Đợt khảo sát đang mở, bảng ảnh và thiết lập làm việc tương ứng; việc mở lại 
+đợt không tự quét OCR lại các ảnh đã lưu.
+3.2.3.2. Mô tả chức năng lá — Nhận dạng và cập nhật thông tin ảnh
+Chức năng 2.1. Tiếp nhận ảnh mới
+Mục đích: Xác định tập ảnh mới cần đưa vào quy trình nhận dạng của đợt khảo sát 
+đang mở.
+Đầu vào: Thư mục ảnh nguồn, yêu cầu quét và các đường dẫn ảnh đã ghi nhận trong 
+đợt.
+
+TRANG 33
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 33
+Xử lý: Kiểm tra đã mở đợt và chọn thư mục; liệt kê ảnh JPG, JPEG, PNG rồi loại các 
+đường dẫn đã có trong đợt. Thông báo khi thư mục không truy cập được hoặc không 
+có ảnh mới. Việc nhận biết ảnh đã có dựa trên đường dẫn, không so sánh nội dung ảnh.
+Đầu ra: Danh sách ảnh mới chuyển sang chức năng 2.2 và thông báo tiếp nhận ảnh.
+Chức năng 2.2. Nhận dạng và trích xuất
+Mục đích: Tự động nhận dạng thông tin trên ảnh để giảm việc nhập liệu thủ công.
+Đầu vào: Ảnh mới, thông tin EXIF nếu có và quy tắc nhận dạng, viết tắt làn.
+Xử lý: Thực hiện OCR, phân tích văn bản để trích xuất lý trình, ngày và mã làn. Ưu 
+tiên ngày từ EXIF khi có; giữ văn bản nhận dạng và thông tin cần kiểm tra để hỗ trợ 
+người sử dụng rà soát. Thông tin không nhận dạng được được chuyển tiếp để hiệu 
+chỉnh.
+Đầu ra: Kết quả OCR, lý trình, ngày, mã làn và cảnh báo hoặc lý do cần kiểm tra, 
+chuyển sang chức năng 2.3.
+Chức năng 2.3. Hiệu chỉnh và tạo tên
+Mục đích: Cho phép kiểm tra, sửa thông tin nhận dạng và xác định tên ảnh dự kiến 
+trước khi xuất.
+Đầu vào: Kết quả nhận dạng, thông tin người sử dụng sửa và thiết lập đặt tên của đợt.
+Xử lý: Tiếp nhận chỉnh sửa lý trình, ngày, làn hoặc tên dự kiến. Khi tạo tên tự động, 
+chuẩn hóa lý trình và ghép các thành phần theo thứ tự đã chọn; ngày và làn có thể bật 
+hoặc tắt. Nếu để trống lý trình thì không tạo được tên tự động. Tên dự kiến chưa làm 
+thay đổi tệp ảnh nguồn.
+Đầu ra: Bảng thông tin ảnh đã hiệu chỉnh, tên dự kiến để người sử dụng kiểm tra và 
+dữ liệu chuyển sang chức năng 2.4.
+Chức năng 2.4. Lưu thông tin ảnh
+Mục đích: Lưu thông tin ảnh và thiết lập làm việc, đồng thời lưu dấu vết thay đổi để 
+có thể mở lại hoặc tra cứu.
+Đầu vào: Thông tin ảnh hiện hành, thiết lập của đợt và dữ liệu ảnh đã lưu để kiểm tra 
+thay đổi.
+Xử lý: Thêm ảnh mới hoặc cập nhật ảnh theo đường dẫn trong cùng đợt; chỉ ghi sự 
+kiện xử lý khi thông tin ảnh thay đổi. Lưu kết quả sau mỗi ảnh OCR; các chỉnh sửa 
+được tự lưu sau khoảng 0,7 giây ngừng nhập hoặc khi người sử dụng bấm Lưu thông 
+tin.
+Đầu ra: Thông tin ảnh trong kho Thông tin ảnh, sự kiện và bản chụp thông tin 
+trong kho Lịch sử xử lý, thiết lập trong kho Đợt khảo sát cùng kết quả lưu hoặc thông 
+báo lỗi.
+
+TRANG 34
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 34
+3.2.3.3. Mô tả chức năng lá — Xuất ảnh theo tên mới
+Chức năng 3.1. Tiếp nhận yêu cầu xuất
+Mục đích: Xác định danh sách ảnh và thư mục đích cho một yêu cầu xuất ảnh theo tên 
+mới.
+Đầu vào: Yêu cầu xuất, thông tin ảnh hiện hành, tên dự kiến, thư mục đích và xác 
+nhận của người sử dụng.
+Xử lý: Kiểm tra đã mở đợt, đã chọn thư mục đích và lưu được thông tin hiện hành; 
+chọn các dòng có tên dự kiến không rỗng. Hiển thị số ảnh, nơi lưu để người sử dụng 
+xác nhận. Chương trình chưa kiểm tra toàn diện các quy tắc nghiệp vụ đối với tên nhập 
+thủ công.
+Đầu ra: Danh sách ảnh cần xuất và thư mục đích chuyển sang chức năng 3.2; thông 
+báo nếu chưa đủ điều kiện xuất.
+Chức năng 3.2. Ghi nhận lần xuất
+Mục đích: Ghi nhận yêu cầu xuất trước khi sao chép để vẫn theo dõi được một lần 
+xuất bị gián đoạn.
+Đầu vào: Mã đợt, thư mục đích, danh sách mã ảnh và tên yêu cầu từ chức năng 3.1.
+Xử lý: Tạo bản ghi lần xuất, kiểm tra ảnh thuộc đợt đang xuất và tạo chi tiết cho từng 
+ảnh. Mỗi chi tiết giữ bản chụp thông tin ảnh, tên yêu cầu và trạng thái ban đầu Chưa 
+xác nhận. Nếu không ghi được lịch sử thì dừng trước bước sao chép.
+Đầu ra: Lần xuất và các chi tiết trong kho Lịch sử xuất ảnh; danh sách ảnh kèm mã 
+chi tiết xuất chuyển sang chức năng 3.3.
+Chức năng 3.3. Sao chép và đặt tên
+Mục đích: Tạo bản sao ảnh mang tên mới trong thư mục kết quả, giữ nguyên ảnh 
+nguồn.
+Đầu vào: Tệp ảnh nguồn, tên yêu cầu, thư mục đích và mã chi tiết xuất.
+Xử lý: Sao chép từng ảnh vào thư mục đích. Nếu tên đích đã tồn tại, thêm hậu tố _2, 
+_3… để tìm tên chưa có. Ghi nhận đường dẫn thực tế khi sao chép thành công hoặc 
+nội dung lỗi khi thất bại.
+Đầu ra: Bản sao ảnh trong kho Tệp ảnh trên máy và kết quả sao chép từng ảnh chuyển 
+sang chức năng 3.4.
+Chức năng 3.4. Cập nhật kết quả xuất
+Mục đích: Hoàn tất lịch sử xuất và cung cấp kết quả cho người sử dụng.
+Đầu vào: Mã chi tiết xuất, kết quả sao chép, đường dẫn thực tế hoặc thông tin lỗi của 
+từng ảnh.
+Xử lý: Cập nhật chi tiết xuất thành Thành công hoặc Thất bại, kèm đường dẫn hoặc lỗi 
+và thời điểm cập nhật; tổng hợp số ảnh thành công, thất bại. Nếu không ghi được kết 
+
+TRANG 35
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 35
+quả, dừng xuất để kiểm tra lịch sử; mục chưa cập nhật có thể còn trạng thái Chưa xác 
+nhận.
+Đầu ra: Lịch sử xuất được cập nhật trong kho Lịch sử xuất ảnh, thông báo tổng kết 
+và lựa chọn mở thư mục kết quả. Xuất lại không tạo thêm bản ghi ảnh trong kho 
+Thông tin ảnh.
+3.2.3.4. Mô tả chức năng lá — Tra cứu lịch sử
+Chức năng 4.1. Tiếp nhận yêu cầu tra cứu
+Mục đích: Xác định phạm vi dữ liệu lịch sử mà người sử dụng muốn xem.
+Đầu vào: Yêu cầu xem lịch sử và mã đợt khảo sát đang mở.
+Xử lý: Kiểm tra đã chọn đợt, chờ quét OCR hoàn tất và lưu thông tin hiện hành trước 
+khi tra cứu. Sử dụng đợt đang mở làm phạm vi; giao diện hiện tại chưa có bộ lọc lịch 
+sử theo khoảng ngày hoặc theo người sử dụng.
+Đầu ra: Phạm vi tra cứu hợp lệ chuyển sang chức năng 4.2 hoặc thông báo điều kiện 
+chưa đáp ứng.
+Chức năng 4.2. Đọc dữ liệu lịch sử
+Mục đích: Tập hợp dữ liệu về quá trình ghi nhận, chỉnh sửa và xuất ảnh của đợt được 
+yêu cầu.
+Đầu vào: Mã đợt trong phạm vi tra cứu, lịch sử xử lý ở kho Lịch sử xử lý và lịch sử 
+xuất ở kho Lịch sử xuất ảnh.
+Xử lý: Đọc các sự kiện gắn với ảnh của đợt và các chi tiết thuộc những lần xuất của 
+đợt. Khôi phục thông tin từ bản chụp tại thời điểm sự kiện hoặc lần xuất, bảo đảm lịch 
+sử phản ánh dữ liệu lúc thực hiện, kể cả khi thông tin ảnh hiện tại đã được sửa.
+Đầu ra: Hai tập dữ liệu lịch sử xử lý và lịch sử xuất chuyển sang chức năng 4.3.
+Chức năng 4.3. Hiển thị lịch sử
+Mục đích: Trình bày lịch sử để người sử dụng kiểm tra các thao tác và kết quả đã thực 
+hiện.
+Đầu vào: Dữ liệu lịch sử xử lý và lịch sử xuất do chức năng 4.2 cung cấp.
+Xử lý: Hiển thị hai bảng: lịch sử xử lý gồm thời gian, thao tác và thông tin ảnh; lịch sử 
+xuất gồm lần xuất, thời gian, tên yêu cầu, đường dẫn thực tế, kết quả và lỗi. Thời gian 
+trên cửa sổ lịch sử được hiển thị theo UTC; nếu chưa có dữ liệu thì bảng không có bản 
+ghi.
+Đầu ra: Cửa sổ tra cứu lịch sử của đợt đang mở, hỗ trợ xem các bản ghi bằng thanh 
+cuộn.
+3.2.3.5. Mô tả chức năng lá — Đối chiếu và lập báo cáo
+Chức năng 5.1. Xác định phạm vi báo cáo
+Mục đích: Xác định đợt cần lập báo cáo, nhu cầu đối chiếu và vị trí lưu kết quả.
+
+TRANG 36
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 36
+Đầu vào: Đợt đang mở, đợt tham chiếu tùy chọn và đường dẫn tệp Excel do người sử 
+dụng chọn.
+Xử lý: Lưu thông tin hiện hành và đọc thông tin dự án, các đợt liên quan. Nếu có đối 
+chiếu, chỉ chấp nhận hai đợt khác nhau thuộc cùng dự án. Cho phép chọn Không đối 
+chiếu để lập báo cáo riêng cho đợt hiện tại.
+Đầu ra: Phạm vi báo cáo và nơi lưu hợp lệ chuyển sang chức năng 5.2; thông báo khi 
+phạm vi không hợp lệ.
+Chức năng 5.2. Tổng hợp dữ liệu
+Mục đích: Tổng hợp dữ liệu và tình trạng tệp làm cơ sở cho thống kê, đối chiếu và lập 
+báo cáo.
+Đầu vào: Phạm vi báo cáo, thông tin ảnh trong kho Thông tin ảnh, lịch sử xử lý 
+trong kho Lịch sử xử lý, lịch sử xuất trong kho Lịch sử xuất ảnh và tình trạng tệp trong 
+kho Tệp ảnh trên máy.
+Xử lý: Đọc dữ liệu các đợt được chọn và lịch sử của đợt hiện tại. Với mỗi ảnh, kiểm 
+tra tệp nguồn hoặc ít nhất một bản xuất thành công còn tồn tại. Phân biệt số ảnh đã ghi 
+nhận với số ảnh còn tìm thấy tệp; nhiều lần xuất của một ảnh không được tính thành 
+nhiều ảnh khảo sát.
+Đầu ra: Tập ảnh, dữ liệu lịch sử, tình trạng tệp và các số liệu tổng hợp để chức năng 
+5.3 xử lý tiếp.
+Chức năng 5.3. Đối chiếu hai đợt
+Mục đích: Xác định chênh lệch số lượng ảnh giữa hai đợt theo từng vị trí khảo sát.
+Đầu vào: Dữ liệu ảnh, tình trạng tệp của đợt hiện tại và đợt tham chiếu, nếu có.
+Xử lý: Chuẩn hóa lý trình về mét và mã làn để nhóm ảnh, không dùng ngày chụp làm 
+khóa đối chiếu. Thống kê riêng ảnh thiếu hoặc sai lý trình, thiếu mã làn. So sánh số 
+ảnh tại từng nhóm để xác định vị trí mới, chưa có ảnh, ít hơn, nhiều hơn hoặc bằng số 
+lượng; phân biệt ảnh cần bổ sung với ảnh đã ghi nhận nhưng mất tệp. Nếu không chọn 
+tham chiếu thì chuyển số liệu tổng hợp sang bước lập báo cáo.
+Đầu ra: Số liệu báo cáo và kết quả đối chiếu nếu có, gồm danh sách vị trí cần bổ sung 
+hoặc tìm lại tệp. Bằng số lượng chưa khẳng định đủ góc chụp hay nội dung ảnh.
+Chức năng 5.4. Xuất báo cáo Excel
+Mục đích: Cung cấp báo cáo Excel để người sử dụng lưu trữ, kiểm tra và phục vụ 
+tổng hợp công việc.
+Đầu vào: Thông tin dự án, đợt khảo sát, số liệu tổng hợp, dữ liệu lịch sử, kết quả đối 
+chiếu tùy chọn và nơi lưu.
+Xử lý: Tạo tệp .xlsx gồm các trang Tổng quan, Chi tiết ảnh, Lịch sử xuất và Lịch sử 
+xử lý; thêm Đối chiếu và Cần bổ sung khi có đợt tham chiếu. Định dạng bảng, bộ lọc, 
+
+TRANG 37
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 37
+tiêu đề và các số liệu cần chú ý; thời gian lịch sử trong Excel được chuyển sang giờ 
+Việt Nam (UTC+7).
+Đầu ra: Tệp báo cáo Excel và thông báo đường dẫn đã lưu hoặc lỗi xuất báo cáo. Báo 
+cáo được tính từ dữ liệu tại thời điểm yêu cầu.
+3.2.4. Biểu đồ luồng dữ liệu các mức
+Quy ước trong chương: sơ đồ ngữ cảnh là sơ đồ toàn hệ thống (có tài liệu gọi là DFD 
+mức 0); DFD mức 1 phân rã thành 5 tiến trình chính; DFD mức 2 phân rã từng tiến 
+trình chính. Khi ghép vào báo cáo dùng quy ước mức khác, chỉ đổi tên mức một cách 
+thống nhất, không thay đổi nội dung luồng.
+Ký hiệu: hình chữ nhật là tác nhân ngoài; hình bo góc là tiến trình; hai đường ngang có 
+cạnh trái là kho dữ liệu; mũi tên có hướng là luồng dữ liệu. Mỗi mũi tên ghi tên dữ liệu 
+trực tiếp; luồng tổng hợp ở mức đỉnh có tên ngắn trên hình và nội dung đầy đủ trong 
+bảng kèm theo. Trong chương, mức 1 tương ứng mức đỉnh và mức 2 tương ứng mức 
+dưới đỉnh. DFD thể hiện dữ liệu, không phải lưu đồ điều kiện hay chuỗi thao tác trên 
+giao diện.
+Kho Tệp ảnh trên máy là kho tệp thuộc phạm vi tài nguyên mà ứng dụng sử dụng. 
+Ảnh nguồn đã có trên máy trước khi chạy chương trình; tiếp nhận ảnh không có nghĩa 
+là ứng dụng sao chép ảnh nguồn vào SQLite. Từ điển viết tắt làn trong 
+abbreviations.json được coi là quy tắc cấu hình của OCR, không phải thực thể nghiệp 
+vụ mới. File Excel là đầu ra giao cho người dùng, chưa phải một kho lịch sử báo cáo 
+của hệ thống.
+3.2.4.1. Sơ đồ ngữ cảnh
+Hình 3.2. DFD ngữ cảnh
+OCR, SQLite và xuất Excel đều là thành phần bên trong; không vẽ chúng thành tác 
+nhân ngoài.
+Ở mức ngữ cảnh, người sử dụng gửi cho hệ thống thông tin tạo hoặc mở dự án, đợt, 
+thư mục nguồn và yêu cầu nhận dạng. Sau khi nhận kết quả, người dùng có thể gửi lại 
+
+TRANG 38
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 38
+thông tin hiệu chỉnh và lựa chọn cách tạo tên. Những thao tác này được gộp trong 
+luồng dữ liệu vào vì sơ đồ mức ngữ cảnh chưa phân rã các bước xử lý bên trong.
+Yêu cầu xuất bổ sung thư mục đích và xác nhận của người dùng. Yêu cầu tra cứu 
+xác định đợt cần xem lịch sử; yêu cầu báo cáo xác định đợt hiện tại, đợt tham chiếu 
+nếu có và nơi lưu Excel. Các dữ liệu này cho biết hệ thống cần xử lý gì và trong phạm 
+vi nào, thay vì chỉ thể hiện một lệnh chung như “bắt đầu”.
+Theo chiều trả về, hệ thống cung cấp kết quả tạo hoặc mở đợt, bảng thông tin ảnh, 
+kết quả nhận dạng và tên dự kiến. Với các tác vụ xuất, đầu ra còn có thông báo thành 
+công hoặc lỗi, đường dẫn kết quả và tệp báo cáo. Khi điều kiện chưa hợp lệ, phản hồi 
+phải giúp người dùng biết cần bổ sung thông tin nào. Sơ đồ ngữ cảnh vì thế bao quát 
+cả kết quả thành công và phản hồi khi chưa thể thực hiện yêu cầu.
+3.2.4.2. DFD mức 1
+Các tiến trình trao đổi dữ liệu qua các kho dùng chung. Mã đợt đang chọn là một phần 
+ngữ cảnh của yêu cầu nghiệp vụ; không xem việc bấm nút hay đổi cửa sổ là một luồng 
+dữ liệu độc lập.
+Sơ đồ mức đỉnh được trình bày theo các nhóm tiến trình để giảm mật độ đường nối. 
+Các phần cùng thuộc một mức phân rã; tác nhân và kho dữ liệu có cùng tên vẫn chỉ 
+cùng một đối tượng. Phần diễn giải sau sơ đồ làm rõ nội dung dữ liệu trao đổi giữa các 
+chức năng.
+Hình 3.3. Biểu đồ luồng dữ liệu mức đỉnh – nhóm chức năng 1
+Các hình mức đỉnh là những phần của cùng một DFD; tác nhân và kho dữ liệu được 
+lặp lại để dễ đọc.
+
+TRANG 39
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 39
+Hình 3.4. Biểu đồ luồng dữ liệu mức đỉnh – nhóm chức năng 2
+Các hình mức đỉnh là những phần của cùng một DFD; tác nhân và kho dữ liệu được 
+lặp lại để dễ đọc.
+Hình 3.5. Biểu đồ luồng dữ liệu mức đỉnh – nhóm chức năng 3
+Các hình mức đỉnh là những phần của cùng một DFD; tác nhân và kho dữ liệu được 
+lặp lại để dễ đọc.
+Hình 3.6. Biểu đồ luồng dữ liệu mức đỉnh – nhóm chức năng 4
+Các hình mức đỉnh là những phần của cùng một DFD; tác nhân và kho dữ liệu được 
+lặp lại để dễ đọc.
+
+TRANG 40
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 40
+Hình 3.7. Biểu đồ luồng dữ liệu mức đỉnh – nhóm chức năng 5
+Các hình mức đỉnh là những phần của cùng một DFD; tác nhân và kho dữ liệu được 
+lặp lại để dễ đọc.
+Ở nhóm quản lý dự án và đợt, người sử dụng cung cấp tên hoặc lựa chọn đối tượng 
+cần mở. Tiến trình 1 đọc danh mục từ kho Dự án, kho Đợt khảo sát, ghi dự án hoặc đợt 
+mới khi cần, sau đó đọc kho Thông tin ảnh để lấy ảnh đã lưu của đợt. Dữ liệu trả về 
+gồm phạm vi đang mở, thiết lập và bảng ảnh; việc mở lại không tạo ra một lần OCR 
+mới.
+Ở nhóm nhận dạng và cập nhật, tiến trình 2 nhận thư mục nguồn và yêu cầu quét từ 
+người dùng. Chương trình đọc danh sách đường dẫn đã có ở kho Thông tin ảnh để lọc 
+ảnh mới, đồng thời đọc nội dung ảnh và EXIF từ kho Tệp ảnh trên máy. Kết quả nhận 
+dạng đi về giao diện để người dùng kiểm tra, không được ghi trực tiếp thành tên tệp 
+nguồn.
+Sau hiệu chỉnh, thông tin hiện hành được lưu vào kho Thông tin ảnh, sự kiện tương 
+ứng được ghi vào kho Lịch sử xử lý và thiết lập làm việc được lưu trong kho Đợt khảo 
+sát. Ba luồng ghi có nội dung khác nhau: dữ liệu ảnh mô tả trạng thái mới nhất, lịch sử 
+mô tả một thời điểm đã xảy ra, còn thiết lập mô tả cách làm việc của cả đợt. Việc tách 
+chúng giúp mở lại đợt và tra cứu lịch sử mà không nhầm lẫn.
+Tiến trình 3 nhận yêu cầu xuất và thư mục đích. Kho Thông tin ảnh cung cấp thông 
+tin ảnh cùng tên dự kiến, còn kho Tệp ảnh trên máy cung cấp tệp nguồn và các tên đã 
+có trong thư mục kết quả. Sau khi sao chép, bản sao nằm ở kho Tệp ảnh trên máy; tên 
+thực tế, trạng thái và lỗi nếu có được ghi vào kho Lịch sử xuất ảnh. Kết quả trả về 
+người dùng là tổng kết của lần xuất, trong đó có thể đồng thời tồn tại ảnh thành công 
+và ảnh thất bại.
+
+TRANG 41
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 41
+Qua ba nhóm trên có thể thấy dữ liệu không chỉ đi theo một chiều từ OCR đến ảnh 
+kết quả. Người dùng có thể quay lại sửa thông tin, lưu rồi xuất thêm một lần khác. 
+DFD thể hiện các nơi dữ liệu được đọc và ghi để hỗ trợ những thao tác đó; thứ tự thời 
+gian chi tiết của một phiên sử dụng được giải thích ở phần quy trình.
+Tiến trình 4 phục vụ tra cứu sau khi đã có dữ liệu xử lý hoặc xuất. Từ mã đợt và 
+yêu cầu của người dùng, hệ thống đọc kho Lịch sử xử lý để lấy các sự kiện xử lý và 
+kho Lịch sử xuất ảnh để lấy các lần xuất cùng kết quả từng ảnh. Đầu ra gồm hai bảng 
+lịch sử trên giao diện. Việc xem lịch sử không tạo thêm sự kiện chỉ vì người dùng mở 
+cửa sổ tra cứu.
+Tiến trình 5 cần phạm vi rộng hơn vì báo cáo kết hợp nhiều loại thông tin. Kho Dự 
+án và kho Đợt khảo sát cung cấp tên dự án, tên đợt và quan hệ giữa các đợt; kho 
+Thông tin ảnh cung cấp ảnh hiện hành; kho Lịch sử xử lý và kho Lịch sử xuất ảnh 
+cung cấp lịch sử. Ngoài cơ sở dữ liệu, tiến trình còn kiểm tra tệp ở kho Tệp ảnh trên 
+máy để phân biệt ảnh đã ghi nhận với ảnh còn tìm thấy trên máy.
+Khi có đợt tham chiếu, hệ thống kiểm tra hai đợt khác nhau và cùng dự án rồi mới 
+đối chiếu. Nếu không chọn tham chiếu, các bước tổng hợp và xuất Excel vẫn được 
+thực hiện cho đợt hiện tại. Báo cáo là kết quả tại thời điểm yêu cầu; khi thông tin ảnh 
+hoặc tình trạng tệp thay đổi, cần xuất lại để nhận số liệu mới.
+3.2.4.3. DFD mức 2 — chức năng 1: Quản lý dự án và đợt khảo sát
+Các thao tác tạo dự án, tạo đợt và mở đợt là các yêu cầu độc lập. Khi mở đợt, hệ thống 
+nạp lại cấu hình và ảnh đã lưu; chưa có chức năng sửa/xóa dự án, đợt trên giao diện.
+Hình 3.8. DFD mức 2 của chức năng 1
+
+TRANG 42
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 42
+Tên dữ liệu được ghi trực tiếp trên từng mũi tên. Tác nhân Người dùng và các kho dữ 
+liệu được nhận biết bằng tên trên hình; khi một tên được vẽ lặp lại, các ký hiệu đó vẫn 
+chỉ cùng một tác nhân hoặc kho dữ liệu.
+Tiến trình 1.1 bắt đầu khi người sử dụng nhập tên dự án. Dữ liệu được kiểm tra 
+trước khi ghi vào kho Dự án; kết quả tạo được trả lại giao diện để danh sách dự án có 
+thể cập nhật. Mã dự án do cơ sở dữ liệu quản lý là căn cứ để các đợt liên kết về đúng 
+dự án.
+Với tiến trình 1.2, đầu vào gồm mã dự án đang chọn và tên đợt mới. Chương trình 
+cần đọc danh mục dự án ở kho Dự án và các đợt thuộc dự án ở kho Đợt khảo sát. Sau 
+khi kiểm tra, một bản ghi đợt được tạo trong kho Đợt khảo sát. Yêu cầu không trùng 
+tên được áp dụng trong từng dự án, vì hai dự án khác nhau có thể dùng cùng một cách 
+đặt tên đợt.
+Tiến trình 1.3 đọc lại thông tin dự án, đợt và các ảnh đã lưu từ kho Dự án, kho Đợt 
+khảo sát, kho Thông tin ảnh. Đầu ra là trạng thái làm việc được khôi phục trên giao 
+diện, gồm cả thiết lập đặt tên. Đây là điểm khác với chỉ mở một thư mục ảnh: ứng 
+dụng khôi phục thông tin đã hiệu chỉnh, chứ không chỉ liệt kê tên tệp đang có trên 
+máy.
+Ba tiến trình cùng phục vụ việc xác định phạm vi làm việc nhưng tác động dữ liệu 
+khác nhau. Tạo dự án và tạo đợt sinh bản ghi mới; mở đợt chủ yếu đọc thông tin đã tồn 
+tại. Phân biệt các trường hợp này giúp tránh ghi nhận trùng dữ liệu khi người dùng 
+quay lại một công việc đang làm dở.
+3.2.4.4. DFD mức 2 — chức năng 2: Nhận dạng và cập nhật thông tin ảnh
+Ảnh đã ghi nhận theo đường dẫn trong đợt được bỏ qua khi quét bổ sung. OCR sinh 
+dữ liệu ban đầu; người dùng có thể sửa nhiều lần. Sơ đồ biểu diễn phép biến đổi dữ 
+liệu, không yêu cầu người dùng phải sửa rồi mới được lưu: kết quả OCR cũng được 
+lưu ngay sau mỗi ảnh.
+
+TRANG 43
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 43
+Hình 3.9. DFD mức 2 của chức năng 2
+Tên dữ liệu được ghi trực tiếp trên từng mũi tên. Tác nhân Người dùng và các kho dữ 
+liệu được nhận biết bằng tên trên hình; khi một tên được vẽ lặp lại, các ký hiệu đó vẫn 
+chỉ cùng một tác nhân hoặc kho dữ liệu.
+Tiến trình 2.1 nhận thư mục ảnh nguồn và yêu cầu quét. Đường dẫn các ảnh đã ghi 
+nhận được đọc từ kho Thông tin ảnh để so sánh với danh sách tệp mới. Chỉ những 
+đường dẫn chưa có trong đợt mới được chuyển sang tiến trình 2.2. Nếu thư mục không 
+truy cập được hoặc không còn ảnh mới, người dùng nhận thông báo ngay ở bước tiếp 
+nhận.
+Tiến trình 2.2 thực hiện nhận dạng trên ảnh và khai thác EXIF nếu có. Đầu ra 
+không chỉ gồm lý trình, ngày và làn mà còn giữ văn bản OCR, các ứng viên và lý do 
+cần kiểm tra. Những thông tin phụ này giúp người sử dụng hiểu vì sao chương trình 
+chưa chọn được một giá trị, thay vì chỉ thấy một ô trống không có giải thích.
+Tiến trình 2.3 kết hợp kết quả nhận dạng, thiết lập đặt tên của đợt và giá trị người 
+dùng sửa. Khi thay đổi thành phần hoặc thứ tự tên, tên dự kiến được tính lại trên bảng. 
+Tại đây dữ liệu đã có thể được kiểm tra về mặt nội dung, nhưng ảnh nguồn vẫn chưa 
+đổi tên hoặc bị sao chép.
+
+TRANG 44
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 44
+Tiến trình 2.4 tiếp nhận thông tin hiện hành để lưu. Chương trình đọc lại dữ liệu cũ 
+ở kho Thông tin ảnh nhằm xác định có thay đổi hay không, rồi ghi thông tin ảnh, sự 
+kiện và thiết lập vào các kho tương ứng. Nếu người dùng lưu lại đúng dữ liệu cũ, 
+không cần tạo thêm một sự kiện giống hệt. Nếu có sửa đổi, bản chụp mới được lưu để 
+sau này có thể phân biệt từng lần thay đổi.
+Luồng này cho phép kết quả OCR và kết quả sau hiệu chỉnh cùng có dấu vết rõ 
+ràng. Người dùng không bị buộc phải chấp nhận một giá trị chỉ vì bộ nhận dạng đã trả 
+về nó. Đồng thời, dữ liệu đã sửa được giữ khi mở lại đợt, tránh phải thực hiện lại toàn 
+bộ công việc kiểm tra.
+3.2.4.5. DFD mức 2 — chức năng 3: Xuất ảnh theo tên mới
+Trước khi sao chép, hệ thống lưu ảnh hiện hành và ghi chi tiết xuất với trạng thái Chưa 
+xác nhận. Sau từng ảnh, trạng thái được cập nhật thành Thành công hoặc Thất bại. Nếu 
+bị gián đoạn giữa sao chép và cập nhật, trạng thái chưa xác nhận vẫn có thể tồn tại.
+Hình 3.10. DFD mức 2 của chức năng 3
+Tên dữ liệu được ghi trực tiếp trên từng mũi tên. Tác nhân Người dùng và các kho dữ 
+liệu được nhận biết bằng tên trên hình; khi một tên được vẽ lặp lại, các ký hiệu đó vẫn 
+chỉ cùng một tác nhân hoặc kho dữ liệu.
+Tiến trình 3.1 tiếp nhận yêu cầu xuất, thư mục đích và xác nhận của người dùng. 
+Thông tin ảnh cùng tên dự kiến được đọc từ kho Thông tin ảnh. Trước khi thực hiện, 
+chương trình kiểm tra đợt làm việc, nơi lưu và danh sách có tên không rỗng. Nếu thiếu 
+điều kiện, yêu cầu được phản hồi tại đây, chưa chuyển sang thao tác sao chép.
+
+TRANG 45
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 45
+Tiến trình 3.2 tạo lần xuất và các chi tiết xuất trong kho Lịch sử xuất ảnh. Mỗi chi 
+tiết giữ mã ảnh, tên yêu cầu và bản chụp thông tin tại thời điểm bắt đầu. Trạng thái ban 
+đầu là Chưa xác nhận. Bước ghi nhận được thực hiện trước sao chép để một tác vụ bị 
+dừng giữa chừng vẫn có dấu vết trong lịch sử.
+Tiến trình 3.3 đọc tệp nguồn ở kho Tệp ảnh trên máy và kiểm tra tên trong thư mục 
+đích. Nếu tên yêu cầu đã tồn tại, chương trình tìm tên có hậu tố chưa được dùng rồi 
+mới tạo bản sao. Kết quả chuyển sang tiến trình 3.4 gồm đường dẫn thực tế hoặc nội 
+dung lỗi của từng ảnh, không chỉ có một thông báo chung cho toàn bộ lần xuất.
+Tiến trình 3.4 cập nhật kho Lịch sử xuất ảnh và tổng hợp phản hồi cho người dùng. 
+Khi việc sao chép thành công, lịch sử phải lưu đúng đường dẫn đã sử dụng, kể cả khi 
+có hậu tố. Nếu việc cập nhật lịch sử bị lỗi, tác vụ cần dừng để kiểm tra vì tệp trên đĩa 
+và trạng thái trong cơ sở dữ liệu có thể chưa khớp. Trình tự này giải thích vì sao xuất 
+ảnh được chia thành bốn tiến trình riêng.
+3.2.4.6. DFD mức 2 — chức năng 4: Tra cứu lịch sử
+Người dùng xem hai nhóm lịch sử của đợt đang mở: sự kiện ghi nhận/chỉnh sửa và các 
+lần xuất ảnh. Giao diện hiện tại chưa có bộ lọc lịch sử theo khoảng ngày hay theo 
+người dùng.
+Hình 3.11. DFD mức 2 của chức năng 4
+
+TRANG 46
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 46
+Tên dữ liệu được ghi trực tiếp trên từng mũi tên. Tác nhân Người dùng và các kho dữ 
+liệu được nhận biết bằng tên trên hình; khi một tên được vẽ lặp lại, các ký hiệu đó vẫn 
+chỉ cùng một tác nhân hoặc kho dữ liệu.
+Tiến trình 4.1 nhận yêu cầu xem lịch sử trong phạm vi đợt đang mở. Trước khi tra 
+cứu, chương trình cần hoàn tất tác vụ OCR đang chạy và lưu thông tin hiện hành. Nhờ 
+đó, dữ liệu được đọc phản ánh các thao tác đã hoàn thành, tránh để người dùng xem 
+một phần lịch sử trong khi tác vụ vẫn đang cập nhật.
+Tiến trình 4.2 đọc sự kiện xử lý từ kho Lịch sử xử lý và lần xuất cùng chi tiết từ 
+kho Lịch sử xuất ảnh. Với mỗi sự kiện, dữ liệu hiển thị lấy từ bản chụp ở thời điểm 
+phát sinh. Ví dụ, nếu ngày chụp đã được sửa sau một lần xuất, lịch sử lần xuất cũ vẫn 
+phải thể hiện giá trị đã dùng trước khi sửa, thay vì thay thế bằng ngày hiện tại của ảnh.
+Tiến trình 4.3 trình bày hai nhóm dữ liệu trên cửa sổ lịch sử. Nhóm xử lý cho biết 
+ảnh được ghi nhận hoặc hiệu chỉnh khi nào; nhóm xuất cho biết tên yêu cầu, đường 
+dẫn kết quả và trạng thái. Cửa sổ hiện dùng thời gian UTC và chưa có bộ lọc theo 
+người dùng hay khoảng ngày. Đây là phạm vi tra cứu đã triển khai, không phải một hệ 
+thống quản trị nhật ký đầy đủ.
+3.2.4.7. DFD mức 2 — chức năng 5: Đối chiếu và lập báo cáo
+Nếu có tham chiếu, hai đợt phải khác nhau và cùng dự án. Không có tham chiếu thì 
+vẫn tổng hợp và xuất báo cáo, chỉ bỏ phần đối chiếu. Kho Tệp ảnh trên máy chỉ cung 
+cấp tình trạng file tại thời điểm báo cáo; không đánh giá nội dung ảnh.
+
+TRANG 47
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 47
+Hình 3.12. DFD mức 2 của chức năng 5
+Tên dữ liệu được ghi trực tiếp trên từng mũi tên. Tác nhân Người dùng và các kho dữ 
+liệu được nhận biết bằng tên trên hình; khi một tên được vẽ lặp lại, các ký hiệu đó vẫn 
+chỉ cùng một tác nhân hoặc kho dữ liệu.
+Tiến trình 5.1 xác định đợt hiện tại, đợt tham chiếu tùy chọn và đường dẫn lưu 
+Excel. Thông tin các đợt được đọc từ kho Đợt khảo sát để kiểm tra quan hệ dự án. Chỉ 
+khi phạm vi phù hợp mới chuyển sang tổng hợp, nhờ đó tránh đối chiếu hai công việc 
+không cùng dự án hoặc so sánh một đợt với chính nó.
+Tiến trình 5.2 đọc dữ liệu ảnh, lịch sử và tình trạng tệp. Một ảnh được tính là còn 
+tệp nếu tìm thấy nguồn hoặc ít nhất một bản xuất thành công còn tồn tại. Vì vậy, tiến 
+trình cần đọc cả kho Thông tin ảnh, kho Lịch sử xử lý, kho Lịch sử xuất ảnh và kiểm 
+tra kho Tệp ảnh trên máy. Việc chỉ đếm bản ghi images sẽ chưa đủ để phản ánh khả 
+năng sử dụng bộ ảnh tại thời điểm lập báo cáo.
+Tiến trình 5.3 chuẩn hóa lý trình về số mét và chuẩn hóa mã làn, sau đó nhóm các 
+ảnh theo cặp giá trị này. Ngày chụp không nằm trong khóa đối chiếu vì hai đợt có thể 
+chụp vào những ngày khác nhau. Ảnh thiếu hoặc sai khóa được thống kê riêng; không 
+tự gán chúng vào một vị trí gần nhất để làm đầy số liệu.
+Sau khi có kết quả tổng hợp và đối chiếu, tiến trình 5.4 tạo tệp Excel. Báo cáo cơ 
+bản có Tổng quan, Chi tiết ảnh, Lịch sử xuất và Lịch sử xử lý. Khi chọn tham chiếu, 
+chương trình thêm Đối chiếu và Cần bổ sung. Thời gian lịch sử trong Excel được 
+chuyển sang giờ Việt Nam để người dùng đọc thuận tiện hơn.
+
+TRANG 48
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 48
+Đầu ra của nhóm chức năng này là tệp báo cáo và thông báo kết quả lưu. Báo cáo 
+hỗ trợ phát hiện chênh lệch số lượng và tệp thất lạc, nhưng chưa thể xác nhận ảnh đã 
+đủ góc chụp hay phản ánh đúng nội dung thi công. Việc sử dụng số liệu cần gắn với 
+giới hạn đó.
+3.2.4.8. Kiểm tra cân bằng giữa các mức
+Các luồng dữ liệu vào và ra của sơ đồ ngữ cảnh là hợp của các luồng vào/ra người 
+sử dụng ở mức 1. Với mỗi tiến trình mức 1, thay mã tiến trình con ở mức 2 bằng mã 
+tiến trình cha sẽ thu được đúng các luồng qua ranh giới của tiến trình cha. Các luồng 
+chỉ nối hai tiến trình con là nội bộ và không xuất hiện ở mức trên.
+Khi phân rã, nhóm quản lý dự án và đợt được chia thành 1.1–1.3, vẫn chỉ sử dụng 
+dữ liệu dự án, đợt và ảnh đã lưu ở các kho Dự án, Đợt khảo sát và Thông tin ảnh. 
+Nhóm nhận dạng được chia thành 2.1–2.4, giữ các luồng liên quan đến thiết lập, thông 
+tin ảnh, lịch sử xử lý và tệp nguồn. Các luồng trao đổi giữa những tiến trình con làm rõ 
+cách xử lý bên trong, không tạo thêm một yêu cầu bên ngoài chưa có ở mức đỉnh.
+Tương tự, nhóm xuất ảnh được chia thành 3.1–3.4 và vẫn trao đổi với kho Thông 
+tin ảnh, kho Lịch sử xuất ảnh, kho Tệp ảnh trên máy. Nhóm tra cứu gồm 4.1–4.3, đọc 
+kho Lịch sử xử lý và kho Lịch sử xuất ảnh để trả lại lịch sử. Nhóm báo cáo gồm 5.1–
+5.4, sử dụng sáu kho dữ liệu đã nêu vì cần tổng hợp cả thông tin nghiệp vụ lẫn sự tồn 
+tại của tệp.
+Việc kiểm tra cân bằng được thực hiện theo nội dung dữ liệu vào và ra của tiến 
+trình cha. Một luồng tổng hợp có thể được tách thành nhiều luồng cụ thể ở mức dưới, 
+nhưng ý nghĩa phải được giữ. Chẳng hạn, “kết quả xuất” ở mức đỉnh được giải thích rõ 
+thành trạng thái, đường dẫn thực tế và lỗi ở mức dưới; đó là làm chi tiết dữ liệu, không 
+phải bổ sung một chức năng khác.
+3.2.5. Đặc tả ngắn chức năng đối chiếu
+Khóa đối chiếu là (lý trình theo mét, mã làn). Ví dụ KM045 + 500 và km45+500 được 
+chuẩn hóa về cùng lý trình 45.500 m; mã làn được bỏ khoảng trắng và chuyển chữ 
+hoa. Các cách gọi làn khác nghĩa hoặc khác mã chưa được tự suy luận là tương đương. 
+Ngày chụp và thứ tự thành phần trong tên file không thuộc khóa đối chiếu.
+Tại mỗi vị trí lý trình–làn, gọi N_trước là số ảnh của đợt tham chiếu, N_nay là số 
+ảnh đã ghi nhận của đợt hiện tại và C_nay là số ảnh hiện tại còn tìm thấy tệp. Ba đại 
+lượng được tách riêng vì một bản ghi không còn tệp vẫn là ảnh đã được ghi nhận, còn 
+nhiều bản xuất của cùng một ảnh không được tính thành nhiều ảnh khảo sát.
+Số ảnh cần bổ sung theo số lượng được tính bằng max(0, N_trước − N_nay). Nếu 
+đợt hiện tại đã có bằng hoặc nhiều hơn số ảnh của đợt trước thì chỉ tiêu này bằng 0. Số 
+ảnh hiện tại bị mất tệp được tính bằng N_nay − C_nay. Hai chỉ tiêu trả lời hai câu hỏi 
+
+TRANG 49
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 49
+khác nhau: đã ghi nhận đủ số ảnh so với đợt trước chưa, và những ảnh đã ghi nhận còn 
+sử dụng được không.
+Từ các đại lượng trên, chương trình đưa ra nhận xét Vị trí mới, Chưa có ảnh đợt 
+này, Ít ảnh hơn, Nhiều ảnh hơn hoặc Bằng số lượng. Những vị trí cần thêm ảnh hoặc 
+có ảnh mất tệp được đưa vào danh sách cần chú ý. Nhận xét Bằng số lượng chỉ so sánh 
+số ảnh, chưa đánh giá trùng nội dung hoặc đủ góc chụp.
+Ví dụ: đợt trước có 3 ảnh, đợt này ghi nhận 2 ảnh nhưng chỉ tìm thấy file của 1 ảnh tại 
+km45+500–L1TT. Báo cáo ghi cần bổ sung 1 ảnh và cần tìm lại file cho 1 ảnh đã ghi 
+nhận. Đây là hai vấn đề khác nhau. Bằng số lượng chưa chứng minh đã chụp đủ nội 
+dung bắt buộc.
+3.3. Phân tích hệ thống về dữ liệu
+3.3.1. Xây dựng mô hình thực thể–liên kết
+Từ các chức năng và kho dữ liệu, xác định 6 thực thể nghiệp vụ: Dự án, Đợt khảo sát, 
+Ảnh khảo sát, Sự kiện xử lý, Lần xuất ảnh và Chi tiết xuất. Người sử dụng là tác nhân 
+nghiệp vụ nhưng chưa phải thực thể được lưu, do ứng dụng hiện chưa quản lý tài 
+khoản.
+Thực thể Dự án biểu diễn phạm vi công việc lớn nhất, gồm mã định danh, tên và 
+thời điểm tạo. Đợt khảo sát biểu diễn một lần tập hợp ảnh trong dự án; ngoài tên và 
+thời điểm, đợt còn giữ thiết lập làm việc. Việc tách hai thực thể cho phép so sánh các 
+lần khảo sát mà vẫn giữ được quan hệ với cùng một công trình.
+Ảnh khảo sát là thực thể trung tâm của phần xử lý. Mỗi ảnh có mã riêng, đường 
+dẫn, tên gốc và các giá trị lý trình, ngày, làn, tên dự kiến, kết quả OCR. Thực thể này 
+mô tả thông tin đang sử dụng của ảnh. Nội dung tệp không được đưa vào mô hình như 
+một chuỗi nhị phân trong SQLite mà được tham chiếu bằng đường dẫn.
+Sự kiện xử lý lưu một lần ghi nhận hoặc thay đổi thông tin ảnh. Các thuộc tính cần 
+có là mã sự kiện, thời điểm, thao tác và bản chụp dữ liệu. Tách sự kiện khỏi ảnh giúp 
+giữ được nhiều trạng thái theo thời gian, trong khi bản ghi ảnh vẫn cung cấp giá trị 
+mới nhất cho giao diện.
+Lần xuất ảnh lưu thông tin chung như mã lần xuất, thời điểm và thư mục đích. Chi 
+tiết xuất lưu từng ảnh tham gia, tên yêu cầu, đường dẫn thực tế, trạng thái và lỗi. Nếu 
+chỉ có một thực thể xuất chung, sẽ khó biểu diễn trường hợp một số ảnh thành công 
+còn một số ảnh thất bại trong cùng tác vụ. Vì vậy, hai thực thể này được tách riêng 
+trong mô hình.
+
+TRANG 50
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 50
+Hình 3.13. Mô hình thực thể–liên kết (ER)
+Bội số 1 ở phía cha và 0..N ở phía con: một cha có thể có nhiều con; mỗi con thuộc 
+đúng một cha. Thuộc tính trong hình là thuộc tính nghiệp vụ, chưa khẳng định mỗi 
+thuộc tính là một cột SQLite.
+Quan hệ giữa Dự án và Đợt khảo sát là một–nhiều: mỗi đợt thuộc đúng một dự án, 
+còn dự án mới tạo có thể chưa có đợt nào. Quan hệ giữa Đợt khảo sát và Ảnh khảo sát 
+cũng là một–nhiều. Cùng một tệp nguồn có thể được ghi nhận ở hai đợt bằng hai mã 
+ảnh khác nhau, vì mỗi bản ghi được quản lý theo phạm vi của đợt.
+Một ảnh có thể có nhiều Sự kiện xử lý. Trong luồng sử dụng thông thường, sự kiện 
+đầu tiên được tạo khi ảnh được ghi nhận, các sự kiện sau phát sinh khi thông tin thay 
+đổi. Tuy nhiên, ràng buộc lưu trữ thể hiện khả năng có từ không đến nhiều sự kiện; 
+không nên đồng nhất một điều kiện trong quy trình với một ràng buộc đã được cơ sở 
+dữ liệu ép buộc.
+Một đợt có thể có nhiều Lần xuất ảnh, và mỗi lần xuất có nhiều Chi tiết xuất. Mỗi 
+chi tiết tham chiếu một ảnh, còn một ảnh có thể xuất hiện trong nhiều lần xuất. Chi tiết 
+xuất vì vậy là nơi nối ảnh với lần xuất, đồng thời giữ các thuộc tính riêng của quan hệ 
+này như tên yêu cầu và kết quả sao chép.
+Trên giao diện, một yêu cầu xuất hợp lệ phải có ảnh được chọn. Lược đồ cơ sở dữ 
+liệu hiện chưa ép một lần xuất luôn có ít nhất một chi tiết bằng ràng buộc SQL. Sự 
+
+TRANG 51
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 51
+khác nhau giữa quy tắc giao diện và khả năng biểu diễn của mô hình được giữ rõ để 
+phần phân tích không mô tả quá mức những kiểm soát đang có.
+Quan hệ nhiều–nhiều giữa Lần xuất ảnh và Ảnh khảo sát được biểu diễn bằng thực thể 
+Chi tiết xuất. Bản triển khai dùng mã chi tiết riêng; chưa đặt UNIQUE(export_id, 
+image_id), vì vậy không coi cặp này là khóa ứng viên đã được đảm bảo bởi SQLite. 
+Làn và lý trình hiện là thuộc tính của ảnh, chưa có danh mục tuyến/làn riêng.
+3.3.2. Xây dựng mô hình quan hệ
+Quy tắc chuyển đổi: mỗi thực thể thành một quan hệ; định danh thành khóa chính; 
+phía nhiều mang khóa ngoại đến phía một. Chi tiết xuất chứa khóa ngoại đến cả lần 
+xuất và ảnh. Báo cáo Excel, kết quả so sánh và trạng thái file còn tồn tại là dữ liệu suy 
+dẫn, không tạo thêm quan hệ lưu trữ trong phiên bản hiện tại.
+PROJECTS(id [PK], name, created_at)
+SURVEYS(id [PK], project_id [FK], name, created_at, settings)
+IMAGES(id [PK], survey_id [FK], source_path, payload, updated_at)
+EVENTS(id [PK], image_id [FK], occurred_at, action, snapshot)
+EXPORTS(id [PK], survey_id [FK], created_at, destination)
+EXPORT_ITEMS(id [PK], export_id [FK], image_id [FK], snapshot, requested_name, 
+actual_path, status, error, updated_at)
+
+TRANG 52
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 52
+Hình 3.14. Mô hình quan hệ theo lược đồ SQLite hiện tại
+PK: khóa chính; FK: khóa ngoại. Mũi tên đi từ quan hệ chứa khóa ngoại đến quan hệ 
+được tham chiếu.
+Khi chuyển sang mô hình quan hệ, mỗi thực thể được ánh xạ thành một bảng có 
+khóa chính id. Khóa ngoại project_id của surveys tham chiếu projects.id; survey_id 
+của images tham chiếu surveys.id. Hai liên kết này tạo chuỗi Dự án → Đợt → Ảnh, là 
+căn cứ để giới hạn các thao tác theo đợt đang mở.
+Bảng events dùng image_id tham chiếu images.id để xác định ảnh có sự kiện xử lý. 
+Bảng exports dùng survey_id tham chiếu surveys.id để xác định lần xuất thuộc đợt 
+nào. Bảng export_items có hai khóa ngoại: export_id trỏ đến exports.id và image_id 
+trỏ đến images.id. Nhờ đó có thể xem kết quả theo lần xuất hoặc tra ngược các lần một 
+ảnh đã được xuất.
+Các khóa ngoại bảo đảm bản ghi được tham chiếu có tồn tại, nhưng chưa tự bảo 
+đảm ảnh trong chi tiết xuất thuộc cùng đợt với lần xuất. Điều kiện này được chương 
+
+TRANG 53
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 53
+trình kiểm tra trước khi chèn dữ liệu. Đây là ví dụ cho thấy chuyển mô hình quan hệ 
+thành lược đồ SQL còn cần kết hợp kiểm tra nghiệp vụ ở tầng xử lý.
+Các phụ thuộc hàm chính là id → toàn bộ thuộc tính còn lại trong từng quan hệ. Ngoài 
+khóa chính, surveys có khóa duy nhất (project_id, name) và images có khóa duy nhất 
+(survey_id, source_path). Tên dự án không phải khóa; tên ảnh mới, ngày chụp, lý trình 
+hoặc mã làn riêng lẻ cũng không phải khóa.
+Lưu ý về chuẩn hóa: cấu trúc liên kết giữa 6 quan hệ đã tách các đối tượng nghiệp vụ 
+và lịch sử. Tuy nhiên, settings, payload và snapshot là các chuỗi JSON chứa nhiều 
+thuộc tính, nên không tuyên bố toàn bộ thiết kế nghiệp vụ đã được chuẩn hóa đầy đủ 
+đến 3NF. Muốn truy vấn trực tiếp bằng SQL theo lý trình/ngày/làn và áp dụng ràng 
+buộc cho từng trường, có thể tách các trường này thành cột trong một đợt cải tiến sau. 
+Tài liệu này mô tả đúng lược đồ đang chạy, không coi cải tiến đó là chức năng đã có.
+3.3.3. Xây dựng cơ sở dữ liệu logic
+Cơ sở dữ liệu logic xác định các quan hệ, thuộc tính, kiểu dữ liệu, khóa và ràng buộc. 
+Phần dưới sử dụng tên cột thực tế để có thể kiểm tra với chương trình. SQLite lưu dữ 
+liệu tại data/chainagetag.sqlite3. Nội dung file ảnh nằm ngoài SQLite; cơ sở dữ liệu 
+lưu đường dẫn và thông tin mô tả.
+3.3.3.1. Quan hệ projects
+Bảng 3.1. Đặc tả thuộc tính – Quan hệ projects
+Thuộc tính Kiểu Ràng buộc Ý nghĩa
+id INTEGER PK, tự sinh khi bỏ qua 
+id
+Mã dự án
+name TEXT NOT NULL Tên dự án; có thể trùng giữa 
+các mã dự án
+created_at TEXT NOT NULL Thời điểm tạo (UTC)
+3.3.3.2. Quan hệ surveys
+Bảng 3.2. Đặc tả thuộc tính – Quan hệ surveys
+Thuộc tính Kiểu Ràng buộc Ý nghĩa
+id INTEGER PK, tự sinh khi bỏ qua 
+id
+Mã đợt
+project_id INTEGER NOT NULL; FK → 
+projects.id
+Dự án sở hữu
+name TEXT NOT NULL Tên đợt trong dự án
+
+TRANG 54
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 54
+Thuộc tính Kiểu Ràng buộc Ý nghĩa
+created_at TEXT NOT NULL Thời điểm tạo (UTC)
+settings TEXT NOT NULL; 
+DEFAULT '{}'
+Chuỗi JSON thiết lập làm 
+việc; mặc định {}
+Ràng buộc bổ sung: UNIQUE(project_id, name). Tên đợt được kiểm tra không rỗng ở 
+ứng dụng; SQL chỉ quy định NOT NULL và duy nhất trong dự án.
+3.3.3.3. Quan hệ images
+Bảng 3.3. Đặc tả thuộc tính – Quan hệ images
+Thuộc tính Kiểu Ràng buộc Ý nghĩa
+id INTEGER PK, tự sinh khi bỏ qua 
+id
+Mã ảnh trong cơ sở dữ liệu
+survey_id INTEGER NOT NULL; FK → 
+surveys.id
+Đợt sở hữu
+source_path TEXT NOT NULL Đường dẫn tuyệt đối được 
+chuẩn hóa bằng 
+normcase/abspath
+payload TEXT NOT NULL Chuỗi JSON thông tin ảnh 
+hiện hành
+updated_at TEXT NOT NULL Thời điểm lưu thay đổi gần 
+nhất (UTC)
+Ràng buộc bổ sung: UNIQUE(survey_id, source_path). Đây là chống ghi nhận lặp 
+theo đường dẫn, không phải so sánh nội dung hoặc mã băm của file.
+3.3.3.4. Quan hệ events
+Bảng 3.4. Đặc tả thuộc tính – Quan hệ events
+Thuộc tính Kiểu Ràng buộc Ý nghĩa
+id INTEGER PK, tự sinh khi bỏ qua 
+id
+Mã sự kiện
+image_id INTEGER NOT NULL; FK → 
+images.id
+Ảnh được ghi nhận/chỉnh 
+sửa
+occurred_at TEXT NOT NULL Thời điểm sự kiện (UTC)
+action TEXT NOT NULL Tên thao tác
+
+TRANG 55
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 55
+Thuộc tính Kiểu Ràng buộc Ý nghĩa
+snapshot TEXT NOT NULL Chuỗi JSON bản chụp thông 
+tin ảnh ở thời điểm sự kiện
+3.3.3.5. Quan hệ exports
+Bảng 3.5. Đặc tả thuộc tính – Quan hệ exports
+Thuộc tính Kiểu Ràng buộc Ý nghĩa
+id INTEGER PK, tự sinh khi bỏ qua 
+id
+Mã lần xuất ảnh
+survey_id INTEGER NOT NULL; FK → 
+surveys.id
+Đợt được xuất
+created_at TEXT NOT NULL Thời điểm bắt đầu lần xuất 
+(UTC)
+destination TEXT NOT NULL Thư mục đích
+3.3.3.6. Quan hệ export_items
+Bảng 3.6. Đặc tả thuộc tính – Quan hệ export_items
+Thuộc tính Kiểu Ràng buộc Ý nghĩa
+id INTEGER PK, tự sinh khi bỏ qua 
+id
+Mã chi tiết xuất
+export_id INTEGER NOT NULL; FK → 
+exports.id
+Lần xuất tương ứng
+image_id INTEGER NOT NULL; FK → 
+images.id
+Ảnh được xuất
+snapshot TEXT NOT NULL Chuỗi JSON thông tin ảnh 
+tại lúc bắt đầu xuất
+requested_name TEXT NOT NULL Tên người dùng yêu cầu
+actual_path TEXT Cho phép NULL Đường dẫn thực tế khi thành 
+công; có thể NULL
+status TEXT NOT NULL Chưa xác nhận / Thành công 
+/ Thất bại (quy tắc ứng dụng)
+error TEXT Cho phép NULL Thông tin lỗi khi thất bại; có 
+thể NULL
+
+TRANG 56
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 56
+Thuộc tính Kiểu Ràng buộc Ý nghĩa
+updated_at TEXT NOT NULL Thời điểm cập nhật chi tiết 
+xuất (UTC)
+3.3.3.7. Ánh xạ thuộc tính nghiệp vụ vào JSON
+Bảng 3.7. Ánh xạ dữ liệu nghiệp vụ vào JSON
+Trường JSON Khóa bên trong Ý nghĩa
+surveys.settings folder, output Thư mục nguồn và thư mục kết quả 
+của đợt.
+surveys.settings date, lane, order Bật/tắt thành phần ngày, làn và thứ 
+tự tên file.
+images.payload img_path, old_name, ext Đường dẫn ảnh gốc, tên gốc, phần 
+mở rộng.
+images.payload chainage, date, lane, 
+new_name
+Lý trình, ngày chụp, mã làn, tên dự 
+kiến sau hiệu chỉnh.
+images.payload status, ocr_lines, 
+review_reason, candidates
+Trạng thái ban đầu của kết quả, văn 
+bản OCR, lý do cần kiểm tra, các 
+khả năng lý trình.
+events.snapshot Cùng cấu trúc thông tin ảnh Bản chụp giá trị lúc ghi nhận/chỉnh 
+sửa, không tự thay đổi khi ảnh được 
+sửa về sau.
+export_items.sna
+pshot
+Cùng cấu trúc thông tin ảnh Bản chụp giá trị tại lúc bắt đầu 
+xuất; tách biệt với trạng thái sao 
+chép.
+Các trường nghiệp vụ như chainage, date, lane trong mô hình ER được lưu bên trong 
+payload, không phải các cột độc lập của images. status trong payload (ok/warn ở dữ 
+liệu ban đầu) không phải trạng thái duyệt thủ công và không phải export_items.status. 
+Chương trình chưa có chức năng xác nhận Đã duyệt.
+3.3.3.8. Ràng buộc toàn vẹn và trách nhiệm kiểm tra
+Các quan hệ cha–con được kiểm soát bằng khóa ngoại và việc bật PRAGMA 
+foreign_keys = ON khi mở kết nối. Hai ràng buộc UNIQUE ngăn trùng tên đợt trong 
+dự án và trùng đường dẫn ảnh trong đợt. Tuy nhiên, tên văn bản chưa được tự quy về 
+không dấu hoặc cùng kiểu chữ; hai cách viết khác nhau vẫn phải được người sử dụng 
+xem xét khi đặt tên.
+
+TRANG 57
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 57
+Trước khi tạo chi tiết xuất, hàm begin_export kiểm tra ảnh có thuộc đợt đang xuất 
+hay không. Kiểm tra này cần thiết vì các khóa ngoại riêng lẻ chỉ xác nhận ảnh và lần 
+xuất tồn tại, chưa ràng buộc quan hệ chéo giữa chúng. Nếu phát hiện ảnh ngoài phạm 
+vi, yêu cầu phải dừng trước khi ghi chi tiết và sao chép tệp.
+Thông tin ảnh và sự kiện thay đổi được lưu trong cùng giao dịch. Nếu dữ liệu 
+không đổi, chương trình không ghi thêm sự kiện. Ngược lại, khi có thay đổi, bản chụp 
+được lưu cùng thao tác cập nhật để lịch sử có căn cứ. Các bản chụp này giữ độc lập 
+trong luồng ứng dụng, nhưng chưa có cơ chế cấm sửa trực tiếp bằng công cụ quản trị 
+cơ sở dữ liệu bên ngoài.
+Các trường JSON, chuỗi thời gian và trạng thái hiện được tạo, đọc và kiểm soát 
+chủ yếu trong Python. Lược đồ chưa có đầy đủ CHECK cho cấu trúc JSON và miền 
+giá trị. Việc sao chép ảnh cũng nằm ngoài giao dịch SQLite nên được theo dõi bằng 
+trạng thái trước và sau thao tác. Giao diện chưa hỗ trợ xóa dự án hoặc đợt, và lược đồ 
+không khai báo xóa dây chuyền; vì vậy báo cáo không coi đây là chức năng đã hoàn 
+thành.
+Thời gian xử lý lưu bằng TEXT theo ISO 8601 và múi giờ UTC. Báo cáo Excel 
+chuyển sang giờ Việt Nam (UTC+7). Ngày chụp là dữ liệu nghiệp vụ trong payload, 
+thường có dạng DD-MM-YYYY, có thể để rỗng. Đây là hai loại thời gian khác nhau.
+3.3.4. Liên hệ giữa chức năng và dữ liệu
+Nhìn từ các chức năng, quản lý dự án và đợt chủ yếu đọc hoặc ghi projects, 
+surveys; khi mở đợt còn đọc images. Nhận dạng và cập nhật đọc ảnh nguồn cùng thiết 
+lập, sau đó ghi images, events và settings của đợt. Đây là nhóm thao tác làm thay đổi 
+thông tin đang sử dụng và lịch sử xử lý.
+Xuất ảnh đọc images và tệp nguồn, ghi exports, export_items và bản sao ảnh. Tra 
+cứu lịch sử chỉ đọc các bảng sự kiện và xuất để hiển thị, không ghi thêm lịch sử chỉ vì 
+người dùng xem. Báo cáo đọc dữ liệu của các bảng liên quan, kiểm tra tệp rồi tạo 
+Excel; chưa có bảng riêng để lưu kết quả so sánh.
+Cách tổ chức này giúp xác định trách nhiệm của từng môđun khi triển khai. Nếu 
+một số liệu báo cáo không đúng, cần kiểm tra dữ liệu đầu vào và quy tắc tổng hợp thay 
+vì tìm một bảng kết quả cố định. Nếu một đường dẫn xuất không khớp, cần kiểm tra 
+chi tiết xuất của đúng lần thao tác thay vì chỉ xem thông tin ảnh hiện tại.
+
+TRANG 58
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 58
+CHƯƠNG 4. THIẾT KẾ HỆ THỐNG
+Thiết kế được thực hiện theo hướng chức năng đã chọn ở Chương 3. Trọng tâm là tổ 
+chức môđun, xác định dữ liệu trao đổi, thiết kế giao diện và kiểm soát các tình huống 
+lỗi. Các tên tệp, hàm và cấu trúc dữ liệu trong chương tương ứng với phiên bản mã 
+nguồn hiện hành [2].
+4.1. Thiết kế hệ thống
+4.1.1. Thiết kế tổng thể
+Hệ thống được triển khai như một ứng dụng desktop trên máy người sử dụng. Giao 
+diện nhận yêu cầu và điều phối các môđun xử lý OCR, lưu trữ, thao tác tệp và xuất báo 
+cáo. Cơ sở dữ liệu SQLite lưu thông tin nghiệp vụ; ảnh nguồn và ảnh kết quả nằm 
+trong các thư mục trên máy. Thiết kế không có máy chủ web hoặc dịch vụ mạng riêng.
+Hình 4.1. Kiến trúc môđun của ứng dụng ChainageTag
+Mũi tên biểu diễn quan hệ gọi hoặc sử dụng thành phần; đây là sơ đồ kiến trúc, không 
+phải DFD.
+
+TRANG 59
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 59
+main.py chịu trách nhiệm bố trí màn hình và điều phối luồng quét, hiệu chỉnh, tạo tên 
+và xuất ảnh. project_ui.py đóng gói các thao tác dự án, đợt, tự lưu, lịch sử và hộp thoại 
+báo cáo. ocr_engine.py cung cấp kết quả nhận dạng độc lập với cách trình bày. 
+project_store.py tập trung truy vấn và giao dịch SQLite để các phần khác không phải 
+tự quản lý câu lệnh lưu trữ.
+Luồng OCR được tách khỏi luồng giao diện bằng threading.Thread. Kết quả từng ảnh 
+được chuyển về giao diện qua cơ chế after để thêm dòng và lưu thông tin. Trạng thái 
+processing dùng để hạn chế các thao tác có thể làm thay đổi đợt trong khi đang quét. 
+Mô hình OCR được nạp khi cần và sử dụng lại; OCRSession được tạo cho từng phiên 
+quét.
+4.1.2. Thiết kế giao diện
+Giao diện chính có thanh quản lý dự án/đợt ở trên, vùng thiết lập ở bên trái và bảng kết 
+quả ở bên phải. Người sử dụng có thể nhìn đồng thời tên ảnh gốc, lý trình, ngày, làn, 
+tên dự kiến và trạng thái. Tên tệp nguồn có thể được chọn để mở ảnh bằng ứng dụng 
+mặc định của hệ điều hành, phục vụ đối chiếu khi cần.
+Giao diện chính tập trung vào công việc xử lý ảnh: chọn thư mục nguồn, chọn nơi 
+lưu, thiết lập tên và kiểm tra từng dòng kết quả. Những trường cần sửa được đặt ngay 
+trên bảng để người dùng có thể đối chiếu nhiều ảnh mà không mở một hộp thoại riêng 
+cho từng dòng. Thanh tiến độ và trạng thái cho biết tác vụ đang chạy hay đã hoàn 
+thành.
+Cửa sổ dự án và đợt được tách khỏi bảng ảnh để người dùng xác định phạm vi 
+trước khi làm việc. Hai danh sách có quan hệ phụ thuộc: chọn dự án thì danh sách đợt 
+thay đổi tương ứng. Hộp thoại nhập tên chỉ phục vụ thao tác tạo mới; dữ liệu ảnh được 
+nạp khi người dùng mở đợt đã chọn.
+Cửa sổ lịch sử dành cho việc xem lại thông tin đã xảy ra nên sử dụng hai danh sách 
+xử lý và xuất. Các trường đường dẫn thực tế, trạng thái và lỗi cần được giữ rõ để người 
+dùng kiểm tra kết quả của từng ảnh. Cửa sổ này không thay thế bảng hiệu chỉnh thông 
+tin hiện hành.
+Hộp thoại báo cáo chỉ yêu cầu đợt tham chiếu nếu người dùng muốn đối chiếu. Giữ 
+tùy chọn Không đối chiếu giúp cùng một chức năng phục vụ cả tổng hợp một đợt lẫn 
+so sánh hai đợt. Sau khi xác định phạm vi, chương trình hỏi nơi lưu Excel và thông 
+báo kết quả tạo tệp.
+Quy tắc tương tác: phải có đợt đang mở trước khi tiếp nhận ảnh; nút quét chỉ sử dụng 
+khi có thư mục nguồn; các thao tác chuyển đợt, lịch sử, báo cáo và xuất yêu cầu hoàn 
+tất quét đang chạy. Trước khi chuyển ngữ cảnh, hệ thống lưu thông tin hiện hành. Việc 
+thay đổi thành phần hoặc thứ tự tên sẽ tính lại tên tự động từ dữ liệu trên bảng.
+
+TRANG 60
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 60
+Trạng thái Có kết quả hoặc Kiểm tra phản ánh kết quả nhận dạng ban đầu, không phải 
+một quy trình duyệt chính thức. Người sử dụng cần xem nội dung ảnh và các trường 
+dữ liệu trước khi xuất. Các trường nhập thủ công hiện chưa có bộ kiểm tra nghiệp vụ 
+đầy đủ cho mọi trường hợp; đây là điểm cần tăng cường khi hoàn thiện sản phẩm.
+4.1.3. Thiết kế kiểm soát
+Với dữ liệu tạo mới, chương trình loại khoảng trắng ở hai đầu rồi kiểm tra tên dự 
+án hoặc đợt có rỗng không. Tên đợt trùng trong cùng dự án bị từ chối bởi ràng buộc 
+duy nhất. Những kiểm tra này được thực hiện trước khi cập nhật danh sách trên giao 
+diện để tránh xuất hiện một đối tượng nhìn như đã tạo nhưng chưa có trong dữ liệu.
+Đối với quét ảnh, ứng dụng yêu cầu đã mở một đợt và chọn thư mục nguồn. Các 
+đường dẫn có trong đợt được lọc trước khi chuyển sang OCR, đồng thời cơ sở dữ liệu 
+có ràng buộc chống ghi nhận trùng. Khi đang quét, một số thao tác chuyển phạm vi 
+hoặc xuất báo cáo phải chờ tác vụ hoàn tất để tránh dữ liệu được ghi vào sai đợt.
+Đối với xuất ảnh, chương trình cần có thư mục đích và ít nhất một dòng có tên dự 
+kiến. Người sử dụng được xem số lượng và nơi lưu trước khi xác nhận. Kiểm tra này 
+chưa thay thế việc xem nội dung của tên nhập thủ công; phần kiểm tra nghiệp vụ đầu 
+vào vẫn còn cần hoàn thiện.
+Đối với đối chiếu, hai đợt phải khác nhau và thuộc cùng dự án. Kiểm tra phạm vi 
+được thực hiện trước tổng hợp, không đợi đến lúc ghi Excel. Khi yêu cầu bị từ chối, 
+chương trình cần thông báo điều kiện chưa đáp ứng để người dùng chọn lại, thay vì tạo 
+một báo cáo có phạm vi không hợp lệ.
+Một yêu cầu quan trọng là thông tin ảnh và lịch sử thay đổi phải khớp nhau. Vì 
+vậy, cập nhật ảnh và ghi sự kiện được thực hiện trong cùng giao dịch; lưu lại dữ liệu 
+không đổi không sinh thêm sự kiện. Bản chụp ở sự kiện cũ không được thay bằng giá 
+trị hiện tại khi người dùng mở lịch sử.
+Với xuất ảnh, cơ sở dữ liệu được ghi trạng thái Chưa xác nhận trước khi sao chép. 
+Sau mỗi ảnh, chương trình ghi Thành công cùng đường dẫn thực tế hoặc Thất bại cùng 
+lỗi. Tên trùng được xử lý bằng cách tìm hậu tố chưa có. Nếu tệp nguồn đã mất, kết quả 
+cần phản ánh lỗi của ảnh đó, không thông báo rằng toàn bộ tác vụ đã hoàn tất bình 
+thường.
+Khi tạo Excel, chuỗi dữ liệu bắt đầu bằng dấu bằng được ghi như văn bản để tránh 
+bị hiểu thành công thức. Lỗi đọc dữ liệu hoặc ghi báo cáo được thông báo cho người 
+dùng; chương trình không báo lưu thành công nếu tệp chưa được tạo xong. Các kiểm 
+soát này hướng đến việc người dùng nhận được kết quả có thể kiểm tra lại, thay vì chỉ 
+thấy một thông báo kết thúc tác vụ.
+SQLite không thể gộp thao tác ghi cơ sở dữ liệu và sao chép tệp thành một giao dịch 
+chung trong thiết kế hiện tại. Trạng thái Chưa xác nhận là dấu vết kiểm soát cho 
+
+TRANG 61
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 61
+khoảng gián đoạn này, không khẳng định ảnh chưa được sao chép. Tương tự, kiểm tra 
+tên chưa tồn tại trước sao chép phù hợp với luồng xử lý hiện tại nhưng chưa cung cấp 
+một cơ chế xuất đồng thời nhiều tiến trình.
+Ứng dụng chưa có xác thực và phân quyền; quyền truy cập phụ thuộc vào tài khoản và 
+hệ thống tệp của máy tính. Quy trình sao lưu yêu cầu đóng ứng dụng, sao chép thư 
+mục dữ liệu cùng ảnh nguồn và ảnh xuất. Nếu đổi vị trí thư mục ảnh, cần kiểm tra lại 
+các đường dẫn đã lưu. Không có cơ chế tự đồng bộ hoặc tự tìm lại tệp đã di chuyển 
+trong phạm vi hiện tại.
+4.2. Thiết kế các tệp dữ liệu
+4.2.1. Môi trường phát triển và hệ quản trị dữ liệu
+Môi trường phát triển là Python trên Windows. Hệ quản trị được lựa chọn là SQLite, 
+truy cập bằng sqlite3. Mỗi kết nối kích hoạt PRAGMA foreign_keys = ON; cấu trúc 
+được tạo bằng các lệnh CREATE TABLE IF NOT EXISTS. Trường user_version 
+được dùng để kiểm tra phiên bản lược đồ, tránh mở bằng ứng dụng cũ khi cơ sở dữ 
+liệu mang phiên bản mới hơn.
+Tệp data/chainagetag.sqlite3 là nơi lưu sáu bảng dữ liệu nghiệp vụ. Tệp được tạo 
+khi khởi tạo kho dữ liệu, giúp ứng dụng mở lại dự án và đợt ở những lần sử dụng sau. 
+Tệp abbreviations.json có vai trò khác: đây là cấu hình viết tắt hỗ trợ xử lý mã làn, 
+không phải bảng chứa các ảnh khảo sát.
+Ảnh nguồn và ảnh kết quả nằm ngoài SQLite. Thư mục nguồn được đọc để nhận 
+dạng và sao chép, còn thư mục kết quả chứa các bản sao mang tên đã chọn. Cơ sở dữ 
+liệu lưu đường dẫn để liên kết thông tin với tệp. Khi người dùng di chuyển ảnh bằng 
+công cụ khác, ứng dụng không tự biết vị trí mới chỉ từ bản ghi đang có.
+Tệp .xlsx là đầu ra của chức năng báo cáo và được tạo theo yêu cầu. Trong khi đó, 
+các tệp mô hình EasyOCR là dữ liệu phục vụ bộ nhận dạng, cần có trước khi sử dụng 
+ngoại tuyến. Khi bàn giao, cần phân biệt dữ liệu khảo sát cần sao lưu với các tệp môi 
+trường và mô hình cần chuẩn bị để chạy chương trình.
+4.2.2. Thiết kế lưu trữ vật lý
+Mỗi quan hệ có khóa id kiểu INTEGER PRIMARY KEY. Hai ràng buộc duy nhất 
+kiểm soát tên đợt trong dự án và đường dẫn ảnh trong đợt. Ba chỉ mục events_image, 
+exports_survey và export_items_image phục vụ truy xuất lịch sử theo ảnh hoặc theo 
+đợt. Lược đồ SQL đầy đủ được đưa ở Phụ lục A; bảng thuộc tính, kiểu và ràng buộc đã 
+được đặc tả trong mục 3.3.
+Các trường settings, payload và snapshot lưu chuỗi JSON. Cách lưu này giữ được cấu 
+trúc dữ liệu giao diện và bản chụp lịch sử mà không cần tạo một cột cho mỗi giá trị 
+phụ trợ. Đổi lại, truy vấn theo lý trình, ngày, làn và kiểm tra miền giá trị chủ yếu do 
+
+TRANG 62
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 62
+mã Python đảm nhiệm; thiết kế chưa đưa toàn bộ thuộc tính nghiệp vụ thành cột độc 
+lập.
+Thời điểm tạo, xử lý và xuất được lưu dạng văn bản ISO 8601 theo UTC. Ngày chụp 
+là thông tin nghiệp vụ riêng trong payload. Khi hiển thị lịch sử trên giao diện, thời gian 
+giữ UTC; khi lập báo cáo Excel, chương trình chuyển sang giờ Việt Nam. Phân biệt 
+hai loại thời gian giúp tránh nhầm ngày chụp với thời điểm người sử dụng sửa hoặc 
+xuất ảnh.
+4.2.3. Giao dịch và khôi phục trạng thái
+Hàm save_images so sánh dữ liệu mới với payload cũ để quyết định thêm ảnh hoặc 
+cập nhật ảnh. Khi có thay đổi, sự kiện tương ứng được tạo trong cùng giao dịch. Hàm 
+begin_export tạo bản ghi lần xuất và chi tiết ban đầu trước khi tác động lên tệp; hàm 
+finish_item ghi nhận kết quả từng ảnh. Chương trình mở lại đợt bằng dữ liệu đã lưu, 
+không cần nhận dạng lại toàn bộ ảnh.
+Nếu một lần quét bị gián đoạn, những ảnh đã hoàn thành và lưu thành công vẫn có thể 
+được mở lại. Nếu một lần xuất bị gián đoạn, người sử dụng kiểm tra các mục chưa xác 
+nhận và thư mục đích trước khi xuất lại. Đây là cơ chế phục hồi dựa trên dữ liệu đã 
+ghi, chưa phải cơ chế tự động tiếp tục tác vụ từ điểm dừng.
+4.3. Thiết kế chương trình
+4.3.1. Đặc tả và đóng gói môđun
+Môđun main.py chứa lớp App và điều phối các thao tác chính của người dùng. Các 
+hàm bắt đầu quét, nhận kết quả, tạo tên và xuất ảnh được gọi từ đây. Tuy nhiên, phần 
+quản lý dự án, đợt, tự lưu và cửa sổ lịch sử được tách sang project_ui.py thông qua 
+ProjectMixin để tránh đưa toàn bộ xử lý giao diện vào một tệp quá dài.
+Môđun ocr_engine.py tập trung vào nhận dạng và trích xuất. Hàm extract_all nhận 
+ảnh cùng cấu hình cần thiết, trả về các trường thông tin và dữ liệu hỗ trợ kiểm tra. 
+Giao diện sử dụng kết quả này để hiển thị, thay vì tự thực hiện các bước đọc chữ. Sự 
+tách biệt cho phép kiểm tra quy tắc nhận dạng mà không phải mở cửa sổ ứng dụng.
+Môđun project_store.py quản lý SQLite qua lớp ProjectStore. Những thao tác như 
+save_images, begin_export, finish_item, inventory và compare tập trung việc ghi dữ 
+liệu, lưu lịch sử và tổng hợp theo đợt. Các phần khác gọi những thao tác này thay vì tự 
+xây dựng câu lệnh SQL ở nhiều nơi, giúp giữ quy tắc lưu trữ thống nhất.
+Môđun file_renamer.py xử lý danh sách tệp, tên đích và sao chép. Môđun 
+excel_report.py nhận dữ liệu từ kho lưu trữ rồi tạo bảng tính bằng hàm export_report. 
+Hai môđun cùng tạo đầu ra nhưng có trách nhiệm khác nhau: một bên thao tác với ảnh, 
+một bên trình bày dữ liệu tổng hợp thành báo cáo.
+
+TRANG 63
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 63
+AdaptiveTable trong adaptive_table.py hỗ trợ bố trí bảng kết quả, còn launch.ps1 
+và launch_app.py phục vụ khởi động chương trình trong môi trường đã chuẩn bị. Cách 
+chia môđun này giữ được kiến trúc của một ứng dụng cục bộ, đồng thời làm rõ nơi cần 
+sửa khi thay đổi giao diện, quy tắc OCR hoặc định dạng báo cáo.
+4.3.2. Thiết kế xử lý tiếp nhận và nhận dạng ảnh
+Khi người dùng bắt đầu quét, chương trình kiểm tra đợt đang mở và lưu thông tin 
+hiện hành trước. Sau đó, danh sách tệp được lấy từ thư mục nguồn và đối chiếu với các 
+đường dẫn đã ghi nhận. Ảnh đã có được bỏ qua; danh sách còn lại mới trở thành đầu 
+vào của phiên OCR.
+Chương trình tạo OCRSession và chạy công việc nhận dạng trong luồng riêng. Với 
+mỗi ảnh, extract_all trả về lý trình, ngày, làn cùng văn bản và thông tin cần kiểm tra. 
+Kết quả được chuyển về luồng giao diện qua after để thêm dòng, tính tên dự kiến và 
+lưu ảnh. Luồng nhận dạng không trực tiếp cập nhật tùy ý các thành phần giao diện.
+Kết quả được lưu sau từng ảnh hoàn thành, vì vậy nếu phiên quét bị dừng thì 
+những ảnh đã lưu vẫn có thể mở lại. Tiến độ được cập nhật trong quá trình chạy; khi 
+kết thúc, trạng thái xử lý được trả về bình thường để người dùng tiếp tục sửa hoặc 
+xuất. Việc lưu theo từng ảnh không có nghĩa chương trình tự tiếp tục chính xác từ vị trí 
+dừng, mà giúp giữ phần công việc đã hoàn thành.
+Hàm extract_all trả một cấu trúc dữ liệu thống nhất, kể cả khi không nhận dạng được 
+hoặc gặp lỗi đọc ảnh. Các trường error, review_reason và chainage_candidates hỗ trợ 
+phân biệt lỗi thực thi với tình huống thông tin chưa rõ. Trong thiết kế giao diện hiện 
+tại, người sử dụng cần kiểm tra các dòng cảnh báo; dữ liệu này không phải xác nhận tự 
+động về độ đúng của từng trường.
+4.3.3. Thiết kế tạo tên và lưu thông tin
+Tên tự động được ghép từ lý trình, ngày và làn theo một trong sáu thứ tự lựa chọn. Lý 
+trình là thành phần bắt buộc; ngày và làn có thể bỏ qua. Dấu gạch dưới phân cách các 
+thành phần có giá trị và phần mở rộng của ảnh được giữ lại. Ví dụ với thứ tự lý trình–
+ngày–làn, dữ liệu km45+500, 10-11-2026, L1TT tạo tên km45+500_10-11-
+2026_L1TT.jpg.
+Người sử dụng có thể sửa trực tiếp tên dự kiến, vì vậy không coi mọi tên trên bảng đều 
+đã vượt qua bộ kiểm tra định dạng chặt chẽ. Hàm tạo tên trên giao diện hiện chủ yếu 
+chuẩn hóa tiền tố và ghép chuỗi. Khi thay đổi thiết lập định dạng, chương trình tính lại 
+tên tự động; người dùng nên kiểm tra lại các tên đã sửa thủ công trước khi xuất.
+Cơ chế tự lưu hủy lịch gọi trước và đặt lịch mới sau khoảng 700 ms khi có chỉnh sửa. 
+Khi đang tải đợt, cờ _loading_project ngăn phát sinh lưu ngoài ý muốn. Hàm 
+
+TRANG 64
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 64
+_serialize_row chỉ lấy dữ liệu nghiệp vụ cần lưu, không ghi các đối tượng giao diện 
+như StringVar vào JSON.
+4.3.4. Thiết kế xuất ảnh và ghi lịch sử
+Quy trình xuất bắt đầu bằng việc kiểm tra trạng thái ứng dụng và lưu dữ liệu hiện 
+hành. Những dòng có tên dự kiến không rỗng được đưa vào danh sách. Sau khi người 
+dùng xác nhận số lượng và nơi lưu, begin_export kiểm tra phạm vi ảnh rồi ghi lần 
+xuất, bản chụp và trạng thái ban đầu vào cơ sở dữ liệu.
+Với từng ảnh, copy_to_folder xác định tên đích chưa tồn tại và tạo bản sao. Kết 
+quả được chuyển cho finish_item để ghi trạng thái và đường dẫn thực tế hoặc lỗi. Cách 
+xử lý từng ảnh giúp lịch sử thể hiện được tác vụ hoàn thành một phần, thay vì chỉ có 
+một giá trị thành công hoặc thất bại cho cả thư mục.
+Sau cùng, chương trình tổng hợp số ảnh đã xuất và những trường hợp cần kiểm tra. 
+Nếu việc cập nhật lịch sử thất bại, tác vụ phải dừng vì tiếp tục sao chép sẽ làm tăng số 
+tệp không có kết quả được ghi rõ. Khi đó người dùng cần đối chiếu thư mục đích với 
+lịch sử trước khi xuất lại.
+4.3.5. Thiết kế đối chiếu và báo cáo
+Hàm inventory đọc ảnh của đợt và xác định khả năng tìm thấy tệp. Hàm compare kiểm 
+tra hai đợt, nhóm dữ liệu theo location_key rồi tạo các dòng đối chiếu. Những ảnh 
+không tạo được khóa hợp lệ được đếm riêng, tránh đưa vào một nhóm vị trí giả định. 
+Tên ảnh, ngày và số lần xuất không làm tăng số ảnh tại vị trí khảo sát.
+Hàm export_report tạo bốn trang cơ bản: Tổng quan, Chi tiết ảnh, Lịch sử xuất và Lịch 
+sử xử lý. Khi có tham chiếu, hàm thêm Đối chiếu và Cần bổ sung. Các bảng có tiêu đề, 
+đường kẻ, bộ lọc và cố định dòng tiêu đề. Khi không có dữ liệu, trang hiển thị thông 
+báo tương ứng; không tạo ra số liệu giả để lấp bảng.
+4.3.6. Triển khai và bảo trì
+Ứng dụng hiện được chạy trong môi trường Python có các thư viện cần thiết, chưa 
+phải bộ cài độc lập. Bộ khởi động tìm môi trường Python phù hợp và mở chương trình 
+trong thư mục dự án. Khi chuyển sang máy khác, cần kiểm tra thư viện, tính tương 
+thích PyTorch/torchvision và khả năng nạp mô hình OCR, đồng thời chuẩn bị các 
+đường dẫn dữ liệu hợp lệ.
+Tách môđun giúp thay đổi thuật toán OCR mà ít tác động đến cách lưu trữ, hoặc cải 
+tiến báo cáo mà không thay đổi giao diện quét. Khi thay đổi lược đồ, cần có quy trình 
+nâng phiên bản và chuyển dữ liệu. Các cải tiến ưu tiên gồm bổ sung kiểm tra tên tệp, 
+tăng khả năng nhận dạng làn, hỗ trợ tìm lại ảnh di chuyển và đánh giá nhu cầu tách các 
+trường JSON thành cột để truy vấn thuận tiện hơn.
+
+TRANG 65
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 65
+4.4. Giải thích một số lựa chọn trong thiết kế
+Các chức năng của ChainageTag có thể được triển khai theo nhiều cách. Trong 
+phạm vi đồ án, em lựa chọn phương án phù hợp với quy trình xử lý ảnh cục bộ và khả 
+năng kiểm tra lại kết quả. Phần này giải thích ba quyết định có ảnh hưởng trực tiếp đến 
+cách người dùng làm việc: giữ ảnh nguồn khi xuất, kết hợp dữ liệu quan hệ với JSON 
+và duy trì bước kiểm tra sau OCR.
+4.4.1. Giữ ảnh nguồn và quản lý từng lần xuất
+Nếu đổi tên trực tiếp tệp nguồn, chương trình có thể thực hiện với ít thao tác sao 
+chép hơn, nhưng tên ban đầu sẽ bị thay đổi ngay sau khi xuất. Khi người dùng phát 
+hiện một lý trình đọc sai, việc đối chiếu kết quả với bộ ảnh ban đầu sẽ khó hơn. Vì 
+vậy, luồng xuất trên giao diện của đề tài sử dụng bản sao và giữ nguyên ảnh nguồn. 
+Quyết định này xuất phát từ nhu cầu kiểm tra lại dữ liệu, nhất là khi OCR chưa thể bảo 
+đảm đúng trên mọi ảnh.
+Giữ bản sao cũng làm phát sinh vấn đề mới: một ảnh có thể được xuất nhiều lần 
+với những tên khác nhau. Chẳng hạn, lần đầu người dùng xuất theo lý trình và ngày, 
+lần sau bổ sung mã làn vào tên. Nếu chỉ thống kê thư mục kết quả, hai tệp có thể bị 
+hiểu là hai ảnh khảo sát. Thiết kế giải quyết bằng cách giữ một bản ghi ảnh của đợt và 
+ghi riêng các lần xuất tham chiếu đến ảnh đó. Đây là lý do dữ liệu ảnh và dữ liệu xuất 
+được tách thành những bảng khác nhau.
+Đổi lại, các bản sao làm tăng dung lượng lưu trữ và người dùng cần quản lý thư 
+mục kết quả. Chương trình chưa tự xóa bản xuất cũ hoặc quyết định bản nào cần giữ 
+lại. Khi sử dụng, cần chọn nơi lưu rõ ràng và xem lịch sử trước khi xuất lại nhiều lần. 
+Thiết kế ưu tiên khả năng đối chiếu và giữ dữ liệu gốc, nhưng vẫn cần sự quản lý của 
+người dùng đối với các tệp trên máy.
+4.4.2. Kết hợp các bảng quan hệ với dữ liệu JSON
+Các quan hệ ổn định như dự án có nhiều đợt, đợt có nhiều ảnh và ảnh có nhiều sự 
+kiện được biểu diễn bằng khóa chính, khóa ngoại. Cách làm này giúp chương trình tìm 
+được đúng dữ liệu theo phạm vi và ngăn các bản ghi con tham chiếu đến đối tượng 
+không tồn tại. Những liên kết này là phần cốt lõi của mô hình, nên được thể hiện trực 
+tiếp trong các bảng thay vì đưa tất cả vào một tệp JSON chung.
+Một số thông tin như thiết lập giao diện, kết quả OCR và bản chụp lịch sử được lưu 
+dưới dạng JSON bên trong bảng. Với bản chụp, chương trình có thể giữ cùng một 
+nhóm trường của ảnh tại thời điểm xảy ra thao tác. Khi mở lịch sử, dữ liệu được đọc từ 
+bản chụp đó chứ không lấy lại giá trị mới nhất. Cách lưu này thuận tiện cho phạm vi 
+đồ án, trong đó nhiều trường phục vụ hiển thị và kiểm tra hơn là truy vấn độc lập bằng 
+SQL.
+
+TRANG 66
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 66
+Hạn chế là cơ sở dữ liệu không tự kiểm tra đầy đủ ý nghĩa của các giá trị bên trong 
+JSON. Chương trình phải đọc, chuẩn hóa và kiểm tra các trường trong Python, chẳng 
+hạn khi tạo khóa lý trình–làn để đối chiếu. Nếu sau này cần lọc số lượng lớn ảnh theo 
+nhiều điều kiện, có thể cân nhắc đưa những thuộc tính được truy vấn thường xuyên 
+thành cột riêng. Đây là hướng điều chỉnh thiết kế, chưa phải thay đổi đã được thực 
+hiện trong phiên bản hiện tại.
+4.4.3. Duy trì bước kiểm tra sau nhận dạng
+Trong bài toán này, một kết quả có đúng khuôn dạng vẫn có thể sai về nội dung. Ví 
+dụ, hai lý trình chỉ khác một chữ số đều có thể khớp quy tắc kmK+M, nhưng thuộc hai 
+vị trí khác nhau. Vì vậy, kiểm tra định dạng không đủ để tự động xác nhận mọi kết 
+quả. Thiết kế giữ văn bản OCR, các ứng viên và lý do cần kiểm tra để người dùng có 
+thêm căn cứ khi đối chiếu với ảnh gốc.
+Bước hiệu chỉnh được đặt trước xuất ảnh nhằm tạo một điểm kiểm tra rõ ràng. 
+Người dùng có thể sửa lý trình, ngày hoặc làn rồi xem tên dự kiến thay đổi như thế 
+nào. Nếu chương trình chưa đọc được lý trình, việc để trống giúp người dùng nhận ra 
+ngay phần cần bổ sung. Cách xử lý này giảm mức tự động hóa ở những ảnh khó, 
+nhưng tránh biến một phỏng đoán chưa đủ căn cứ thành thông tin dùng để đặt tên và 
+đối chiếu.
+Tuy nhiên, có bước kiểm tra không đồng nghĩa người dùng chắc chắn phát hiện 
+mọi lỗi. Giao diện cần hỗ trợ đọc và sửa thuận tiện, còn kết quả đánh giá cần tiếp tục 
+ghi riêng số đúng, số sai được chấp nhận và số chưa đọc được. Trong các phiên bản 
+tiếp theo, việc cải thiện OCR nên đi cùng kiểm tra đầu vào và đo lại trên bộ ảnh có 
+nhãn, thay vì chỉ dựa vào việc một vài ảnh minh họa đã cho kết quả tốt.
+
+TRANG 67
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 67
+CHƯƠNG 5. SẢN PHẨM VÀ KẾT QUẢ THỰC NGHIỆM
+Chương này trình bày ba nhóm minh chứng: giao diện chương trình chạy với dữ liệu 
+minh họa, kiểm thử chức năng/hồi quy được thực hiện ngày 11/11/2026, và kết quả đo 
+OCR đã lưu trong hồ sơ thực nghiệm ngày 16/10/2026 [3]. Ba nhóm được phân biệt vì 
+chúng phục vụ các mục tiêu kiểm chứng khác nhau.
+5.1. Môi trường và phương pháp thực nghiệm
+5.1.1. Môi trường kiểm tra chức năng
+Bảng 5.1. Môi trường được ghi nhận ngày 11/11/2026
+Thành phần Phiên bản hoặc cấu hình
+Hệ điều hành Windows-11-10.0.26200-SP0
+Python 3.13.9
+SQLite 3.51.0
+easyocr 1.7.2
+torch 2.13.0+cpu
+torchvision 0.28.0+cpu
+Pillow 12.3.0
+customtkinter 6.0.0
+openpyxl 3.1.5
+Kiểm thử lưu trữ sử dụng cơ sở dữ liệu tạm và các tệp kiểm thử riêng. Kiểm thử giao 
+diện thay đầu vào OCR bằng dữ liệu đã chuẩn bị để kiểm tra luồng chỉnh sửa, lưu, mở 
+lại và xuất mà không tải mô hình nhận dạng. Các ảnh chụp giao diện được tạo từ bản 
+ứng dụng thật nhưng sử dụng dự án và dữ liệu minh họa riêng, không phản ánh dữ liệu 
+dự án thực tế của người dùng.
+5.1.2. Bộ dữ liệu và phương pháp đo OCR
+Hồ sơ thực nghiệm OCR gồm bộ 80 ảnh có nhãn lý trình, ngày và mã làn, cùng bộ bổ 
+sung 12 ảnh được chấm lý trình. Theo tài liệu thực nghiệm, bộ bổ sung nằm ngoài bộ 
+80 ảnh và không dùng để điều chỉnh thuật toán sau lần đo. Hai phiên bản được chạy 
+trên cùng ảnh, dùng chung mô hình đã nạp và phiên quét riêng; thứ tự chạy trước/sau 
+được đảo luân phiên để giảm ảnh hưởng thứ tự [3].
+Lần đo 80 ảnh dùng 12 luồng CPU; thời gian nạp mô hình được ghi riêng là 7.76 giây. 
+Thời gian quét và thời gian trung bình trong các bảng dưới không bao gồm thời gian 
+nạp mô hình. Tập 12 ảnh chỉ có nhãn lý trình, nên không dùng để kết luận về độ đúng 
+của ngày hoặc mã làn.
+
+TRANG 68
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 68
+Lưu ý về phiên bản: mã băm ocr_engine.py hiện tại khác mã băm phiên bản sau cải 
+tiến trong hai tệp benchmark. Vì vậy, các tỷ lệ OCR bên dưới mô tả phiên bản đã được 
+đo và lưu trong hồ sơ; lần soạn báo cáo này không chạy lại toàn bộ 92 ảnh để xác nhận 
+các tỷ lệ cho mã hiện tại. Kiểm thử hồi quy hiện tại kiểm chứng các quy tắc xử lý, 
+không thay thế một phép đo nhận dạng đầu-cuối trên ảnh.
+5.2. Giao diện và kết quả các chức năng
+5.2.1. Quản lý dự án và đợt khảo sát
+Hình 5.1. Cửa sổ chọn dự án và đợt khảo sát
+Ảnh chụp ứng dụng chạy với dữ liệu minh họa; mã dự án có thể khác giữa các lần tạo 
+dữ liệu.
+Cửa sổ cung cấp hai danh sách phụ thuộc: chọn dự án để xem các đợt thuộc dự án đó. 
+Người sử dụng có thể tạo dự án, tạo đợt và mở đợt. Tên đợt phải khác trong cùng dự 
+án. Khi mở, chương trình nạp lại bảng ảnh và các thiết lập thư mục, thành phần tên, 
+thứ tự tên đã lưu.
+
+TRANG 69
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 69
+5.2.2. Tiếp nhận, hiệu chỉnh và tạo tên ảnh
+Hình 5.2. Giao diện chính và bảng thông tin ảnh
+Bảng minh họa có 4 ảnh, gồm 3 ảnh có lý trình và 1 ảnh thiếu lý trình. Dữ liệu được 
+chuẩn bị để minh họa giao diện, không phải kết quả của một lần OCR mới.
+Vùng bên trái cho phép chọn thư mục nguồn, nơi lưu và quy tắc đặt tên. Bảng bên phải 
+hiển thị tên gốc, lý trình, ngày, làn, tên dự kiến và trạng thái. Người sử dụng có thể sửa 
+các trường ngay trên bảng. Dòng thiếu lý trình chưa có tên tự động và được đánh dấu 
+cần kiểm tra; điều này giúp nhận biết vị trí cần bổ sung thông tin trước khi xuất.
+Trong kiểm thử giao diện, một ảnh được sửa ngày và làn, đổi thứ tự tên, lưu rồi mở lại. 
+Giá trị sau mở lại khớp dữ liệu đã chỉnh sửa. Kiểm thử cũng xác nhận ảnh mới hoàn 
+thành OCR được bổ sung và lưu ngay, còn quét lại cùng thư mục bỏ qua đường dẫn đã 
+ghi nhận, giữ các chỉnh sửa trước đó.
+
+TRANG 70
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 70
+5.2.3. Xuất ảnh và xem lịch sử
+Hình 5.3. Bảng lịch sử xuất ảnh của đợt minh họa
+Mỗi dòng là một chi tiết xuất; thời gian trên cửa sổ lịch sử dùng UTC.
+Lịch sử xuất hiển thị mã lần xuất, thời điểm, tên gốc, tên yêu cầu, đường dẫn thực tế, 
+kết quả và lỗi. Tên yêu cầu và tên thực tế có thể khác khi thư mục đích đã tồn tại tệp 
+cùng tên. Trong kiểm thử, xuất cùng ảnh hai lần tạo bản sao có hậu tố _2 ở lần sau, 
+trong khi số bản ghi ảnh của đợt vẫn giữ nguyên.
+Hình 5.4. Bảng lịch sử ghi nhận và chỉnh sửa ảnh
+Dữ liệu lịch sử thể hiện thông tin tại thời điểm sự kiện; các dòng minh họa gồm lần 
+ghi nhận và lần chỉnh sửa.
+Lịch sử xử lý trình bày thời gian, thao tác, tên gốc và các trường thông tin ảnh. Kiểm 
+thử xác nhận việc lưu lại cùng dữ liệu không tạo thêm sự kiện, còn sửa dữ liệu tạo một 
+sự kiện mới. Snapshot của sự kiện cũ giữ giá trị trước thay đổi, cho phép phân biệt 
+thông tin hiện hành với thông tin đã dùng ở các thời điểm trước.
+
+TRANG 71
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 71
+5.2.4. Báo cáo Excel và đối chiếu
+Hình 5.5. Hộp thoại lựa chọn báo cáo Excel
+Có thể chọn Không đối chiếu hoặc một đợt khác thuộc cùng dự án.
+Khi không chọn đợt tham chiếu, báo cáo gồm bốn trang cơ bản. Khi có tham chiếu, hệ 
+thống thêm Đối chiếu và Cần bổ sung. Trong bộ dữ liệu minh họa của chương này, đợt 
+trước có 2 ảnh tại km45+500–L1TT, còn đợt hiện tại có 1 ảnh tại vị trí đó, nên báo cáo 
+ghi cần bổ sung 1 ảnh theo số lượng. Một ảnh thiếu lý trình được thống kê riêng và 
+chưa tham gia đối chiếu.
+Hình 5.6. Trang Tổng quan trong báo cáo Excel minh họa
+
+TRANG 72
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 72
+Trang được xuất từ tệp Bao_cao_Excel_minh_hoa.xlsx tạo bằng chức năng báo cáo 
+của ứng dụng.
+Hình 5.7. Trang Cần bổ sung trong báo cáo Excel minh họa
+Trang được xuất từ tệp Bao_cao_Excel_minh_hoa.xlsx tạo bằng chức năng báo cáo 
+của ứng dụng.
+Báo cáo phân biệt ảnh cần bổ sung do chênh lệch số lượng và ảnh đã ghi nhận nhưng 
+không còn tìm thấy tệp. Người sử dụng cần kết hợp các chỉ tiêu này để quyết định bổ 
+sung khảo sát hay tìm lại dữ liệu. Các trường hợp thiếu làn, sai lý trình hoặc chưa xác 
+nhận xuất được giữ rõ trạng thái thay vì tự quy thành dữ liệu hoàn chỉnh.
+5.3. Kết quả kiểm thử chức năng
+Bảng 5.2. Kết quả các bộ kiểm thử ngày 11/11/2026
+Bộ kiểm thử Số ca Kết quả Phạm vi kiểm chứng
+Lưu trữ và báo cáo 10 10 đạt Dữ liệu, giao dịch xuất, đối chiếu, 
+Excel và báo cáo rỗng.
+Hồi quy OCR 17 17 đạt Quy tắc lý trình/làn, mâu thuẫn, đọc 
+lại và tái sử dụng bố cục.
+Tích hợp giao diện 1 1 đạt Kịch bản nhiều bước: sửa, lưu, mở lại, 
+xuất lặp, tự lưu, quét bổ sung và hộp 
+thoại.
+Tổng 28 28 đạt Không có ca thất bại, lỗi kiểm thử 
+hoặc bỏ qua trong kết quả unittest.
+Nhóm kiểm thử lưu trữ kiểm tra việc mở lại và giữ các giá trị đã sửa. Kết quả trong 
+nhật ký cho thấy cùng đường dẫn trong một đợt không tạo thêm ảnh, nhưng cùng tệp ở 
+hai đợt được quản lý bằng hai mã ảnh khác nhau. Trường hợp lưu dữ liệu không đổi 
+cũng được kiểm tra để tránh tạo lịch sử lặp không cần thiết.
+Với xuất ảnh, các tình huống được kiểm tra gồm xuất trùng tên, lưu bản chụp, từ 
+chối ảnh ngoài đợt và ghi trạng thái khi có lỗi. Kết quả đã lưu cho thấy lần xuất sau tạo 
+hậu tố _2 khi tên đã tồn tại; thông tin tại lần xuất cũ vẫn được giữ khi dữ liệu ảnh được 
+sửa về sau. Điều này kiểm chứng mối liên hệ giữa tệp kết quả và bản ghi lịch sử trong 
+những trường hợp đã chọn.
+
+TRANG 73
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 73
+Nhóm báo cáo kiểm tra riêng thiếu ảnh, mất tệp, vị trí mới và ảnh thiếu khóa đối 
+chiếu. Yêu cầu đối chiếu cùng đợt hoặc khác dự án bị từ chối. Với báo cáo rỗng, 
+chương trình không tạo số liệu thay thế mà thể hiện chưa có dữ liệu. Chuỗi bắt đầu 
+bằng dấu bằng được ghi như văn bản; các trang, bộ lọc và tiêu đề cố định cũng được 
+kiểm tra.
+Đối với OCR và giao diện, bộ kiểm thử có tình huống các ứng viên lý trình mâu 
+thuẫn, tự lưu và quét bổ sung. Kết quả cho thấy chương trình không tùy ý chọn một 
+ứng viên trong trường hợp mâu thuẫn và không quét đè ảnh đã ghi nhận khi bổ sung. 
+Đây là kết quả của những ca kiểm tra cụ thể trong hồ sơ, chưa thay thế đánh giá trên 
+toàn bộ loại ảnh có thể gặp.
+Bộ hồi quy được chạy từ bản sao kiểm thử trong thư mục tạm cùng tệp 
+abbreviations.json, do tệp kiểm thử gốc yêu cầu dữ liệu cấu hình nằm cạnh nó sau khi 
+thư mục kiểm thử đã được di chuyển. Nội dung kiểm thử và từ điển không được thay 
+đổi. Nhật ký đầy đủ được lưu trong minh_chung/ket_qua_kiem_thu.txt.
+Số ca đạt cho thấy các tình huống đã chọn hoạt động theo kỳ vọng, không phải chứng 
+minh mọi trường hợp đầu vào đều đúng. Kiểm thử hiện chưa đánh giá tải lớn, nhiều 
+người sử dụng, mọi kiểu tệp hỏng hoặc mọi cách đặt tên thủ công. Các cảnh báo 
+callback Tk phát sinh khi hủy cửa sổ trong môi trường minh họa cũng không được 
+dùng làm bằng chứng cho chất lượng nhận dạng OCR.
+5.4. Kết quả thực nghiệm OCR đã lưu
+5.4.1. Kết quả trên bộ 80 ảnh
+Bảng 5.3. So sánh OCR trên 80 ảnh của phiên bản đã đo
+Chỉ tiêu Trước cải tiến Sau cải tiến
+Lý trình đúng 54/80 (67,50%) 70/80 (87,50%)
+Lý trình sai được chấp nhận 2 0
+Lý trình để trống, cần kiểm tra 24 10
+Ngày đúng 80/80 (100%) 80/80 (100%)
+Mã làn đúng 64/80 (80,00%) 65/80 (81,25%)
+Cả ba trường cùng đúng 46/80 (57,50%) 61/80 (76,25%)
+Thời gian quét 211,22 giây 192,72 giây
+Trung bình mỗi ảnh 2,64 giây 2,41 giây
+
+TRANG 74
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 74
+Hình 5.8. Phân bố kết quả nhận dạng lý trình trên bộ 80 ảnh
+Nguồn số liệu: comparison_final.json; biểu đồ trình bày kết quả phiên bản được đo 
+trong hồ sơ ngày 16/10/2026.
+Tỷ lệ lý trình đúng tăng 20 điểm phần trăm, từ 67,50% lên 87,50%. Số ảnh cần kiểm 
+tra giảm từ 24 xuống 10; trong bộ này không còn trường hợp lý trình sai được chấp 
+nhận sau cải tiến. Thời gian quét giảm khoảng 8,76% ở lần đo đã lưu. Kết quả cho 
+thấy cải thiện rõ ở lý trình, trong khi mức tăng độ đúng của làn còn nhỏ.
+Độ đúng ngày đạt 100% trên 80 ảnh chỉ phản ánh bộ dữ liệu cụ thể và cơ chế ưu tiên 
+EXIF/OCR được áp dụng trong lần đo. Không suy ra rằng mọi ảnh khác đều nhận 
+dạng đúng ngày. Tương tự, 0 trường hợp lý trình sai được chấp nhận không phải bảo 
+đảm không có lỗi trên dữ liệu mới.
+5.4.2. Kết quả trên bộ bổ sung 12 ảnh
+Bảng 5.4. So sánh lý trình trên 12 ảnh bổ sung
+Chỉ tiêu Trước cải tiến Sau cải tiến
+Lý trình đúng 7/12 (58,33%) 10/12 (83,33%)
+Lý trình sai được chấp nhận 1 0
+Lý trình cần kiểm tra 4 2
+Thời gian quét 28,89 giây 26,96 giây
+Bộ bổ sung cho thấy xu hướng cải thiện tương tự nhưng có quy mô nhỏ. Hai ảnh chưa 
+có lý trình sau cải tiến vẫn cần đối chiếu thủ công. Bộ này không chấm ngày và làn; do 
+đó không gộp nó với bộ 80 ảnh để tính độ đúng chung cho cả ba trường.
+
+TRANG 75
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 75
+5.4.3. Phân tích sai số và giới hạn đánh giá
+Các nguyên nhân gây khó gồm chữ đè lên vật thể, nền có độ sáng gần chữ, ký tự mờ 
+và bố cục thông tin khác mẫu thường gặp. Xác minh bằng nhiều cách đọc giúp giảm 
+chấp nhận kết quả mâu thuẫn, nhưng có thể làm tăng số ảnh cần kiểm tra nếu chữ 
+không đủ rõ. Đây là đánh đổi giữa tự động hóa và nguy cơ đưa dữ liệu sai vào tên ảnh 
+hoặc khóa đối chiếu.
+Thí nghiệm chưa đo mức tiết kiệm thời gian của toàn bộ quy trình so với người dùng 
+làm thủ công, chưa có khảo sát mức hài lòng và chưa có tập kiểm tra đại diện nhiều 
+thiết bị/công trình. Kết quả thời gian cũng chưa được tổng hợp qua nhiều lần lặp với 
+khoảng biến thiên. Vì vậy, báo cáo chỉ kết luận trong phạm vi bộ dữ liệu và cách đo đã 
+nêu.
+5.5. Đánh giá mức độ đáp ứng mục tiêu
+So với mục tiêu tổ chức dữ liệu, ứng dụng đã có thể tạo, mở dự án và đợt, lưu 
+thông tin ảnh và khôi phục thiết lập. Người sử dụng có thể tiếp tục một công việc qua 
+nhiều lần mở chương trình. Phần này vẫn giới hạn ở dữ liệu cục bộ; giao diện chưa hỗ 
+trợ sửa, xóa dự án hoặc đồng bộ giữa các máy.
+Đối với nhận dạng, chương trình đã kết hợp OCR với trích xuất thông tin và bước 
+hiệu chỉnh của người dùng. Hồ sơ benchmark cho thấy kết quả của các phiên bản đã 
+đo, còn kiểm thử hồi quy kiểm tra những quy tắc xử lý cụ thể. Khả năng nhận dạng 
+vẫn phụ thuộc chất lượng ảnh; vì vậy mục tiêu hỗ trợ giảm nhập liệu đã có cơ sở, 
+nhưng chưa đủ căn cứ để khẳng định thay thế hoàn toàn thao tác kiểm tra thủ công.
+Đối với xuất ảnh và truy vết, sản phẩm đã giữ ảnh nguồn, tạo tên tránh trùng và lưu 
+kết quả từng ảnh. Bản chụp dữ liệu giúp tra cứu lại các giá trị đã dùng. Giới hạn còn 
+lại là chưa có cơ chế tự tiếp tục một lần xuất bị gián đoạn và chưa hỗ trợ nhiều tiến 
+trình xuất đồng thời. Cửa sổ lịch sử hiện tra cứu theo đợt, chưa có bộ lọc nâng cao.
+Đối với báo cáo, sản phẩm đã tổng hợp một đợt và đối chiếu hai đợt theo lý trình–
+làn. Kết quả giúp phân biệt chênh lệch số lượng với mất tệp, nhưng không đánh giá 
+chất lượng ảnh hay đủ góc chụp. Phần phân tích và thiết kế đã mô tả các chức năng, dữ 
+liệu và môđun tương ứng với sản phẩm. Những nội dung cần tiếp tục làm là mở rộng 
+dữ liệu kiểm tra, khảo sát người dùng và đo lại OCR khi thay đổi phiên bản.
+5.6. Quy trình vận hành sản phẩm
+Một phiên làm việc hoàn chỉnh bắt đầu từ lựa chọn dự án và đợt, kết thúc khi dữ liệu 
+đã được lưu, các ảnh kết quả được kiểm tra và báo cáo Excel được tạo nếu cần. Các 
+bước dưới đây kết nối các màn hình ở mục 5.2 thành một quy trình sử dụng liên tục.
+Trước khi làm việc, người dùng chuẩn bị môi trường và mô hình OCR rồi khởi 
+động ứng dụng. Sau đó, chọn đúng dự án và đợt khảo sát. Việc xác định phạm vi cần 
+
+TRANG 76
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 76
+thực hiện trước khi quét, vì cùng một thư mục có thể được dùng trong các công việc 
+khác nhau và dữ liệu được lưu theo đợt đang mở.
+Người dùng chọn thư mục nguồn và theo dõi quá trình nhận dạng. Chương trình 
+không duyệt đệ quy các thư mục con, nên ảnh cần xử lý phải nằm trong thư mục đã 
+chọn. Khi có kết quả, người dùng mở ảnh gốc để đối chiếu các trường chưa rõ, sửa lý 
+trình, ngày và làn rồi xem lại tên dự kiến sau khi thay đổi quy tắc tạo tên.
+Tiếp theo, người dùng chọn thư mục đích và xác nhận xuất. Cần kiểm tra tên thực 
+tế trong lịch sử, vì tên có thể được thêm hậu tố nếu đã tồn tại. Với những ảnh thất bại 
+hoặc chưa xác nhận, cần xem lỗi và tình trạng tệp trước khi xuất lại; không chỉ dựa 
+vào tổng số tệp trong thư mục kết quả.
+Sau khi dữ liệu ổn định, người dùng có thể tạo báo cáo cho đợt hiện tại hoặc chọn 
+một đợt tham chiếu. Các mục thiếu khóa, thiếu số lượng và mất tệp cần được đọc riêng 
+để xác định việc cần xử lý. Cuối phiên làm việc, lưu thông tin rồi đóng ứng dụng trước 
+khi sao lưu cơ sở dữ liệu cùng các thư mục ảnh liên quan.
+5.6.1. Xử lý các tình huống thường gặp
+Nếu mở lại đợt nhưng không thấy ảnh nguồn, trước tiên kiểm tra tệp có bị di chuyển 
+hoặc đổi tên ngoài ứng dụng hay không. Bản ghi trong SQLite không chứa nội dung 
+ảnh, do đó việc còn thông tin trên bảng không chứng minh tệp vẫn tồn tại. Cần tìm lại 
+tệp hoặc bản xuất còn tồn tại trước khi thực hiện các thao tác phụ thuộc ảnh.
+Nếu ảnh chưa có lý trình hoặc có nhiều ứng viên mâu thuẫn, mở ảnh gốc và xem chi 
+tiết OCR để xác định thông tin. Khi sửa lý trình, ngày hoặc làn, tên dự kiến có thể 
+được tính lại theo cấu hình; vì vậy cần xem lại tên cuối cùng. Trường hợp tên nhập thủ 
+công không phù hợp, chương trình có thể chỉ phản ánh lỗi ở bước xuất, do bộ kiểm tra 
+tên chưa bao phủ mọi quy tắc nghiệp vụ.
+Nếu lần xuất có mục Chưa xác nhận, cần kiểm tra cả lịch sử và thư mục đích. Trạng 
+thái này có thể xuất hiện khi tác vụ bị gián đoạn giữa sao chép tệp và cập nhật dữ liệu. 
+Xuất lại có thể tạo tên mang hậu tố, vì vậy không nên coi mỗi tệp trong thư mục kết 
+quả là một ảnh khảo sát độc lập khi thống kê.
+5.6.2. Điều kiện bàn giao và phạm vi sử dụng
+Gói bàn giao cần có mã nguồn, hướng dẫn khởi động, danh sách thư viện, mô hình 
+OCR đã chuẩn bị, tệp cấu hình viết tắt và dữ liệu minh họa. Người sử dụng cần được 
+hướng dẫn sự khác nhau giữa lưu thông tin và xuất ảnh, giữa ảnh trong đợt và bản sao 
+đã xuất, cũng như giữa thời điểm xử lý và ngày chụp.
+Sản phẩm hiện phục vụ xử lý ảnh cục bộ trên một máy. Người phụ trách vẫn cần kiểm 
+tra nội dung, góc chụp và chất lượng hồ sơ. Khả năng sử dụng ở quy mô lớn cần được 
+đánh giá thêm về dữ liệu, hiệu năng và phục hồi.
+
+TRANG 77
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 77
+KẾT LUẬN
+Đồ án đã xây dựng ChainageTag nhằm hỗ trợ tổ chức và xử lý ảnh khảo sát hiện 
+trường trên máy tính cá nhân. Các công việc hoàn thành gồm mô tả bài toán, xác định 
+yêu cầu, phân tích theo hướng chức năng, xây dựng mô hình dữ liệu và thiết kế các 
+thành phần giao diện, OCR, lưu trữ, xuất ảnh và báo cáo. Hệ thống có 5 nhóm chức 
+năng, 18 chức năng lá và 6 thực thể dữ liệu nghiệp vụ.
+Về triển khai, ứng dụng cho phép tạo và mở đợt khảo sát, bổ sung ảnh mới, nhận dạng 
+và hiệu chỉnh lý trình/ngày/làn, tạo tên dự kiến, lưu thông tin, xuất bản sao và tra cứu 
+lịch sử. Báo cáo Excel hỗ trợ tổng hợp một đợt hoặc đối chiếu hai đợt cùng dự án. Cơ 
+chế lưu bản chụp thông tin giúp giữ lại dữ liệu tại thời điểm xử lý và xuất, đồng thời 
+phân biệt ảnh khảo sát với các bản sao kết quả.
+Về kiểm chứng, 28 ca kiểm thử chức năng và hồi quy đạt trong lần kiểm tra ngày 
+11/11/2026. Hồ sơ OCR đã lưu cho thấy phiên bản sau cải tiến đạt 70/80 lý trình đúng 
+ở bộ chính và 10/12 ở bộ bổ sung. Các số liệu này được sử dụng với giới hạn phiên 
+bản và dữ liệu cụ thể; không coi là bảo đảm nhận dạng đúng trên mọi ảnh hoặc là phép 
+đo mới của mã hiện tại.
+Những hạn chế chính là độ chính xác còn phụ thuộc chất lượng ảnh, khả năng nhận 
+dạng làn cần cải thiện, đường dẫn lưu có thể mất hiệu lực khi ảnh bị di chuyển và đối 
+chiếu hiện mới dừng ở số lượng theo vị trí. Hệ thống cũng chưa có phân quyền, đồng 
+bộ nhiều máy và bộ kiểm tra đầy đủ cho tên nhập thủ công. Các giới hạn này được 
+phản ánh trong yêu cầu, thiết kế và đánh giá thay vì coi là chức năng đã hoàn thành.
+Hướng phát triển trước mắt là xây dựng bộ ảnh kiểm tra đa dạng hơn, chạy lại phép đo 
+OCR cho mỗi phiên bản, cải tiến nhận dạng làn và bổ sung kiểm tra dữ liệu đầu vào. 
+Tiếp theo có thể hỗ trợ tìm lại tệp di chuyển, nhận biết ảnh trùng bằng mã băm, quản 
+lý danh mục vị trí/góc chụp và bổ sung thống kê chất lượng dữ liệu. Nếu nhu cầu thực 
+tế mở rộng nhiều người dùng, cần thiết kế lại cơ chế chia sẻ dữ liệu, xác thực, phân 
+quyền và sao lưu có kiểm soát.
+
+TRANG 78
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 78
+TÀI LIỆU THAM KHẢO
+Các tài liệu tiếng Việt
+[1] Hướng dẫn viết báo cáo học phần Đồ án Khoa học máy tính. Tài liệu học phần do 
+người thực hiện cung cấp, 5 trang, không ghi năm. Tệp: HƯỚNG DẪN ĐỒ ÁN 
+KHMT.pdf.
+[2] Hồ sơ mã nguồn và hướng dẫn sử dụng ChainageTag. Các tệp main.py, 
+project_ui.py, project_store.py, ocr_engine.py, file_renamer.py, excel_report.py, 
+adaptive_table.py và HUONG_DAN.md. Phiên bản trong thư mục đồ án được đối 
+chiếu ngày 11/11/2026.
+[3] Hồ sơ kiểm tra OCR của ChainageTag, ngày 16/10/2026. 
+OCR_BENCHMARK.md; comparison_final.json; comparison_holdout.json; 
+benchmark_ground_truth.json; holdout_labels.json. Tài liệu và dữ liệu thực nghiệm 
+nội bộ của đề tài.
+Các tài liệu từ Internet
+[4] JaidedAI. EasyOCR – tài liệu dự án chính thức. 
+https://github.com/JaidedAI/EasyOCR. Ngày truy cập: 12/11/2026.
+[5] Python Software Foundation. tkinter — Python interface to Tcl/Tk. 
+https://docs.python.org/3/library/tkinter.html. Ngày truy cập: 12/11/2026.
+[6] Tom Schimansky. CustomTkinter Documentation Introduction. 
+https://customtkinter.tomschimansky.com/documentation/. Ngày truy cập: 12/11/2026.
+[7] SQLite. SQLite Foreign Key Support. https://sqlite.org/foreignkeys.html. Ngày 
+truy cập: 12/11/2026.
+[8] Python Software Foundation. sqlite3 — DB-API 2.0 interface for SQLite 
+databases. https://docs.python.org/3/library/sqlite3.html. Ngày truy cập: 12/11/2026.
+[9] Pillow. Pillow (PIL Fork) documentation. https://pillow.readthedocs.io/en/stable/. 
+Ngày truy cập: 12/11/2026.
+[10] openpyxl. A Python library to read/write Excel 2010 xlsx/xlsm files. 
+https://openpyxl.readthedocs.io/en/stable/. Ngày truy cập: 12/11/2026.
+[11] Lương Xuân Bách. Notebook SoSanhOCR.ipynb và các hình thử nghiệm lựa 
+chọn OCR trong bản thảo đồ án. Hồ sơ nghiên cứu nội bộ của đề tài, 2026; notebook 
+lưu mã xử lý nhưng không lưu đầu ra các ô.
+
+TRANG 79
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 79
+PHỤ LỤC A. LƯỢC ĐỒ CƠ SỞ DỮ LIỆU
+Lược đồ được trích từ project_store.py. Đoạn mã bên dưới là tài liệu thiết kế, không 
+thực thi trên cơ sở dữ liệu đang sử dụng.
+PRAGMA foreign_keys = ON;
+CREATE TABLE IF NOT EXISTS projects (
+id INTEGER PRIMARY KEY, name TEXT NOT NULL, created_at TEXT NOT 
+NULL);
+CREATE TABLE IF NOT EXISTS surveys (
+id INTEGER PRIMARY KEY, project_id INTEGER NOT NULL REFERENCES 
+projects(id),
+name TEXT NOT NULL, created_at TEXT NOT NULL, settings TEXT NOT NULL 
+DEFAULT '{}',
+UNIQUE(project_id, name));
+CREATE TABLE IF NOT EXISTS images (
+id INTEGER PRIMARY KEY, survey_id INTEGER NOT NULL REFERENCES 
+surveys(id),
+source_path TEXT NOT NULL, payload TEXT NOT NULL, updated_at TEXT NOT 
+NULL,
+UNIQUE(survey_id, source_path));
+CREATE TABLE IF NOT EXISTS events (
+id INTEGER PRIMARY KEY, image_id INTEGER NOT NULL REFERENCES 
+images(id),
+occurred_at TEXT NOT NULL, action TEXT NOT NULL, snapshot TEXT NOT 
+NULL);
+CREATE TABLE IF NOT EXISTS exports (
+id INTEGER PRIMARY KEY, survey_id INTEGER NOT NULL REFERENCES 
+surveys(id),
+created_at TEXT NOT NULL, destination TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS export_items (
+id INTEGER PRIMARY KEY, export_id INTEGER NOT NULL REFERENCES 
+exports(id),
+image_id INTEGER NOT NULL REFERENCES images(id), snapshot TEXT NOT 
+NULL,
+requested_name TEXT NOT NULL, actual_path TEXT, status TEXT NOT NULL,
+error TEXT, updated_at TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS events_image ON events(image_id);
+CREATE INDEX IF NOT EXISTS exports_survey ON exports(survey_id);
+CREATE INDEX IF NOT EXISTS export_items_image ON export_items(image_id);
+PRAGMA user_version = 1;
+
+TRANG 80
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 80
+PHỤ LỤC B. HƯỚNG DẪN SỬ DỤNG VÀ KIỂM CHỨNG
+B.1. Quy trình sử dụng
+Bước 1. Chuẩn bị môi trường Python với các thư viện cần thiết và mô hình EasyOCR. 
+Mở ứng dụng bằng run.bat hoặc bộ khởi động đã thiết lập.
+Bước 2. Chọn Dự án / Đợt, tạo hoặc chọn dự án, tạo hoặc chọn đợt rồi mở đợt khảo 
+sát.
+Bước 3. Chọn thư mục ảnh nguồn và thực hiện quét. Các ảnh cùng đường dẫn đã ghi 
+nhận trong đợt được giữ nguyên.
+Bước 4. Kiểm tra từng dòng, mở ảnh nguồn khi cần; sửa lý trình, ngày, làn hoặc tên dự 
+kiến. Chọn thành phần và thứ tự tên phù hợp.
+Bước 5. Chọn thư mục đích, bấm Lưu ảnh đã đổi tên và xác nhận. Xem kết quả xuất, 
+kiểm tra các dòng thất bại hoặc chưa xác nhận.
+Bước 6. Mở Lịch sử để xem các lần xử lý/xuất; chọn Báo cáo Excel để lập báo cáo 
+riêng hoặc đối chiếu với đợt khác cùng dự án.
+Bước 7. Khi sao lưu, đóng ứng dụng rồi sao chép thư mục data cùng ảnh nguồn và ảnh 
+đã xuất. Giữ hoặc kiểm tra lại đường dẫn khi phục hồi.
+B.2. Danh mục minh chứng và khả năng tái lập
+Hồ sơ kiểm chứng gồm tệp moi_truong_va_kiem_thu.json ghi môi trường và số ca 
+kiểm thử, cùng ket_qua_kiem_thu.txt ghi kết quả chi tiết. Các tệp này nằm trong thư 
+mục minh_chung của hồ sơ báo cáo và cho biết căn cứ của phần kiểm thử ngày 
+11/11/2026.
+Các ảnh giao diện 01–07 và tệp Bao_cao_Excel_minh_hoa.xlsx được dùng để 
+minh họa thao tác sản phẩm. Dữ liệu trong đó được chuẩn bị riêng cho minh họa, 
+không phải kết quả của một lần quét OCR mới. Các sơ đồ được lưu trong thư mục 
+bieu_do; bản vẽ của sinh viên được giữ trong bản báo cáo đã biên tập.
+Hai tệp comparison_final.json và comparison_holdout.json trong 
+benchmark_results lưu kết quả bộ 80 ảnh và 12 ảnh bổ sung. Khi muốn đo lại, cần 
+dùng đúng bộ ảnh, nhãn và ghi rõ phiên bản chương trình. Kết quả lần đo mới phải 
+được lưu riêng để có thể đối chiếu, không thay thế số liệu cũ mà không ghi nhận điều 
+kiện thay đổi.
+Mã SHA-256 giúp phân biệt phiên bản nguồn, không dùng để khẳng định hai lần đo có 
+cùng điều kiện máy. Phiên bản sau cải tiến trong benchmark: 
+92f44315b39f30e4710d7ee8fb78870dda9fbbe5c973c2d6ec3882772c056fdd.
+Phiên bản ocr_engine.py tại lần kiểm tra báo cáo: 
+6a9f5af76b267091f5af1ae3e2dbe35e3dd807addafdadd41d16d14dbeaa8d6c. Hai mã 
+
+TRANG 81
+Đồ án Khoa học máy tính
+Lương Xuân Bách – DCCTCT 67-07B 81
+khác nhau; cần đo lại trên cùng bộ ảnh trước khi cập nhật kết luận về độ chính xác của 
+phiên bản hiện tại.
+B.3. Đối chiếu với hướng dẫn học phần
+Báo cáo giữ năm chương theo bố cục của đề tài. Chương 1 trình bày tổng quan, 
+Chương 2 trình bày lý thuyết và công nghệ. Nội dung khảo sát trong hướng dẫn học 
+phần được đưa vào mục 3.1; phân tích chức năng và dữ liệu được trình bày tiếp ở mục 
+3.2 và 3.3.
+Chương 4 trình bày thiết kế theo hướng chức năng, gồm tổng thể, giao diện, kiểm 
+soát, tệp dữ liệu và chương trình. Chương 5 tập trung vào sản phẩm, giao diện và kết 
+quả thực nghiệm. Kết luận đánh giá công việc đã thực hiện và hướng phát triển, còn tài 
+liệu tham khảo và phụ lục cung cấp nguồn kiểm chứng cùng lược đồ SQL.

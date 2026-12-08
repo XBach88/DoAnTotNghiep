@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1360" role="img">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="40" y="40" width="520" height="290" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="254.75" y="176.96" font-family="Arial, sans-serif" font-size="28" font-weight="normal">DỰ ÁN</text>
+<text x="150.75" y="211.96" font-family="Arial, sans-serif" font-size="28" font-weight="normal">Mã dự án, tên, ngày tạo</text>
+<rect x="840" y="40" width="520" height="290" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="995.00390625" y="159.46" font-family="Arial, sans-serif" font-size="28" font-weight="normal">ĐỢT KHẢO SÁT</text>
+<text x="941.25" y="194.46" font-family="Arial, sans-serif" font-size="28" font-weight="normal">Mã đợt, tên đợt, ngày tạo</text>
+<text x="991.25" y="229.46" font-family="Arial, sans-serif" font-size="28" font-weight="normal">Thiết lập làm việc</text>
+<rect x="40" y="490" width="520" height="290" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="196.25" y="591.96" font-family="Arial, sans-serif" font-size="28" font-weight="normal">ẢNH KHẢO SÁT</text>
+<text x="122.25" y="626.96" font-family="Arial, sans-serif" font-size="28" font-weight="normal">Mã ảnh, đường dẫn, tên gốc</text>
+<text x="110.265625" y="661.96" font-family="Arial, sans-serif" font-size="28" font-weight="normal">Lý trình, ngày, làn, tên dự kiến</text>
+<text x="120.75" y="696.96" font-family="Arial, sans-serif" font-size="28" font-weight="normal">Kết quả OCR, ngày cập nhật</text>
+<rect x="840" y="490" width="520" height="290" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="998.75390625" y="609.46" font-family="Arial, sans-serif" font-size="28" font-weight="normal">LẦN XUẤT ẢNH</text>
+<text x="961.25" y="644.46" font-family="Arial, sans-serif" font-size="28" font-weight="normal">Mã lần xuất, thời điểm</text>
+<text x="1013.5" y="679.46" font-family="Arial, sans-serif" font-size="28" font-weight="normal">Thư mục đích</text>
+<rect x="40" y="940" width="520" height="290" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="196.0" y="1059.46" font-family="Arial, sans-serif" font-size="28" font-weight="normal">SỰ KIỆN XỬ LÝ</text>
+<text x="164.5" y="1094.46" font-family="Arial, sans-serif" font-size="28" font-weight="normal">Mã sự kiện, thời điểm</text>
+<text x="109.0" y="1129.46" font-family="Arial, sans-serif" font-size="28" font-weight="normal">Thao tác, thông tin tại lúc xử lý</text>
+<rect x="840" y="940" width="520" height="290" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="1000.7578125" y="1041.96" font-family="Arial, sans-serif" font-size="28" font-weight="normal">CHI TIẾT XUẤT</text>
+<text x="955.5" y="1076.96" font-family="Arial, sans-serif" font-size="28" font-weight="normal">Mã chi tiết, tên yêu cầu</text>
+<text x="914.5" y="1111.96" font-family="Arial, sans-serif" font-size="28" font-weight="normal">Đường dẫn thực tế, trạng thái</text>
+<text x="948.75" y="1146.96" font-family="Arial, sans-serif" font-size="28" font-weight="normal">Lỗi, thông tin tại lúc xuất</text>
+<polyline points="560,185 840,185" fill="none" stroke="#334155" stroke-width="2"/>
+<rect x="568" y="151" width="18.5" height="32" fill="white"/>
+<text x="570" y="172.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">1</text>
+<rect x="763" y="150" width="51.5" height="32" fill="white"/>
+<text x="765" y="171.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">0..N</text>
+<polyline points="840,260 700,380 300,380 300,490" fill="none" stroke="#334155" stroke-width="2"/>
+<rect x="848" y="226" width="18.5" height="32" fill="white"/>
+<text x="850" y="247.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">1</text>
+<rect x="223" y="455" width="51.5" height="32" fill="white"/>
+<text x="225" y="476.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">0..N</text>
+<polyline points="1100,330 1100,490" fill="none" stroke="#334155" stroke-width="2"/>
+<rect x="1108" y="338" width="18.5" height="32" fill="white"/>
+<text x="1110" y="359.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">1</text>
+<rect x="1023" y="455" width="51.5" height="32" fill="white"/>
+<text x="1025" y="476.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">0..N</text>
+<polyline points="300,780 300,940" fill="none" stroke="#334155" stroke-width="2"/>
+<rect x="308" y="788" width="18.5" height="32" fill="white"/>
+<text x="310" y="809.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">1</text>
+<rect x="223" y="905" width="51.5" height="32" fill="white"/>
+<text x="225" y="926.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">0..N</text>
+<polyline points="1100,780 1100,940" fill="none" stroke="#334155" stroke-width="2"/>
+<rect x="1108" y="788" width="18.5" height="32" fill="white"/>
+<text x="1110" y="809.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">1</text>
+<rect x="1023" y="905" width="51.5" height="32" fill="white"/>
+<text x="1025" y="926.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">0..N</text>
+<polyline points="560,700 700,850 840,1030" fill="none" stroke="#334155" stroke-width="2"/>
+<rect x="568" y="666" width="18.5" height="32" fill="white"/>
+<text x="570" y="687.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">1</text>
+<rect x="763" y="995" width="51.5" height="32" fill="white"/>
+<text x="765" y="1016.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">0..N</text>
+</svg>

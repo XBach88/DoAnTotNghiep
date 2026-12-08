@@ -1,0 +1,13 @@
+BẢN BÁO CÁO ĐÃ HOÀN THIỆN – LƯƠNG XUÂN BÁCH
+
+Bản Word và PDF có 83 trang, tính toàn bộ bìa, danh mục, nội dung, tài liệu tham khảo và phụ lục. Đã kiểm tra phân trang bằng Microsoft Word và đối chiếu bản PDF.
+
+Bố cục: Chương 1 Tổng quan; Chương 2 Cơ sở lý thuyết và công nghệ; Chương 3 Phân tích hệ thống; Chương 4 Thiết kế hệ thống; Chương 5 Sản phẩm và kết quả thực nghiệm. Phần khảo sát trong hướng dẫn PDF được đưa vào mục 3.1 để giữ bố cục năm chương theo yêu cầu.
+
+Đã chỉnh sửa: giữ nội dung nền tảng chương 1–2 và hệ thống hình liên quan; sửa sai thuật ngữ và phạm vi chức năng; giữ nguyên dữ liệu ảnh của 13 sơ đồ phân tích do sinh viên vẽ lại; bổ sung diễn giải, bảng luồng dữ liệu, quan hệ và thiết kế SQLite; hoàn thiện chương sản phẩm, giao diện, hướng dẫn vận hành, kết quả kiểm thử và đánh giá. Đã loại nội dung bán laptop của mẫu cũ; thay kết luận và nguồn tham khảo; tạo lại mục lục và danh mục hình/bảng, sửa số chương và tham chiếu.
+
+Định dạng: A4, Times New Roman 13, giãn dòng chính xác 18 pt; lề trái 3 cm, trên/dưới/phải 2 cm; tiêu đề theo cấp; có đầu trang, chân trang và số trang.
+
+Căn cứ số liệu: 28 ca kiểm thử là kết quả trong nhật ký ngày 11/11/2026. Benchmark 80 và 12 ảnh là kết quả đã lưu, không phải phép đo lại OCR trong lần biên tập này. Thử nghiệm chọn engine trên 100 ảnh được giữ từ hình bản thảo, có ghi rõ notebook không lưu đầu ra để tránh coi đó là kết quả đã tái lập. Ảnh giao diện sử dụng dữ liệu minh họa được đánh dấu trong báo cáo.
+
+Bản gốc Đồ án_LuongXuanBach_2221050484.docx vẫn được giữ nguyên. Hồ sơ kiểm tra và ảnh xem trước nằm trong bao_cao_do_an/ban_hoan_thien_bach.

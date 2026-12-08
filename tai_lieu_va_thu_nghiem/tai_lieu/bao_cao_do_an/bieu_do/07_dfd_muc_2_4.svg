@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1430" role="img">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="570" y="175.0" width="280" height="180" rx="16" fill="#EFF6FF" stroke="#334155" stroke-width="2"/>
+<text x="691.25" y="240.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">4.1</text>
+<text x="599.0078125" y="274.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">Tiếp nhận yêu cầu</text>
+<text x="667.25" y="308.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">tra cứu</text>
+<rect x="15" y="210.0" width="190" height="110" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="100.5" y="240.82" font-family="Arial, sans-serif" font-size="26" font-weight="normal">U</text>
+<text x="54.25" y="273.82" font-family="Arial, sans-serif" font-size="26" font-weight="normal">Người sử</text>
+<text x="81.0" y="306.82" font-family="Arial, sans-serif" font-size="26" font-weight="normal">dụng</text>
+<polyline points="205,237.0 235,195.0 540,195.0 570,237.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polygon points="570,237.0 559.4721568651357,231.2411356216966 567.9668611993987,225.17348966865163" fill="#334155"/>
+<rect x="570" y="625.0" width="280" height="180" rx="16" fill="#EFF6FF" stroke="#334155" stroke-width="2"/>
+<text x="691.25" y="707.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">4.2</text>
+<text x="597.5" y="741.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">Đọc dữ liệu lịch sử</text>
+<polyline points="1330,616.0 1580,616.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polyline points="1330,696.0 1580,696.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polyline points="1330,616.0 1330,696.0" fill="none" stroke="#334155" stroke-width="2"/>
+<text x="1438.25" y="648.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">D4</text>
+<text x="1380.5" y="681.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">Lịch sử xử lý</text>
+<polyline points="1330,656.0 1285,680.0 915,680.0 850,706.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polygon points="850,706.0 858.0940240240641,697.1407237825049 861.9710354777671,706.8332524167625" fill="#334155"/>
+<polyline points="1330,731.0 1580,731.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polyline points="1330,811.0 1580,811.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polyline points="1330,731.0 1330,811.0" fill="none" stroke="#334155" stroke-width="2"/>
+<text x="1438.25" y="763.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">D5</text>
+<text x="1359.0" y="796.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">Lịch sử xuất ảnh</text>
+<polyline points="1330,771.0 1285,798.0 915,798.0 850,724.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polygon points="850,724.0 861.0524697083123,728.6736402671622 853.2093371575097,735.5628783185429" fill="#334155"/>
+<rect x="570" y="1075.0" width="280" height="180" rx="16" fill="#EFF6FF" stroke="#334155" stroke-width="2"/>
+<text x="691.25" y="1157.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">4.3</text>
+<text x="620.75" y="1191.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">Hiển thị lịch sử</text>
+<rect x="15" y="1110.0" width="190" height="110" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="100.5" y="1140.82" font-family="Arial, sans-serif" font-size="26" font-weight="normal">U</text>
+<text x="54.25" y="1173.82" font-family="Arial, sans-serif" font-size="26" font-weight="normal">Người sử</text>
+<text x="81.0" y="1206.82" font-family="Arial, sans-serif" font-size="26" font-weight="normal">dụng</text>
+<polyline points="570,1193.0 540,1270.0 235,1270.0 205,1193.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polygon points="205,1193.0 213.78616600074923,1201.173327780487 204.0591807772853,1204.963062283135" fill="#334155"/>
+<polyline points="710,355.0 710,625.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polygon points="710,625.0 704.7804135906653,614.1946347717678 715.2195864093347,614.1946347717678" fill="#334155"/>
+<polyline points="710,805.0 710,1075.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polygon points="710,1075.0 704.7804135906653,1064.1946347717678 715.2195864093347,1064.1946347717678" fill="#334155"/>
+<rect x="251.0" y="121.0" width="274.0" height="32" fill="white"/>
+<text x="253.0" y="142.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">Mã đợt và yêu cầu xem</text>
+<rect x="347.5" y="154.0" width="81.0" height="32" fill="white"/>
+<text x="349.5" y="175.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">lịch sử</text>
+<rect x="927.5" y="640.0" width="345.0" height="34" fill="white"/>
+<text x="929.5" y="662.96" font-family="Arial, sans-serif" font-size="28" font-weight="normal">Sự kiện xử lý ảnh trong đợt</text>
+<rect x="951.5" y="723.0" width="297.0" height="34" fill="white"/>
+<text x="953.5" y="745.96" font-family="Arial, sans-serif" font-size="28" font-weight="normal">Các lần xuất và kết quả</text>
+<rect x="1042.0" y="758.0" width="116.0" height="34" fill="white"/>
+<text x="1044.0" y="780.96" font-family="Arial, sans-serif" font-size="28" font-weight="normal">từng ảnh</text>
+<rect x="241.25" y="1196.0" width="293.5" height="32" fill="white"/>
+<text x="243.25" y="1217.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">Bảng lịch sử xử lý và lịch</text>
+<rect x="342.75" y="1229.0" width="90.5" height="32" fill="white"/>
+<text x="344.75" y="1250.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">sử xuất</text>
+<rect x="569.25" y="473.0" width="281.5" height="33" fill="white"/>
+<text x="571.25" y="495.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">Phạm vi tra cứu lịch sử</text>
+<rect x="567.25" y="923.0" width="285.5" height="33" fill="white"/>
+<text x="569.25" y="945.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">Dữ liệu lịch sử theo đợt</text>
+</svg>

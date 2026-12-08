@@ -1,0 +1,2129 @@
+[
+  {
+    "id": 0,
+    "title": "Các thuật ngữ sử dụng trong báo cáo",
+    "rows": [
+      [
+        "Viết tắt",
+        "Tên đầy đủ / ý nghĩa"
+      ],
+      [
+        "OCR",
+        "Optical Character Recognition – nhận dạng ký tự quang học"
+      ],
+      [
+        "CSDL",
+        "Cơ sở dữ liệu"
+      ],
+      [
+        "BFD",
+        "Business Function Diagram – biểu đồ phân cấp chức năng"
+      ],
+      [
+        "DFD",
+        "Data Flow Diagram – biểu đồ luồng dữ liệu"
+      ],
+      [
+        "ER",
+        "Entity–Relationship – mô hình thực thể liên kết"
+      ],
+      [
+        "GUI",
+        "Graphical User Interface – giao diện đồ họa"
+      ],
+      [
+        "CPU",
+        "Central Processing Unit – bộ xử lý trung tâm"
+      ],
+      [
+        "GPU",
+        "Graphics Processing Unit – bộ xử lý đồ họa"
+      ],
+      [
+        "EXIF",
+        "Exchangeable Image File Format – siêu dữ liệu ảnh"
+      ],
+      [
+        "SQL",
+        "Structured Query Language – ngôn ngữ truy vấn có cấu trúc"
+      ],
+      [
+        "JSON",
+        "JavaScript Object Notation – định dạng trao đổi dữ liệu"
+      ],
+      [
+        "ROI",
+        "Region of Interest – vùng quan tâm"
+      ],
+      [
+        "UTC",
+        "Coordinated Universal Time – giờ quốc tế phối hợp"
+      ],
+      [
+        "PK / FK",
+        "Primary Key / Foreign Key – khóa chính / khóa ngoại"
+      ],
+      [
+        "GT",
+        "Ground truth – nhãn đối chiếu được xác lập trước phép đo"
+      ]
+    ]
+  },
+  {
+    "id": 1,
+    "title": "Bảng 2.1. Các chỉ tiêu đánh giá sử dụng trong đề tài",
+    "rows": [
+      [
+        "Chỉ tiêu",
+        "Cách tính và ý nghĩa"
+      ],
+      [
+        "Tỷ lệ đúng lý trình",
+        "Số ảnh có lý trình trùng nhãn chuẩn / tổng số ảnh có nhãn lý trình."
+      ],
+      [
+        "Số kết quả sai được chấp nhận",
+        "Số ảnh có lý trình không rỗng nhưng khác nhãn chuẩn."
+      ],
+      [
+        "Số ảnh cần kiểm tra",
+        "Số ảnh chưa trả được lý trình; được tách khỏi nhóm sai được chấp nhận."
+      ],
+      [
+        "Tỷ lệ đúng đồng thời",
+        "Số ảnh đúng cả lý trình, ngày và làn / số ảnh có đủ ba nhãn."
+      ],
+      [
+        "Thời gian xử lý trung bình",
+        "Tổng thời gian quét / số ảnh; ghi riêng thời gian nạp mô hình."
+      ]
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Bảng 3.1. Nguồn thông tin khảo sát và giá trị sử dụng",
+    "rows": [
+      [
+        "Nguồn",
+        "Thông tin khai thác",
+        "Giới hạn"
+      ],
+      [
+        "Ảnh và bảng nhãn kiểm tra",
+        "Dạng chữ trên ảnh, lý trình, ngày, mã làn và tình huống OCR khó.",
+        "Chỉ phản ánh tập ảnh được cung cấp."
+      ],
+      [
+        "HUONG_DAN.md và tài liệu OCR",
+        "Luồng sử dụng, quy tắc nghiệp vụ và phương pháp đo đã áp dụng.",
+        "Cần kiểm tra lại với mã nguồn hiện tại."
+      ],
+      [
+        "Mã nguồn và lược đồ SQLite",
+        "Chức năng thực tế, điều kiện kiểm tra, dữ liệu lưu và giới hạn triển khai.",
+        "Không thay thế ý kiến xác nhận của người dùng nghiệp vụ."
+      ],
+      [
+        "Chạy thử với dữ liệu minh họa",
+        "Khả năng tạo/mở đợt, hiệu chỉnh, lưu, xuất và tra cứu.",
+        "Không được coi là phỏng vấn hoặc nghiệm thu tại đơn vị thực tế."
+      ]
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Bảng 3.2. Vai trò trong quy trình nghiệp vụ",
+    "rows": [
+      [
+        "Vai trò",
+        "Nhiệm vụ",
+        "Sản phẩm bàn giao"
+      ],
+      [
+        "Người thu thập ảnh",
+        "Chụp ảnh tại hiện trường, tập hợp theo đợt và chuyển ảnh cho người xử lý.",
+        "Thư mục ảnh nguồn và thông tin đợt khảo sát."
+      ],
+      [
+        "Người xử lý ảnh",
+        "Tổ chức dự án/đợt, kiểm tra thông tin nhận dạng, hiệu chỉnh và xuất ảnh.",
+        "Thông tin ảnh đã lưu và bộ ảnh theo tên mới."
+      ],
+      [
+        "Người tổng hợp, kiểm tra",
+        "Tra cứu lịch sử, lập báo cáo và xem chênh lệch giữa các đợt.",
+        "Báo cáo Excel và danh sách vị trí cần kiểm tra/bổ sung."
+      ]
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Bảng 3.3. Các bước xử lý thủ công và điểm dễ sai sót",
+    "rows": [
+      [
+        "Bước",
+        "Công việc",
+        "Điểm cần kiểm soát"
+      ],
+      [
+        "1",
+        "Tiếp nhận và phân loại ảnh theo dự án, đợt.",
+        "Nhầm đợt, thiếu ảnh hoặc trùng đường dẫn trong danh sách."
+      ],
+      [
+        "2",
+        "Mở ảnh và đọc lý trình, ngày, làn.",
+        "Chữ mờ, nhầm chữ số hoặc không thống nhất mã làn."
+      ],
+      [
+        "3",
+        "Đặt tên và sao chép ảnh vào thư mục kết quả.",
+        "Trùng tên, ghi đè hoặc mất liên hệ với ảnh nguồn."
+      ],
+      [
+        "4",
+        "Tổng hợp số lượng và đối chiếu đợt trước.",
+        "Đếm bản sao như ảnh mới; không tách ảnh mất tệp khỏi ảnh chưa ghi nhận."
+      ],
+      [
+        "5",
+        "Kiểm tra lại thông tin đã chỉnh sửa.",
+        "Khó biết giá trị tại thời điểm xử lý nếu không có lịch sử."
+      ]
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Bảng 3.4. Dữ liệu vào và ra của quy trình đề xuất",
+    "rows": [
+      [
+        "Giai đoạn",
+        "Đầu vào",
+        "Đầu ra"
+      ],
+      [
+        "Chuẩn bị",
+        "Tên dự án, đợt và thư mục nguồn.",
+        "Phạm vi làm việc và danh sách ảnh mới."
+      ],
+      [
+        "Nhận dạng, kiểm tra",
+        "Ảnh và thiết lập tên.",
+        "Thông tin ảnh, cảnh báo và tên dự kiến."
+      ],
+      [
+        "Lưu, xuất",
+        "Thông tin đã kiểm tra và thư mục đích.",
+        "Dữ liệu lưu, bản sao ảnh và lịch sử xuất."
+      ],
+      [
+        "Tổng hợp",
+        "Đợt hiện tại và tham chiếu tùy chọn.",
+        "Báo cáo thống kê, đối chiếu và danh sách cần bổ sung."
+      ]
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Bảng 3.5. Yêu cầu chức năng và nhóm xử lý",
+    "rows": [
+      [
+        "Mã",
+        "Yêu cầu",
+        "Nhóm chức năng"
+      ],
+      [
+        "YC01",
+        "Tạo dự án, tạo đợt và mở lại đợt với dữ liệu đã lưu.",
+        "1. Quản lý dự án và đợt"
+      ],
+      [
+        "YC02",
+        "Bổ sung ảnh mới, không quét lại đường dẫn đã có trong cùng đợt.",
+        "2. Nhận dạng và cập nhật"
+      ],
+      [
+        "YC03",
+        "Trích xuất lý trình, ngày, làn; cho sửa và lựa chọn quy tắc tạo tên.",
+        "2. Nhận dạng và cập nhật"
+      ],
+      [
+        "YC04",
+        "Lưu thông tin hiện hành, cấu hình và lịch sử thay đổi.",
+        "2. Nhận dạng và cập nhật"
+      ],
+      [
+        "YC05",
+        "Sao chép ảnh theo tên mới, tránh trùng tên và ghi kết quả từng ảnh.",
+        "3. Xuất ảnh"
+      ],
+      [
+        "YC06",
+        "Tra cứu lịch sử xử lý và xuất theo đợt.",
+        "4. Tra cứu lịch sử"
+      ],
+      [
+        "YC07",
+        "Lập báo cáo riêng cho một đợt hoặc đối chiếu hai đợt cùng dự án.",
+        "5. Đối chiếu và báo cáo"
+      ],
+      [
+        "YC08",
+        "Tách số ảnh đã ghi nhận, ảnh còn tệp và ảnh thiếu thông tin đối chiếu.",
+        "5. Đối chiếu và báo cáo"
+      ]
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Bảng 3.6. Phạm vi và thành phần của bài toán",
+    "rows": [
+      [
+        "Thành phần",
+        "Phạm vi thực hiện"
+      ],
+      [
+        "Người sử dụng",
+        "Cán bộ/nhân viên xử lý ảnh hiện trường, trực tiếp tạo dự án, chọn đợt, quét ảnh, hiệu chỉnh và xuất kết quả."
+      ],
+      [
+        "Môi trường",
+        "Ứng dụng desktop Python; dữ liệu nghiệp vụ lưu trong SQLite; ảnh nguồn và ảnh kết quả lưu trong thư mục trên máy."
+      ],
+      [
+        "Đầu vào",
+        "Tên dự án, tên đợt, thư mục ảnh JPG/JPEG/PNG, thông tin hiệu chỉnh, thiết lập tên file và yêu cầu báo cáo."
+      ],
+      [
+        "Đầu ra",
+        "Kết quả OCR, tên dự kiến, bản sao ảnh theo tên mới, lịch sử xử lý/xuất và báo cáo .xlsx."
+      ],
+      [
+        "Giới hạn hiện tại",
+        "Chưa có tài khoản/phân quyền, đồng bộ nhiều máy, sửa/xóa dự án trên giao diện, phát hiện ảnh trùng nội dung hay quản lý danh mục góc chụp bắt buộc."
+      ]
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Bảng 3.7. Quy tắc nghiệp vụ",
+    "rows": [
+      [
+        "Mã",
+        "Quy tắc"
+      ],
+      [
+        "R01",
+        "Một dự án có nhiều đợt khảo sát. Tên đợt không trùng trong cùng dự án; dự án được nhận diện bằng mã, không chỉ bằng tên."
+      ],
+      [
+        "R02",
+        "Phải mở một đợt trước khi tiếp nhận ảnh. Cùng đường dẫn nguồn trong cùng đợt chỉ ghi nhận một ảnh; quét bổ sung bỏ qua đường dẫn đã có."
+      ],
+      [
+        "R03",
+        "OCR hỗ trợ lý trình, ngày và làn. Ngày EXIF được ưu tiên khi có; người dùng được sửa lý trình, ngày, làn và tên dự kiến."
+      ],
+      [
+        "R04",
+        "Khi tạo tên tự động, lý trình là thành phần bắt buộc; ngày và làn có thể bật/tắt. Có 6 thứ tự sắp xếp ba thành phần. Hiện việc xuất chọn các dòng có tên dự kiến không rỗng, chưa có bộ kiểm tra nghiệp vụ toàn diện cho tên do người dùng nhập."
+      ],
+      [
+        "R05",
+        "Xuất ảnh bằng sao chép, giữ nguyên file gốc. Nếu tên đích tồn tại thì thêm hậu tố _2, _3...; lịch sử lưu đường dẫn đã xuất thực tế."
+      ],
+      [
+        "R06",
+        "Thông tin ảnh được tự lưu và có nút lưu thủ công. Chỉ ghi sự kiện mới khi dữ liệu lưu có thay đổi; lịch sử giữ bản chụp thông tin ở thời điểm xử lý/xuất."
+      ],
+      [
+        "R07",
+        "Đối chiếu hai đợt khác nhau trong cùng dự án theo lý trình đã chuẩn hóa và mã làn. Ảnh thiếu/sai thông tin khóa đối chiếu được thống kê riêng."
+      ],
+      [
+        "R08",
+        "Một ảnh được coi là còn file nếu tìm thấy file nguồn hoặc ít nhất một bản xuất thành công. Xuất lại một ảnh không làm tăng số ảnh của đợt."
+      ],
+      [
+        "R09",
+        "Báo cáo có thể xuất không cần đợt tham chiếu. Kết quả đối chiếu và báo cáo được tính khi yêu cầu, chưa lưu thành các bảng riêng."
+      ]
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Bảng 3.8. Các nhóm chức năng chính và kết quả",
+    "rows": [
+      [
+        "Chức năng",
+        "Kết quả chính"
+      ],
+      [
+        "1. Quản lý dự án và đợt",
+        "Danh mục và đợt đang làm việc"
+      ],
+      [
+        "2. Nhận dạng và cập nhật",
+        "Thông tin ảnh, tên dự kiến và sự kiện xử lý"
+      ],
+      [
+        "3. Xuất ảnh",
+        "Ảnh sao chép và lịch sử xuất"
+      ],
+      [
+        "4. Tra cứu lịch sử",
+        "Bảng lịch sử theo đợt"
+      ],
+      [
+        "5. Đối chiếu và báo cáo",
+        "Báo cáo Excel; chênh lệch số lượng"
+      ]
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Bảng 3.9. Giải thích các kho dữ liệu D1–D6",
+    "rows": [
+      [
+        "Mã và tên kho",
+        "Nội dung",
+        "Nơi lưu thực tế"
+      ],
+      [
+        "D1 – Dự án",
+        "Mã, tên và thời điểm tạo dự án.",
+        "Bảng projects."
+      ],
+      [
+        "D2 – Đợt khảo sát",
+        "Dự án sở hữu, tên đợt, thời điểm và thiết lập làm việc.",
+        "Bảng surveys, gồm settings."
+      ],
+      [
+        "D3 – Thông tin ảnh",
+        "Đường dẫn, tên gốc, lý trình, ngày, làn, tên dự kiến và kết quả OCR.",
+        "Bảng images, gồm payload; không chứa nội dung tệp ảnh."
+      ],
+      [
+        "D4 – Lịch sử xử lý",
+        "Thời điểm, thao tác và thông tin ảnh ở từng lần ghi nhận/chỉnh sửa.",
+        "Bảng events."
+      ],
+      [
+        "D5 – Lịch sử xuất ảnh",
+        "Lần xuất, chi tiết ảnh, tên yêu cầu, đường dẫn thực tế, trạng thái và lỗi.",
+        "Hai bảng exports và export_items."
+      ],
+      [
+        "D6 – Tệp ảnh trên máy",
+        "Ảnh nguồn và các bản sao đã xuất.",
+        "Thư mục nguồn và thư mục kết quả ngoài SQLite."
+      ]
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Bảng 3.10. Dữ liệu vào và ra ở sơ đồ ngữ cảnh",
+    "rows": [
+      [
+        "Luồng",
+        "Nội dung"
+      ],
+      [
+        "C1. Người sử dụng → Hệ thống",
+        "Tên dự án mới; Mã dự án và tên đợt mới; Mã dự án và mã đợt cần mở; Thư mục ảnh nguồn và yêu cầu quét; Thông tin hiệu chỉnh và tùy chọn tên file; Yêu cầu xuất, thư mục đích và xác nhận; Mã đợt và yêu cầu xem lịch sử; Đợt hiện tại, đợt tham chiếu tùy chọn và nơi lưu Excel"
+      ],
+      [
+        "C2. Hệ thống → Người sử dụng",
+        "Kết quả tạo dự án; Kết quả tạo đợt; Thông tin đợt đang mở và bảng ảnh đã lưu; Thông báo tiếp nhận ảnh hoặc lỗi; Kết quả nhận dạng và tên ảnh dự kiến; Kết quả lưu thông tin; Thông báo điều kiện xuất chưa hợp lệ; Tổng kết xuất ảnh và thư mục kết quả; Bảng lịch sử xử lý và lịch sử xuất; Thông báo phạm vi báo cáo không hợp lệ; File báo cáo Excel và kết quả xuất báo cáo"
+      ]
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Bảng 3.11. Các luồng dữ liệu – DFD mức 1",
+    "rows": [
+      [
+        "Từ → Đến",
+        "Tên luồng trên hình",
+        "Nội dung chi tiết"
+      ],
+      [
+        "U → 1",
+        "Thông tin dự án, đợt; yêu cầu tạo / mở",
+        "Tên dự án mới; Mã dự án và tên đợt mới; Mã dự án và mã đợt cần mở"
+      ],
+      [
+        "1 → D1",
+        "Dự án mới",
+        "Bản ghi dự án mới"
+      ],
+      [
+        "1 → U",
+        "Kết quả tạo / mở; bảng ảnh đã lưu",
+        "Kết quả tạo dự án; Kết quả tạo đợt; Thông tin đợt đang mở và bảng ảnh đã lưu"
+      ],
+      [
+        "D1 → 1",
+        "Danh mục và thông tin dự án",
+        "Danh mục dự án; Thông tin dự án đã chọn"
+      ],
+      [
+        "D2 → 1",
+        "Danh mục đợt và thiết lập đã lưu",
+        "Danh mục đợt của dự án; Thông tin đợt và thiết lập đã lưu"
+      ],
+      [
+        "1 → D2",
+        "Đợt khảo sát mới",
+        "Bản ghi đợt mới"
+      ],
+      [
+        "D3 → 1",
+        "Ảnh đã lưu của đợt",
+        "Danh sách ảnh đã lưu của đợt"
+      ],
+      [
+        "U → 2",
+        "Thư mục, yêu cầu quét; hiệu chỉnh, tùy chọn tên",
+        "Thư mục ảnh nguồn và yêu cầu quét; Thông tin hiệu chỉnh và tùy chọn tên file"
+      ],
+      [
+        "D3 → 2",
+        "Đường dẫn và thông tin ảnh đã lưu",
+        "Đường dẫn ảnh đã ghi nhận trong đợt; Thông tin ảnh đã lưu để kiểm tra thay đổi"
+      ],
+      [
+        "D6 → 2",
+        "Nội dung ảnh và EXIF",
+        "Nội dung ảnh nguồn và EXIF"
+      ],
+      [
+        "2 → U",
+        "Kết quả OCR, tên dự kiến; phản hồi tiếp nhận / lưu",
+        "Thông báo tiếp nhận ảnh hoặc lỗi; Kết quả nhận dạng và tên ảnh dự kiến; Kết quả lưu thông tin"
+      ],
+      [
+        "D2 → 2",
+        "Thiết lập tên của đợt",
+        "Thiết lập đặt tên của đợt"
+      ],
+      [
+        "2 → D3",
+        "Thông tin ảnh cập nhật",
+        "Thông tin ảnh mới hoặc đã hiệu chỉnh"
+      ],
+      [
+        "2 → D4",
+        "Sự kiện ghi nhận / sửa",
+        "Sự kiện ghi nhận hoặc chỉnh sửa ảnh"
+      ],
+      [
+        "2 → D2",
+        "Thiết lập làm việc",
+        "Thiết lập làm việc của đợt"
+      ],
+      [
+        "U → 3",
+        "Yêu cầu, xác nhận xuất; thư mục đích",
+        "Yêu cầu xuất, thư mục đích và xác nhận"
+      ],
+      [
+        "D3 → 3",
+        "Thông tin ảnh, tên dự kiến",
+        "Thông tin ảnh và tên dự kiến đã lưu"
+      ],
+      [
+        "3 → U",
+        "Thông báo xuất ảnh; thư mục kết quả",
+        "Thông báo điều kiện xuất chưa hợp lệ; Tổng kết xuất ảnh và thư mục kết quả"
+      ],
+      [
+        "3 → D5",
+        "Lần xuất, bản chụp dữ liệu và kết quả từng ảnh",
+        "Lần xuất, chi tiết và bản chụp dữ liệu ban đầu; Trạng thái xuất, đường dẫn thực tế và lỗi"
+      ],
+      [
+        "D6 → 3",
+        "Ảnh nguồn; tên đã có ở đích",
+        "Ảnh nguồn và tên file đã tồn tại ở đích"
+      ],
+      [
+        "3 → D6",
+        "Ảnh sao chép, tên thực tế",
+        "Bản sao ảnh với tên thực tế"
+      ]
+    ]
+  },
+  {
+    "id": 13,
+    "title": "Bảng 3.12. Các luồng dữ liệu – DFD mức 1",
+    "rows": [
+      [
+        "Từ → Đến",
+        "Tên luồng trên hình",
+        "Nội dung chi tiết"
+      ],
+      [
+        "U → 4",
+        "Mã đợt; yêu cầu xem lịch sử",
+        "Mã đợt và yêu cầu xem lịch sử"
+      ],
+      [
+        "D4 → 4",
+        "Sự kiện xử lý ảnh",
+        "Sự kiện xử lý ảnh trong đợt"
+      ],
+      [
+        "D5 → 4",
+        "Các lần xuất, kết quả từng ảnh",
+        "Các lần xuất và kết quả từng ảnh"
+      ],
+      [
+        "4 → U",
+        "Bảng lịch sử xử lý và xuất",
+        "Bảng lịch sử xử lý và lịch sử xuất"
+      ],
+      [
+        "U → 5",
+        "Đợt hiện tại / tham chiếu; nơi lưu Excel",
+        "Đợt hiện tại, đợt tham chiếu tùy chọn và nơi lưu Excel"
+      ],
+      [
+        "D1 → 5",
+        "Thông tin dự án",
+        "Thông tin dự án lập báo cáo"
+      ],
+      [
+        "D2 → 5",
+        "Các đợt và dự án tương ứng",
+        "Thông tin các đợt và dự án tương ứng"
+      ],
+      [
+        "5 → U",
+        "Báo cáo Excel; kết quả / lỗi báo cáo",
+        "Thông báo phạm vi báo cáo không hợp lệ; File báo cáo Excel và kết quả xuất báo cáo"
+      ],
+      [
+        "D3 → 5",
+        "Thông tin ảnh của các đợt",
+        "Thông tin ảnh của các đợt được chọn"
+      ],
+      [
+        "D4 → 5",
+        "Lịch sử xử lý đợt hiện tại",
+        "Lịch sử xử lý của đợt hiện tại"
+      ],
+      [
+        "D5 → 5",
+        "Lịch sử xuất; đường dẫn bản sao",
+        "Lịch sử xuất và đường dẫn bản sao"
+      ],
+      [
+        "D6 → 5",
+        "Tình trạng file ảnh",
+        "Tình trạng tồn tại của file ảnh"
+      ]
+    ]
+  },
+  {
+    "id": 14,
+    "title": "Bảng 3.13. Các luồng dữ liệu – DFD mức 2 — chức năng 1: Quản lý dự án và đợt khảo sát",
+    "rows": [
+      [
+        "Từ → Đến",
+        "Tên luồng dữ liệu"
+      ],
+      [
+        "U → 1.1",
+        "Tên dự án mới"
+      ],
+      [
+        "1.1 → D1",
+        "Bản ghi dự án mới"
+      ],
+      [
+        "1.1 → U",
+        "Kết quả tạo dự án"
+      ],
+      [
+        "U → 1.2",
+        "Mã dự án và tên đợt mới"
+      ],
+      [
+        "D1 → 1.2",
+        "Danh mục dự án"
+      ],
+      [
+        "D2 → 1.2",
+        "Danh mục đợt của dự án"
+      ],
+      [
+        "1.2 → D2",
+        "Bản ghi đợt mới"
+      ],
+      [
+        "1.2 → U",
+        "Kết quả tạo đợt"
+      ],
+      [
+        "U → 1.3",
+        "Mã dự án và mã đợt cần mở"
+      ],
+      [
+        "D1 → 1.3",
+        "Thông tin dự án đã chọn"
+      ],
+      [
+        "D2 → 1.3",
+        "Thông tin đợt và thiết lập đã lưu"
+      ],
+      [
+        "D3 → 1.3",
+        "Danh sách ảnh đã lưu của đợt"
+      ],
+      [
+        "1.3 → U",
+        "Thông tin đợt đang mở và bảng ảnh đã lưu"
+      ]
+    ]
+  },
+  {
+    "id": 15,
+    "title": "Bảng 3.14. Các luồng dữ liệu – DFD mức 2 — chức năng 2: Nhận dạng và cập nhật thông tin ảnh",
+    "rows": [
+      [
+        "Từ → Đến",
+        "Tên luồng dữ liệu"
+      ],
+      [
+        "U → 2.1",
+        "Thư mục ảnh nguồn và yêu cầu quét"
+      ],
+      [
+        "D3 → 2.1",
+        "Đường dẫn ảnh đã ghi nhận trong đợt"
+      ],
+      [
+        "D6 → 2.1",
+        "Nội dung ảnh nguồn và EXIF"
+      ],
+      [
+        "2.1 → U",
+        "Thông báo tiếp nhận ảnh hoặc lỗi"
+      ],
+      [
+        "2.1 → 2.2",
+        "Tập ảnh mới cần nhận dạng"
+      ],
+      [
+        "2.2 → 2.3",
+        "Văn bản OCR, lý trình, ngày, làn và cảnh báo"
+      ],
+      [
+        "U → 2.3",
+        "Thông tin hiệu chỉnh và tùy chọn tên file"
+      ],
+      [
+        "D2 → 2.3",
+        "Thiết lập đặt tên của đợt"
+      ],
+      [
+        "2.3 → U",
+        "Kết quả nhận dạng và tên ảnh dự kiến"
+      ],
+      [
+        "2.3 → 2.4",
+        "Thông tin ảnh hiện hành và thiết lập"
+      ],
+      [
+        "D3 → 2.4",
+        "Thông tin ảnh đã lưu để kiểm tra thay đổi"
+      ],
+      [
+        "2.4 → D3",
+        "Thông tin ảnh mới hoặc đã hiệu chỉnh"
+      ],
+      [
+        "2.4 → D4",
+        "Sự kiện ghi nhận hoặc chỉnh sửa ảnh"
+      ],
+      [
+        "2.4 → D2",
+        "Thiết lập làm việc của đợt"
+      ],
+      [
+        "2.4 → U",
+        "Kết quả lưu thông tin"
+      ]
+    ]
+  },
+  {
+    "id": 16,
+    "title": "Bảng 3.15. Các luồng dữ liệu – DFD mức 2 — chức năng 3: Xuất ảnh theo tên mới",
+    "rows": [
+      [
+        "Từ → Đến",
+        "Tên luồng dữ liệu"
+      ],
+      [
+        "U → 3.1",
+        "Yêu cầu xuất, thư mục đích và xác nhận"
+      ],
+      [
+        "D3 → 3.1",
+        "Thông tin ảnh và tên dự kiến đã lưu"
+      ],
+      [
+        "3.1 → U",
+        "Thông báo điều kiện xuất chưa hợp lệ"
+      ],
+      [
+        "3.1 → 3.2",
+        "Danh sách ảnh đủ điều kiện và nơi lưu"
+      ],
+      [
+        "3.2 → D5",
+        "Lần xuất, chi tiết và bản chụp dữ liệu ban đầu"
+      ],
+      [
+        "3.2 → 3.3",
+        "Danh sách ảnh chờ xuất và mã chi tiết xuất"
+      ],
+      [
+        "D6 → 3.3",
+        "Ảnh nguồn và tên file đã tồn tại ở đích"
+      ],
+      [
+        "3.3 → D6",
+        "Bản sao ảnh với tên thực tế"
+      ],
+      [
+        "3.3 → 3.4",
+        "Kết quả sao chép từng ảnh"
+      ],
+      [
+        "3.4 → D5",
+        "Trạng thái xuất, đường dẫn thực tế và lỗi"
+      ],
+      [
+        "3.4 → U",
+        "Tổng kết xuất ảnh và thư mục kết quả"
+      ]
+    ]
+  },
+  {
+    "id": 17,
+    "title": "Bảng 3.16. Các luồng dữ liệu – DFD mức 2 — chức năng 4: Tra cứu lịch sử",
+    "rows": [
+      [
+        "Từ → Đến",
+        "Tên luồng dữ liệu"
+      ],
+      [
+        "U → 4.1",
+        "Mã đợt và yêu cầu xem lịch sử"
+      ],
+      [
+        "4.1 → 4.2",
+        "Phạm vi tra cứu lịch sử"
+      ],
+      [
+        "D4 → 4.2",
+        "Sự kiện xử lý ảnh trong đợt"
+      ],
+      [
+        "D5 → 4.2",
+        "Các lần xuất và kết quả từng ảnh"
+      ],
+      [
+        "4.2 → 4.3",
+        "Dữ liệu lịch sử theo đợt"
+      ],
+      [
+        "4.3 → U",
+        "Bảng lịch sử xử lý và lịch sử xuất"
+      ]
+    ]
+  },
+  {
+    "id": 18,
+    "title": "Bảng 3.17. Các luồng dữ liệu – DFD mức 2 — chức năng 5: Đối chiếu và lập báo cáo",
+    "rows": [
+      [
+        "Từ → Đến",
+        "Tên luồng dữ liệu"
+      ],
+      [
+        "U → 5.1",
+        "Đợt hiện tại, đợt tham chiếu tùy chọn và nơi lưu Excel"
+      ],
+      [
+        "D1 → 5.1",
+        "Thông tin dự án lập báo cáo"
+      ],
+      [
+        "D2 → 5.1",
+        "Thông tin các đợt và dự án tương ứng"
+      ],
+      [
+        "5.1 → U",
+        "Thông báo phạm vi báo cáo không hợp lệ"
+      ],
+      [
+        "5.1 → 5.2",
+        "Phạm vi báo cáo hợp lệ"
+      ],
+      [
+        "D3 → 5.2",
+        "Thông tin ảnh của các đợt được chọn"
+      ],
+      [
+        "D4 → 5.2",
+        "Lịch sử xử lý của đợt hiện tại"
+      ],
+      [
+        "D5 → 5.2",
+        "Lịch sử xuất và đường dẫn bản sao"
+      ],
+      [
+        "D6 → 5.2",
+        "Tình trạng tồn tại của file ảnh"
+      ],
+      [
+        "5.2 → 5.3",
+        "Tập ảnh, lịch sử, tình trạng file và nơi lưu"
+      ],
+      [
+        "5.3 → 5.4",
+        "Số liệu thống kê, kết quả đối chiếu nếu có và nơi lưu Excel"
+      ],
+      [
+        "5.4 → U",
+        "File báo cáo Excel và kết quả xuất báo cáo"
+      ]
+    ]
+  },
+  {
+    "id": 19,
+    "title": "Bảng 3.18. Đối chiếu tiến trình cha và các tiến trình con",
+    "rows": [
+      [
+        "Tiến trình cha",
+        "Các tiến trình con",
+        "Kho liên quan"
+      ],
+      [
+        "1. Quản lý dự án và đợt khảo sát",
+        "1.1, 1.2, 1.3",
+        "D1, D2, D3"
+      ],
+      [
+        "2. Nhận dạng và cập nhật thông tin ảnh",
+        "2.1, 2.2, 2.3, 2.4",
+        "D2, D3, D4, D6"
+      ],
+      [
+        "3. Xuất ảnh theo tên mới",
+        "3.1, 3.2, 3.3, 3.4",
+        "D3, D5, D6"
+      ],
+      [
+        "4. Tra cứu lịch sử",
+        "4.1, 4.2, 4.3",
+        "D4, D5"
+      ],
+      [
+        "5. Đối chiếu và lập báo cáo",
+        "5.1, 5.2, 5.3, 5.4",
+        "D1, D2, D3, D4, D5, D6"
+      ]
+    ]
+  },
+  {
+    "id": 20,
+    "title": "Bảng 3.19. Quy tắc tính số liệu đối chiếu",
+    "rows": [
+      [
+        "Đại lượng",
+        "Cách tính tại từng lý trình + làn"
+      ],
+      [
+        "N_trước",
+        "Số ảnh ghi nhận ở đợt tham chiếu."
+      ],
+      [
+        "N_nay",
+        "Số ảnh ghi nhận ở đợt hiện tại."
+      ],
+      [
+        "C_nay",
+        "Số ảnh hiện tại còn tìm thấy file nguồn hoặc bản xuất."
+      ],
+      [
+        "Ảnh cần bổ sung",
+        "max(0, N_trước − N_nay)."
+      ],
+      [
+        "Ảnh hiện tại mất file",
+        "N_nay − C_nay."
+      ],
+      [
+        "Nhận xét số lượng",
+        "Vị trí mới / Chưa có ảnh đợt này / Ít ảnh hơn / Nhiều ảnh hơn / Bằng số lượng."
+      ],
+      [
+        "Danh sách cần bổ sung",
+        "Các vị trí có ảnh cần bổ sung hoặc có ảnh đợt hiện tại mất file."
+      ]
+    ]
+  },
+  {
+    "id": 21,
+    "title": "Bảng 3.20. Thực thể, thuộc tính và định danh",
+    "rows": [
+      [
+        "Thực thể",
+        "Thuộc tính nghiệp vụ chính",
+        "Định danh"
+      ],
+      [
+        "Dự án",
+        "Tên dự án, thời điểm tạo",
+        "Mã dự án"
+      ],
+      [
+        "Đợt khảo sát",
+        "Tên đợt, thời điểm tạo, thiết lập làm việc",
+        "Mã đợt"
+      ],
+      [
+        "Ảnh khảo sát",
+        "Tên gốc, đường dẫn, lý trình, ngày chụp, làn, tên dự kiến, kết quả OCR",
+        "Mã ảnh"
+      ],
+      [
+        "Sự kiện xử lý",
+        "Thời điểm, thao tác, thông tin ảnh tại thời điểm thao tác",
+        "Mã sự kiện"
+      ],
+      [
+        "Lần xuất ảnh",
+        "Thời điểm, thư mục kết quả",
+        "Mã lần xuất"
+      ],
+      [
+        "Chi tiết xuất",
+        "Tên yêu cầu, đường dẫn thực tế, kết quả, lỗi, thông tin ảnh tại lúc xuất",
+        "Mã chi tiết xuất"
+      ]
+    ]
+  },
+  {
+    "id": 22,
+    "title": "Bảng 3.21. Bội số các liên kết thực thể",
+    "rows": [
+      [
+        "Liên kết",
+        "Bội số và ý nghĩa"
+      ],
+      [
+        "Dự án — Đợt khảo sát",
+        "1 : 0..N. Mỗi đợt thuộc đúng một dự án; dự án mới có thể chưa có đợt."
+      ],
+      [
+        "Đợt khảo sát — Ảnh khảo sát",
+        "1 : 0..N. Mỗi ảnh thuộc đúng một đợt; cùng file nguồn có thể được ghi nhận ở các đợt khác nhau bằng các mã ảnh khác nhau."
+      ],
+      [
+        "Ảnh khảo sát — Sự kiện xử lý",
+        "1 : 0..N theo ràng buộc lưu trữ. Luồng ứng dụng thông thường tạo một sự kiện khi ghi nhận ảnh lần đầu."
+      ],
+      [
+        "Đợt khảo sát — Lần xuất ảnh",
+        "1 : 0..N. Một đợt có thể được xuất nhiều lần."
+      ],
+      [
+        "Lần xuất ảnh — Chi tiết xuất",
+        "1 : 0..N theo cơ sở dữ liệu. Trên giao diện, một lần xuất hợp lệ có ít nhất một ảnh; điều này chưa được ép bằng ràng buộc SQL."
+      ],
+      [
+        "Ảnh khảo sát — Chi tiết xuất",
+        "1 : 0..N. Một ảnh có thể xuất nhiều lần; mỗi chi tiết xuất chỉ ghi một ảnh."
+      ]
+    ]
+  },
+  {
+    "id": 23,
+    "title": "Bảng 3.22. Ánh xạ khóa ngoại trong mô hình quan hệ",
+    "rows": [
+      [
+        "Khóa ngoại",
+        "Tham chiếu"
+      ],
+      [
+        "surveys.project_id",
+        "projects.id"
+      ],
+      [
+        "images.survey_id",
+        "surveys.id"
+      ],
+      [
+        "events.image_id",
+        "images.id"
+      ],
+      [
+        "exports.survey_id",
+        "surveys.id"
+      ],
+      [
+        "export_items.image_id",
+        "images.id"
+      ],
+      [
+        "export_items.export_id",
+        "exports.id"
+      ]
+    ]
+  },
+  {
+    "id": 24,
+    "title": "Bảng 3.23. Đặc tả thuộc tính – Quan hệ projects",
+    "rows": [
+      [
+        "Thuộc tính",
+        "Kiểu",
+        "Ràng buộc",
+        "Ý nghĩa"
+      ],
+      [
+        "id",
+        "INTEGER",
+        "PK, tự sinh khi bỏ qua id",
+        "Mã dự án"
+      ],
+      [
+        "name",
+        "TEXT",
+        "NOT NULL",
+        "Tên dự án; có thể trùng giữa các mã dự án"
+      ],
+      [
+        "created_at",
+        "TEXT",
+        "NOT NULL",
+        "Thời điểm tạo (UTC)"
+      ]
+    ]
+  },
+  {
+    "id": 25,
+    "title": "Bảng 3.24. Đặc tả thuộc tính – Quan hệ surveys",
+    "rows": [
+      [
+        "Thuộc tính",
+        "Kiểu",
+        "Ràng buộc",
+        "Ý nghĩa"
+      ],
+      [
+        "id",
+        "INTEGER",
+        "PK, tự sinh khi bỏ qua id",
+        "Mã đợt"
+      ],
+      [
+        "project_id",
+        "INTEGER",
+        "NOT NULL; FK → projects.id",
+        "Dự án sở hữu"
+      ],
+      [
+        "name",
+        "TEXT",
+        "NOT NULL",
+        "Tên đợt trong dự án"
+      ],
+      [
+        "created_at",
+        "TEXT",
+        "NOT NULL",
+        "Thời điểm tạo (UTC)"
+      ],
+      [
+        "settings",
+        "TEXT",
+        "NOT NULL; DEFAULT '{}'",
+        "Chuỗi JSON thiết lập làm việc; mặc định {}"
+      ]
+    ]
+  },
+  {
+    "id": 26,
+    "title": "Bảng 3.25. Đặc tả thuộc tính – Quan hệ images",
+    "rows": [
+      [
+        "Thuộc tính",
+        "Kiểu",
+        "Ràng buộc",
+        "Ý nghĩa"
+      ],
+      [
+        "id",
+        "INTEGER",
+        "PK, tự sinh khi bỏ qua id",
+        "Mã ảnh trong cơ sở dữ liệu"
+      ],
+      [
+        "survey_id",
+        "INTEGER",
+        "NOT NULL; FK → surveys.id",
+        "Đợt sở hữu"
+      ],
+      [
+        "source_path",
+        "TEXT",
+        "NOT NULL",
+        "Đường dẫn tuyệt đối được chuẩn hóa bằng normcase/abspath"
+      ],
+      [
+        "payload",
+        "TEXT",
+        "NOT NULL",
+        "Chuỗi JSON thông tin ảnh hiện hành"
+      ],
+      [
+        "updated_at",
+        "TEXT",
+        "NOT NULL",
+        "Thời điểm lưu thay đổi gần nhất (UTC)"
+      ]
+    ]
+  },
+  {
+    "id": 27,
+    "title": "Bảng 3.26. Đặc tả thuộc tính – Quan hệ events",
+    "rows": [
+      [
+        "Thuộc tính",
+        "Kiểu",
+        "Ràng buộc",
+        "Ý nghĩa"
+      ],
+      [
+        "id",
+        "INTEGER",
+        "PK, tự sinh khi bỏ qua id",
+        "Mã sự kiện"
+      ],
+      [
+        "image_id",
+        "INTEGER",
+        "NOT NULL; FK → images.id",
+        "Ảnh được ghi nhận/chỉnh sửa"
+      ],
+      [
+        "occurred_at",
+        "TEXT",
+        "NOT NULL",
+        "Thời điểm sự kiện (UTC)"
+      ],
+      [
+        "action",
+        "TEXT",
+        "NOT NULL",
+        "Tên thao tác"
+      ],
+      [
+        "snapshot",
+        "TEXT",
+        "NOT NULL",
+        "Chuỗi JSON bản chụp thông tin ảnh ở thời điểm sự kiện"
+      ]
+    ]
+  },
+  {
+    "id": 28,
+    "title": "Bảng 3.27. Đặc tả thuộc tính – Quan hệ exports",
+    "rows": [
+      [
+        "Thuộc tính",
+        "Kiểu",
+        "Ràng buộc",
+        "Ý nghĩa"
+      ],
+      [
+        "id",
+        "INTEGER",
+        "PK, tự sinh khi bỏ qua id",
+        "Mã lần xuất ảnh"
+      ],
+      [
+        "survey_id",
+        "INTEGER",
+        "NOT NULL; FK → surveys.id",
+        "Đợt được xuất"
+      ],
+      [
+        "created_at",
+        "TEXT",
+        "NOT NULL",
+        "Thời điểm bắt đầu lần xuất (UTC)"
+      ],
+      [
+        "destination",
+        "TEXT",
+        "NOT NULL",
+        "Thư mục đích"
+      ]
+    ]
+  },
+  {
+    "id": 29,
+    "title": "Bảng 3.28. Đặc tả thuộc tính – Quan hệ export_items",
+    "rows": [
+      [
+        "Thuộc tính",
+        "Kiểu",
+        "Ràng buộc",
+        "Ý nghĩa"
+      ],
+      [
+        "id",
+        "INTEGER",
+        "PK, tự sinh khi bỏ qua id",
+        "Mã chi tiết xuất"
+      ],
+      [
+        "export_id",
+        "INTEGER",
+        "NOT NULL; FK → exports.id",
+        "Lần xuất tương ứng"
+      ],
+      [
+        "image_id",
+        "INTEGER",
+        "NOT NULL; FK → images.id",
+        "Ảnh được xuất"
+      ],
+      [
+        "snapshot",
+        "TEXT",
+        "NOT NULL",
+        "Chuỗi JSON thông tin ảnh tại lúc bắt đầu xuất"
+      ],
+      [
+        "requested_name",
+        "TEXT",
+        "NOT NULL",
+        "Tên người dùng yêu cầu"
+      ],
+      [
+        "actual_path",
+        "TEXT",
+        "Cho phép NULL",
+        "Đường dẫn thực tế khi thành công; có thể NULL"
+      ],
+      [
+        "status",
+        "TEXT",
+        "NOT NULL",
+        "Chưa xác nhận / Thành công / Thất bại (quy tắc ứng dụng)"
+      ],
+      [
+        "error",
+        "TEXT",
+        "Cho phép NULL",
+        "Thông tin lỗi khi thất bại; có thể NULL"
+      ],
+      [
+        "updated_at",
+        "TEXT",
+        "NOT NULL",
+        "Thời điểm cập nhật chi tiết xuất (UTC)"
+      ]
+    ]
+  },
+  {
+    "id": 30,
+    "title": "Bảng 3.29. Ánh xạ dữ liệu nghiệp vụ vào JSON",
+    "rows": [
+      [
+        "Trường JSON",
+        "Khóa bên trong",
+        "Ý nghĩa"
+      ],
+      [
+        "surveys.settings",
+        "folder, output",
+        "Thư mục nguồn và thư mục kết quả của đợt."
+      ],
+      [
+        "surveys.settings",
+        "date, lane, order",
+        "Bật/tắt thành phần ngày, làn và thứ tự tên file."
+      ],
+      [
+        "images.payload",
+        "img_path, old_name, ext",
+        "Đường dẫn ảnh gốc, tên gốc, phần mở rộng."
+      ],
+      [
+        "images.payload",
+        "chainage, date, lane, new_name",
+        "Lý trình, ngày chụp, mã làn, tên dự kiến sau hiệu chỉnh."
+      ],
+      [
+        "images.payload",
+        "status, ocr_lines, review_reason, candidates",
+        "Trạng thái ban đầu của kết quả, văn bản OCR, lý do cần kiểm tra, các khả năng lý trình."
+      ],
+      [
+        "events.snapshot",
+        "Cùng cấu trúc thông tin ảnh",
+        "Bản chụp giá trị lúc ghi nhận/chỉnh sửa, không tự thay đổi khi ảnh được sửa về sau."
+      ],
+      [
+        "export_items.snapshot",
+        "Cùng cấu trúc thông tin ảnh",
+        "Bản chụp giá trị tại lúc bắt đầu xuất; tách biệt với trạng thái sao chép."
+      ]
+    ]
+  },
+  {
+    "id": 31,
+    "title": "Bảng 3.30. Cơ chế bảo đảm ràng buộc dữ liệu",
+    "rows": [
+      [
+        "Yêu cầu",
+        "Cơ chế đang có"
+      ],
+      [
+        "Bản ghi con tham chiếu cha hợp lệ",
+        "Các FK trong DDL; PRAGMA foreign_keys = ON trên mỗi kết nối ứng dụng."
+      ],
+      [
+        "Không trùng tên đợt / đường dẫn ảnh trong đợt",
+        "Hai ràng buộc UNIQUE đã nêu. Tên văn bản không được tự chuẩn hóa không dấu/không phân biệt hoa thường."
+      ],
+      [
+        "Ảnh xuất thuộc đúng đợt của lần xuất",
+        "begin_export kiểm tra image_id và survey_id bằng truy vấn trước khi chèn chi tiết. Các FK đơn lẻ chưa tự đảm bảo ràng buộc chéo này."
+      ],
+      [
+        "JSON đúng cấu trúc, thời gian và trạng thái hợp lệ",
+        "Do ứng dụng tạo/đọc; DDL hiện chưa có CHECK(json_valid(...)), CHECK miền trạng thái hoặc ràng buộc định dạng thời gian."
+      ],
+      [
+        "Lưu ảnh và sự kiện tương ứng cùng nhau",
+        "save_images thực hiện trong giao dịch SQLite; không phát sinh sự kiện nếu payload không đổi."
+      ],
+      [
+        "Giữ lịch sử sau khi sửa thông tin ảnh",
+        "Lưu snapshot riêng trong events/export_items; không có trigger cấm sửa trực tiếp bằng công cụ quản trị ngoài."
+      ],
+      [
+        "Sao chép file và lịch sử xuất",
+        "Ghi chi tiết chờ trước khi sao chép, cập nhật sau từng ảnh. Giao dịch SQLite không bao trùm thao tác hệ thống tệp; gián đoạn có thể để lại Chưa xác nhận."
+      ],
+      [
+        "Xóa dữ liệu liên quan",
+        "Chưa có giao diện xóa dự án/đợt; DDL không khai báo ON DELETE CASCADE. Không mặc định xem xóa dây chuyền là chức năng đã có."
+      ]
+    ]
+  },
+  {
+    "id": 32,
+    "title": "Bảng 3.31. Quan hệ giữa chức năng và dữ liệu",
+    "rows": [
+      [
+        "Chức năng",
+        "Đọc",
+        "Ghi/cập nhật"
+      ],
+      [
+        "1. Quản lý dự án/đợt",
+        "projects, surveys, images khi mở đợt",
+        "projects, surveys"
+      ],
+      [
+        "2. Nhận dạng/cập nhật ảnh",
+        "surveys, images, ảnh nguồn",
+        "images, events, surveys.settings"
+      ],
+      [
+        "3. Xuất ảnh",
+        "images, ảnh nguồn, thư mục đích",
+        "exports, export_items, bản sao ảnh"
+      ],
+      [
+        "4. Tra cứu lịch sử",
+        "events, exports, export_items; liên kết ảnh để xác định đợt",
+        "Không ghi dữ liệu lịch sử chỉ vì xem"
+      ],
+      [
+        "5. Đối chiếu/báo cáo",
+        "projects, surveys, images, events, exports, export_items, tình trạng file",
+        "File Excel; không có bảng lưu riêng kết quả so sánh"
+      ]
+    ]
+  },
+  {
+    "id": 33,
+    "title": "Bảng 4.1. Đặc tả các màn hình",
+    "rows": [
+      [
+        "Màn hình",
+        "Dữ liệu và điều khiển chính",
+        "Kết quả thao tác"
+      ],
+      [
+        "Giao diện chính",
+        "Thư mục nguồn/đích, thành phần tên, thứ tự tên, bảng ảnh và tiến độ.",
+        "Quét bổ sung, sửa thông tin, tạo tên và xuất ảnh."
+      ],
+      [
+        "Dự án và đợt khảo sát",
+        "Danh sách dự án, danh sách đợt, các nút tạo và mở.",
+        "Chọn phạm vi làm việc, tải thông tin và thiết lập đã lưu."
+      ],
+      [
+        "Nhập tên dự án/đợt",
+        "Ô nhập tên và nút xác nhận/hủy.",
+        "Tạo bản ghi khi tên đáp ứng các kiểm tra."
+      ],
+      [
+        "Lịch sử",
+        "Hai thẻ lịch sử xuất và lịch sử xử lý; bảng có thanh cuộn.",
+        "Xem dữ liệu tại thời điểm sự kiện và kết quả từng lần xuất."
+      ],
+      [
+        "Báo cáo Excel",
+        "Đợt tham chiếu tùy chọn, nút Xuất Excel và nơi lưu.",
+        "Tạo báo cáo cho đợt hiện tại, thêm đối chiếu khi có tham chiếu."
+      ]
+    ]
+  },
+  {
+    "id": 34,
+    "title": "Bảng 4.2. Cơ chế kiểm soát đầu vào và phạm vi thao tác",
+    "rows": [
+      [
+        "Tình huống",
+        "Cơ chế hiện có",
+        "Phản hồi"
+      ],
+      [
+        "Tên dự án/đợt để trống",
+        "Loại khoảng trắng hai đầu rồi kiểm tra nội dung.",
+        "Từ chối tạo và hiển thị lỗi."
+      ],
+      [
+        "Tên đợt trùng trong một dự án",
+        "Ràng buộc UNIQUE(project_id, name).",
+        "Không chèn bản ghi trùng; báo lỗi."
+      ],
+      [
+        "Đường dẫn ảnh đã có trong đợt",
+        "Lọc trước quét và UNIQUE(survey_id, source_path).",
+        "Giữ ảnh đã lưu, chỉ nhận ảnh mới."
+      ],
+      [
+        "Chưa chọn đợt hoặc đang quét",
+        "Kiểm tra _require_survey và _idle_required.",
+        "Yêu cầu chọn đợt hoặc chờ quét hoàn tất."
+      ],
+      [
+        "Xuất ảnh chưa đủ thông tin",
+        "Yêu cầu thư mục đích; chọn các dòng có tên không rỗng và xác nhận.",
+        "Thông báo điều kiện chưa đáp ứng hoặc danh sách cần xuất."
+      ],
+      [
+        "So sánh sai phạm vi",
+        "Hai đợt khác nhau và cùng project_id.",
+        "Từ chối đối chiếu không hợp lệ."
+      ]
+    ]
+  },
+  {
+    "id": 35,
+    "title": "Bảng 4.3. Cơ chế kiểm soát dữ liệu và lỗi xử lý",
+    "rows": [
+      [
+        "Yêu cầu",
+        "Thiết kế xử lý"
+      ],
+      [
+        "Nhất quán thông tin ảnh và sự kiện",
+        "Lưu ảnh và sự kiện trong cùng giao dịch; bỏ qua ghi sự kiện nếu dữ liệu không đổi."
+      ],
+      [
+        "Theo dõi xuất bị gián đoạn",
+        "Ghi trạng thái Chưa xác nhận trước sao chép; cập nhật sau từng ảnh. Cần kiểm tra thư mục nếu ứng dụng dừng giữa hai bước."
+      ],
+      [
+        "Trùng tên kết quả",
+        "Tìm tên chưa có bằng hậu tố _2, _3… trong luồng sao chép hiện tại."
+      ],
+      [
+        "Ảnh nguồn không còn tồn tại",
+        "Ghi lỗi xuất; báo cáo kiểm tra thêm các bản xuất thành công còn tồn tại."
+      ],
+      [
+        "Giữ dữ liệu lịch sử",
+        "Sự kiện và chi tiết xuất có snapshot riêng, không đọc ngược giá trị hiện tại để thay thế lịch sử."
+      ],
+      [
+        "Dữ liệu Excel bắt đầu bằng dấu =",
+        "Gán chuỗi nhập từ dữ liệu thành kiểu văn bản khi ghi ô, không xem là công thức."
+      ],
+      [
+        "Lỗi lưu trữ hoặc báo cáo",
+        "Bắt lỗi và thông báo; không thông báo hoàn tất khi việc ghi kết quả thất bại."
+      ]
+    ]
+  },
+  {
+    "id": 36,
+    "title": "Bảng 4.4. Tệp dữ liệu, cấu hình và sản phẩm đầu ra",
+    "rows": [
+      [
+        "Tệp hoặc thư mục",
+        "Nội dung",
+        "Cách sử dụng"
+      ],
+      [
+        "data/chainagetag.sqlite3",
+        "Sáu bảng projects, surveys, images, events, exports, export_items.",
+        "Tạo tự động khi ứng dụng khởi tạo lưu trữ."
+      ],
+      [
+        "abbreviations.json",
+        "Từ điển viết tắt và quy tắc hỗ trợ mã làn.",
+        "Đọc khi ứng dụng khởi động; không phải bảng nghiệp vụ."
+      ],
+      [
+        "Thư mục ảnh nguồn",
+        "Ảnh JPG/JPEG/PNG do người dùng cung cấp.",
+        "Đọc để nhận dạng và sao chép; giữ nguyên tệp nguồn."
+      ],
+      [
+        "Thư mục ảnh kết quả",
+        "Bản sao theo tên đã chọn hoặc tên có hậu tố tránh trùng.",
+        "Tạo khi xuất; lưu đường dẫn thực tế vào lịch sử."
+      ],
+      [
+        "Tệp báo cáo .xlsx",
+        "Thống kê, chi tiết, lịch sử và đối chiếu tùy chọn.",
+        "Tạo khi yêu cầu, không lưu thành bảng báo cáo trong SQLite."
+      ],
+      [
+        "Tệp mô hình EasyOCR",
+        "Trọng số mô hình nhận dạng đã tải.",
+        "Do thư viện quản lý; lần sử dụng đầu cần có mô hình để nạp."
+      ]
+    ]
+  },
+  {
+    "id": 37,
+    "title": "Bảng 4.5. Trách nhiệm và giao tiếp các môđun",
+    "rows": [
+      [
+        "Môđun",
+        "Đầu vào và trách nhiệm",
+        "Đầu ra hoặc hàm chính"
+      ],
+      [
+        "main.py",
+        "Tương tác người dùng; điều phối quét, bảng kết quả, định dạng và xuất ảnh.",
+        "App; _start_scan, _scan_worker, _compute_name, _rename_all."
+      ],
+      [
+        "project_ui.py",
+        "Quản lý đợt làm việc, tự lưu, mở lịch sử và hộp thoại báo cáo.",
+        "ProjectMixin; _load_survey, _save_project_data, _show_history."
+      ],
+      [
+        "ocr_engine.py",
+        "Ảnh, từ điển viết tắt, phiên OCR; nhận dạng và trích xuất trường.",
+        "extract_all trả dữ liệu, văn bản OCR, ứng viên và lý do kiểm tra."
+      ],
+      [
+        "project_store.py",
+        "Mã dự án/đợt, thông tin ảnh, yêu cầu xuất; quản lý giao dịch và truy vấn.",
+        "ProjectStore; save_images, begin_export, finish_item, inventory, compare."
+      ],
+      [
+        "file_renamer.py",
+        "Đường dẫn nguồn, thư mục đích và tên mới; chọn tên và sao chép.",
+        "get_image_files, get_unique_path, copy_to_folder."
+      ],
+      [
+        "excel_report.py",
+        "Kho dữ liệu, mã đợt, đợt tham chiếu và tên tệp báo cáo.",
+        "export_report tạo báo cáo .xlsx."
+      ],
+      [
+        "adaptive_table.py",
+        "Các thành phần bảng và kích thước bố trí.",
+        "AdaptiveTable hỗ trợ bố trí bảng ảnh."
+      ],
+      [
+        "launch.ps1, launch_app.py",
+        "Môi trường Python và thư mục ứng dụng.",
+        "Khởi động chương trình, hỗ trợ thông báo lỗi khởi chạy."
+      ]
+    ]
+  },
+  {
+    "id": 38,
+    "title": "Bảng 4.6. Đặc tả quy trình quét bổ sung",
+    "rows": [
+      [
+        "Bước",
+        "Xử lý"
+      ],
+      [
+        "1",
+        "Kiểm tra đợt, lưu dữ liệu hiện hành và kiểm tra thư mục ảnh."
+      ],
+      [
+        "2",
+        "Liệt kê tệp ảnh hỗ trợ; chuẩn hóa đường dẫn để lọc các ảnh đã ghi nhận trong đợt."
+      ],
+      [
+        "3",
+        "Tạo OCRSession và luồng làm việc; cập nhật trạng thái đang quét."
+      ],
+      [
+        "4",
+        "Với từng ảnh, gọi extract_all để lấy lý trình, ngày, làn, văn bản OCR và thông tin kiểm tra."
+      ],
+      [
+        "5",
+        "Chuyển dữ liệu về giao diện qua after; thêm dòng, tạo tên dự kiến và lưu kết quả ảnh."
+      ],
+      [
+        "6",
+        "Cập nhật tiến độ, kết thúc quét và cho phép các thao tác tiếp theo."
+      ]
+    ]
+  },
+  {
+    "id": 39,
+    "title": "Bảng 4.7. Đặc tả quy trình xuất ảnh",
+    "rows": [
+      [
+        "Bước",
+        "Xử lý và trạng thái"
+      ],
+      [
+        "1",
+        "Kiểm tra trạng thái ứng dụng, lưu dữ liệu và lấy các dòng có tên dự kiến không rỗng."
+      ],
+      [
+        "2",
+        "Nhận xác nhận về số lượng và thư mục đích."
+      ],
+      [
+        "3",
+        "begin_export kiểm tra phạm vi ảnh và ghi lần xuất, snapshot, tên yêu cầu, trạng thái Chưa xác nhận."
+      ],
+      [
+        "4",
+        "copy_to_folder tạo bản sao; chọn hậu tố khi tên đích đã có."
+      ],
+      [
+        "5",
+        "finish_item ghi Thành công và đường dẫn thực tế, hoặc Thất bại và lỗi."
+      ],
+      [
+        "6",
+        "Tổng hợp kết quả; nếu cập nhật lịch sử thất bại thì dừng để kiểm tra thay vì tiếp tục báo hoàn tất."
+      ]
+    ]
+  },
+  {
+    "id": 40,
+    "title": "Bảng 5.1. Môi trường được ghi nhận ngày 11/11/2026",
+    "rows": [
+      [
+        "Thành phần",
+        "Phiên bản hoặc cấu hình"
+      ],
+      [
+        "Hệ điều hành",
+        "Windows-11-10.0.26200-SP0"
+      ],
+      [
+        "Python",
+        "3.13.9"
+      ],
+      [
+        "SQLite",
+        "3.51.0"
+      ],
+      [
+        "easyocr",
+        "1.7.2"
+      ],
+      [
+        "torch",
+        "2.13.0+cpu"
+      ],
+      [
+        "torchvision",
+        "0.28.0+cpu"
+      ],
+      [
+        "Pillow",
+        "12.3.0"
+      ],
+      [
+        "customtkinter",
+        "6.0.0"
+      ],
+      [
+        "openpyxl",
+        "3.1.5"
+      ]
+    ]
+  },
+  {
+    "id": 41,
+    "title": "Bảng 5.2. Kết quả các bộ kiểm thử ngày 11/11/2026",
+    "rows": [
+      [
+        "Bộ kiểm thử",
+        "Số ca",
+        "Kết quả",
+        "Phạm vi kiểm chứng"
+      ],
+      [
+        "Lưu trữ và báo cáo",
+        "10",
+        "10 đạt",
+        "Dữ liệu, giao dịch xuất, đối chiếu, Excel và báo cáo rỗng."
+      ],
+      [
+        "Hồi quy OCR",
+        "17",
+        "17 đạt",
+        "Quy tắc lý trình/làn, mâu thuẫn, đọc lại và tái sử dụng bố cục."
+      ],
+      [
+        "Tích hợp giao diện",
+        "1",
+        "1 đạt",
+        "Kịch bản nhiều bước: sửa, lưu, mở lại, xuất lặp, tự lưu, quét bổ sung và hộp thoại."
+      ],
+      [
+        "Tổng",
+        "28",
+        "28 đạt",
+        "Không có ca thất bại, lỗi kiểm thử hoặc bỏ qua trong kết quả unittest."
+      ]
+    ]
+  },
+  {
+    "id": 42,
+    "title": "Bảng 5.3. Các tình huống tiêu biểu đã kiểm tra",
+    "rows": [
+      [
+        "Tình huống",
+        "Kết quả quan sát"
+      ],
+      [
+        "Mở lại và chống ghi nhận lặp",
+        "Dữ liệu sửa được giữ; cùng đường dẫn trong một đợt không sinh ảnh mới."
+      ],
+      [
+        "Cùng tệp ở hai đợt",
+        "Tạo mã ảnh khác nhau theo phạm vi từng đợt."
+      ],
+      [
+        "Xuất trùng tên và snapshot",
+        "Có hậu tố _2; dữ liệu lúc xuất không thay đổi khi ảnh được sửa sau đó."
+      ],
+      [
+        "Xuất sai đợt hoặc bị lỗi",
+        "Từ chối ảnh ngoài phạm vi; lưu trạng thái chờ hoặc thất bại đúng tình huống."
+      ],
+      [
+        "Đối chiếu thiếu ảnh, mất tệp, vị trí mới",
+        "Phân biệt đúng các trường hợp và đếm riêng ảnh thiếu khóa."
+      ],
+      [
+        "Đối chiếu cùng đợt/khác dự án",
+        "Từ chối yêu cầu không hợp lệ."
+      ],
+      [
+        "Excel có chuỗi bắt đầu bằng =",
+        "Lưu dưới dạng văn bản; tạo đủ các trang, bộ lọc và cố định tiêu đề."
+      ],
+      [
+        "Báo cáo rỗng",
+        "Không tạo số liệu giả; hiển thị Chưa có dữ liệu và không có trang đối chiếu khi chưa chọn tham chiếu."
+      ],
+      [
+        "Kết quả lý trình mâu thuẫn",
+        "Không chọn tùy ý một giá trị; yêu cầu kiểm tra."
+      ],
+      [
+        "Tự lưu và quét bổ sung",
+        "Giữ chỉnh sửa khi mở lại; ảnh đã ghi nhận không bị quét đè."
+      ]
+    ]
+  },
+  {
+    "id": 43,
+    "title": "Bảng 5.4. So sánh OCR trên 80 ảnh của phiên bản đã đo",
+    "rows": [
+      [
+        "Chỉ tiêu",
+        "Trước cải tiến",
+        "Sau cải tiến"
+      ],
+      [
+        "Lý trình đúng",
+        "54/80 (67,50%)",
+        "70/80 (87,50%)"
+      ],
+      [
+        "Lý trình sai được chấp nhận",
+        "2",
+        "0"
+      ],
+      [
+        "Lý trình để trống, cần kiểm tra",
+        "24",
+        "10"
+      ],
+      [
+        "Ngày đúng",
+        "80/80 (100%)",
+        "80/80 (100%)"
+      ],
+      [
+        "Mã làn đúng",
+        "64/80 (80,00%)",
+        "65/80 (81,25%)"
+      ],
+      [
+        "Cả ba trường cùng đúng",
+        "46/80 (57,50%)",
+        "61/80 (76,25%)"
+      ],
+      [
+        "Thời gian quét",
+        "211,22 giây",
+        "192,72 giây"
+      ],
+      [
+        "Trung bình mỗi ảnh",
+        "2,64 giây",
+        "2,41 giây"
+      ]
+    ]
+  },
+  {
+    "id": 44,
+    "title": "Bảng 5.5. So sánh lý trình trên 12 ảnh bổ sung",
+    "rows": [
+      [
+        "Chỉ tiêu",
+        "Trước cải tiến",
+        "Sau cải tiến"
+      ],
+      [
+        "Lý trình đúng",
+        "7/12 (58,33%)",
+        "10/12 (83,33%)"
+      ],
+      [
+        "Lý trình sai được chấp nhận",
+        "1",
+        "0"
+      ],
+      [
+        "Lý trình cần kiểm tra",
+        "4",
+        "2"
+      ],
+      [
+        "Thời gian quét",
+        "28,89 giây",
+        "26,96 giây"
+      ]
+    ]
+  },
+  {
+    "id": 45,
+    "title": "Bảng 5.6. Đối chiếu mục tiêu với kết quả",
+    "rows": [
+      [
+        "Mục tiêu",
+        "Kết quả đạt được",
+        "Giới hạn còn lại"
+      ],
+      [
+        "MT01 – Tổ chức dữ liệu",
+        "Tạo/mở dự án và đợt, lưu và khôi phục ảnh/thiết lập.",
+        "Chưa sửa/xóa dự án trên giao diện, chưa đồng bộ nhiều máy."
+      ],
+      [
+        "MT02 – Nhận dạng và sửa",
+        "Có OCR, trường hiệu chỉnh và tạo tên; có số liệu benchmark và kiểm thử quy tắc.",
+        "Cần kiểm tra thủ công; số liệu OCR lưu không phải phép đo mới của mã hiện tại."
+      ],
+      [
+        "MT03 – Xuất ảnh",
+        "Sao chép giữ ảnh gốc, tránh tên trùng và ghi từng kết quả.",
+        "Chưa xử lý xuất đồng thời nhiều tiến trình hoặc tự tiếp tục sau gián đoạn."
+      ],
+      [
+        "MT04 – Lịch sử",
+        "Lưu snapshot và tra cứu theo đợt.",
+        "Chưa lọc theo khoảng ngày/người dùng; chưa có tài khoản."
+      ],
+      [
+        "MT05 – Báo cáo",
+        "Excel có thống kê và đối chiếu số lượng theo vị trí.",
+        "Không đánh giá đủ góc chụp hay nội dung ảnh."
+      ],
+      [
+        "MT06 – Phân tích, thiết kế và đánh giá",
+        "Có mô hình chức năng/dữ liệu, thiết kế môđun và 28 ca kiểm thử đạt trong hồ sơ ngày 11/11/2026.",
+        "Cần tiếp tục khảo sát người dùng thực tế và kiểm thử trên dữ liệu rộng hơn."
+      ]
+    ]
+  },
+  {
+    "id": 46,
+    "title": "Bảng 5.7. Quy trình vận hành và điểm kiểm tra",
+    "rows": [
+      [
+        "Giai đoạn",
+        "Thao tác",
+        "Điểm kiểm tra"
+      ],
+      [
+        "Chuẩn bị",
+        "Cài thư viện và chuẩn bị mô hình; mở ứng dụng.",
+        "Kiểm tra cửa sổ khởi động, quyền đọc/ghi thư mục và dung lượng trống."
+      ],
+      [
+        "Chọn phạm vi",
+        "Tạo/chọn dự án, tạo/chọn đợt rồi mở.",
+        "Xác nhận đúng tên dự án và đợt trước khi bổ sung ảnh."
+      ],
+      [
+        "Tiếp nhận ảnh",
+        "Chọn thư mục nguồn, bắt đầu quét.",
+        "Theo dõi số ảnh mới và tiến độ; ảnh ở thư mục con không được duyệt đệ quy."
+      ],
+      [
+        "Hiệu chỉnh",
+        "Mở ảnh nguồn, sửa lý trình/ngày/làn.",
+        "Kiểm tra từng trường; trạng thái OCR không thay thế việc duyệt dữ liệu."
+      ],
+      [
+        "Tạo tên",
+        "Chọn thứ tự và các thành phần tên.",
+        "Xem lại tên dự kiến trước khi xuất; đuôi tệp theo ảnh đầu vào."
+      ],
+      [
+        "Xuất ảnh",
+        "Chọn thư mục đích và xác nhận xuất.",
+        "Kiểm tra tên thực tế, hậu tố tránh trùng và số ảnh thất bại."
+      ],
+      [
+        "Báo cáo",
+        "Chọn đợt tham chiếu nếu cần, xuất Excel.",
+        "Đọc riêng ảnh thiếu khóa, thiếu số lượng và mất tệp."
+      ],
+      [
+        "Kết thúc",
+        "Lưu thông tin, đóng ứng dụng và sao lưu.",
+        "Sao lưu cơ sở dữ liệu cùng ảnh; kiểm tra đường dẫn khi phục hồi."
+      ]
+    ]
+  },
+  {
+    "id": 47,
+    "title": "Bảng B.1. Tệp minh chứng đi kèm",
+    "rows": [
+      [
+        "Tệp",
+        "Nội dung"
+      ],
+      [
+        "minh_chung/moi_truong_va_kiem_thu.json",
+        "Phiên bản môi trường và số ca kiểm thử của lần kiểm tra hiện tại."
+      ],
+      [
+        "minh_chung/ket_qua_kiem_thu.txt",
+        "Nhật ký tên từng phép kiểm thử và kết quả unittest."
+      ],
+      [
+        "minh_chung/01…07…png",
+        "Ảnh chụp ứng dụng và các trang Excel minh họa."
+      ],
+      [
+        "minh_chung/Bao_cao_Excel_minh_hoa.xlsx",
+        "Tệp báo cáo xuất bằng chương trình với dữ liệu minh họa riêng."
+      ],
+      [
+        "benchmark_results/comparison_final.json",
+        "Số liệu và kết quả từng ảnh của bộ 80 ảnh, nằm trong thư mục kiểm thử."
+      ],
+      [
+        "benchmark_results/comparison_holdout.json",
+        "Số liệu của 12 ảnh bổ sung, nằm trong thư mục kiểm thử."
+      ],
+      [
+        "bieu_do/*.png, *.svg",
+        "Sơ đồ phân tích và kiến trúc; SVG cho phép phóng to để đọc chi tiết."
+      ]
+    ]
+  },
+  {
+    "id": 48,
+    "title": "Bảng B.2. Vị trí đáp ứng yêu cầu cấu trúc báo cáo",
+    "rows": [
+      [
+        "Yêu cầu hướng dẫn",
+        "Vị trí trong báo cáo"
+      ],
+      [
+        "Tổng quan: lý do, mục tiêu, nội dung, phạm vi, bố cục",
+        "Chương 1, các mục 1.1–1.5."
+      ],
+      [
+        "Khảo sát: nhiệm vụ, tổ chức, quy trình, hiện trạng, yêu cầu",
+        "Chương 3, mục 3.1."
+      ],
+      [
+        "Lý thuyết, công nghệ và lý do chọn",
+        "Chương 2, các mục 2.1–2.12."
+      ],
+      [
+        "Phân tích hướng chức năng: BFD, DFD, ER, quan hệ, dữ liệu logic",
+        "Chương 3, các mục 3.2 và 3.3."
+      ],
+      [
+        "Thiết kế tổng thể, giao diện, kiểm soát, tệp và môđun",
+        "Chương 4, các mục 4.1–4.3."
+      ],
+      [
+        "Giao diện và kết quả thực nghiệm",
+        "Chương 5, các mục 5.1–5.6."
+      ],
+      [
+        "Kết luận, hướng phát triển và nguồn tham khảo",
+        "Kết luận; Tài liệu tham khảo; Phụ lục A–B."
+      ]
+    ]
+  }
+]

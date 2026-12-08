@@ -1,0 +1,31 @@
+{
+  "pages": 66,
+  "chapter_pages": [
+    [
+      1,
+      "CHƯƠNG 1. TỔNG QUAN VỀ ĐỀ TÀI"
+    ],
+    [
+      4,
+      "CHƯƠNG 2. KHẢO SÁT HỆ THỐNG"
+    ],
+    [
+      8,
+      "CHƯƠNG 3. CƠ SỞ LÝ THUYẾT VÀ CÔNG NGHỆ"
+    ],
+    [
+      12,
+      "CHƯƠNG 4. PHÂN TÍCH HỆ THỐNG"
+    ],
+    [
+      45,
+      "CHƯƠNG 5. THIẾT KẾ HỆ THỐNG"
+    ],
+    [
+      53,
+      "CHƯƠNG 6. KẾT QUẢ THỰC NGHIỆM"
+    ]
+  ],
+  "pages_with_little_text": [],
+  "figures": 20
+}

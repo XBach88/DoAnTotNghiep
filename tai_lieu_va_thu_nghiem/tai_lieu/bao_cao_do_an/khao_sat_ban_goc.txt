@@ -1,0 +1,621 @@
+0 | 10795006921500
+1 | BỘ GIÁO DỤC VÀ ĐÀO TẠO
+2 | TRƯỜNG ĐẠI HỌC MỎ - ĐỊA CHẤT
+3 | ------------------------------
+4 | 
+5 | 
+6 | 
+7 | 
+8 | LƯƠNG XUÂN BÁCH
+9 | 
+10 | ĐỒ ÁN TỐT NGHIỆP
+11 | 
+12 | 
+13 | NGÀNH CÔNG NGHỆ THÔNG TIN
+14 | 
+15 | 
+16 | TÊN ĐỀ TÀI:
+17 | XÂY DỰNG ỨNG DỤNG TỰ ĐỘNG NHẬN DẠNG VÀ ĐẶT TÊN ẢNH HIỆN TRƯỜNG THI CÔNG CẦU ĐƯỜNG SỬ DỤNG KĨ THUẬT OCR
+18 | 
+19 | 
+20 | 
+21 | 
+22 | 
+23 | 
+24 | 
+25 | 
+26 | 
+27 | HÀ NỘI, 2026
+28 | 177165-7239000BỘ GIÁO DỤC VÀ ĐÀO TẠO
+29 | TRƯỜNG ĐẠI HỌC MỎ - ĐỊA CHẤT
+30 | ------------------------------
+31 | 
+32 | 
+33 | 
+34 | 
+35 | ĐỒ ÁN TỐT NGHIỆP
+36 | 
+37 | 
+38 | CHUYÊN NGÀNH: KHOA HỌC MÁY TÍNH
+39 | 
+40 | 
+41 | 
+42 | 
+43 | 
+44 | 
+45 | 
+46 | 
+47 | 
+48 |           
+49 | HÀ NỘI, 2026
+50 | 
+51 | LỜI CẢM ƠN
+52 |      Trong suốt quá trình học tập và thực hiện đồ án tốt nghiệp, em đã nhận được rất nhiều sự quan tâm, giúp đỡ và động viên quý báu từ các thầy cô, gia đình và bạn bè. Đây chính là nguồn động lực to lớn giúp em hoàn thành đồ án này.
+53 |      Trước hết, em xin bày tỏ lòng biết ơn sâu sắc tới ThS. Đặng Văn Nam – giảng viên Bộ môn Khoa học máy tính ứng dụng, Trường Đại học Mỏ - Địa chất, người đã trực tiếp hướng dẫn, tận tình chỉ bảo và hỗ trợ em trong suốt quá trình thực hiện đồ án. Những ý kiến đóng góp quý báu và sự hướng dẫn tận tâm của cô đã giúp em định hướng tốt hơn và hoàn thiện đề tài của mình.
+54 |      Em cũng xin gửi lời cảm ơn chân thành tới quý thầy cô Trường Đại học Mỏ - Địa chất, đặc biệt là các thầy cô trong Bộ môn Khoa học máy tính ứng dụng đã truyền đạt cho em những kiến thức quý giá trong suốt quá trình học tập tại trường. Những kiến thức đó chính là nền tảng quan trọng giúp em có thể thực hiện và hoàn thành đồ án tốt nghiệp này.
+55 |      Bên cạnh đó, em xin chân thành cảm ơn gia đình và bạn bè đã luôn bên cạnh, động viên, hỗ trợ và tạo điều kiện thuận lợi để em có thể yên tâm học tập và hoàn thành tốt nhiệm vụ học tập của mình.
+56 |      Mặc dù đã rất cố gắng, nhưng do hạn chế về thời gian cũng như kinh nghiệm thực tế nên đồ án không thể tránh khỏi những thiếu sót. Em rất mong nhận được những ý kiến đóng góp quý báu từ quý thầy cô để đề tài được hoàn thiện hơn.
+57 |      Em xin chân thành cảm ơn!
+58 |                                                                                                  
+59 | 
+60 | 
+61 | DANH MỤC TỪ VIẾT TẮT
+62 | 
+63 | DANH MỤC BẢNG BIỂU
+64 |  TOC \h \z \c "Bảng" Bảng 5.1. Bảng anh_sp PAGEREF _Toc224844643 \h 33
+65 | Bảng 5.2. Bảng binhluan PAGEREF _Toc224844644 \h 34
+66 | Bảng 5.3. Bảng chitiet_danhmuc PAGEREF _Toc224844645 \h 34
+67 | Bảng 5.4. Bảng chitiet_giohang PAGEREF _Toc224844646 \h 34
+68 | Bảng 5.5. Bảng chitiet_hoadon PAGEREF _Toc224844647 \h 35
+69 | Bảng 5.6. Bảng chitiet_sanpham PAGEREF _Toc224844648 \h 36
+70 | Bảng 5.7. Bảng danhmuc PAGEREF _Toc224844649 \h 37
+71 | Bảng 5.8. Bảng giohang PAGEREF _Toc224844650 \h 37
+72 | Bảng 5.9. Bảng hoadon PAGEREF _Toc224844651 \h 38
+73 | Bảng 5.10. Bảng rep_bl PAGEREF _Toc224844652 \h 38
+74 | Bảng 5.11. Bảng sanpham PAGEREF _Toc224844653 \h 39
+75 | Bảng 5.12. Bảng taikhoan50
+76 | Bảng 5.13. Bảng taikhoan_clone51
+77 | 
+78 | DANH MỤC HÌNH ẢNH
+79 |  TOC \h \z \c "Hình" Hình 3.1. Cấu trúc cơ bản của 1 trang web19
+80 | Hình 3.2. Mô hình hoạt động HTML, CSS, JS PAGEREF _Toc224840570 \h Error! Bookmark not defined.
+81 | Hình 3.3. CSS PAGEREF _Toc224840571 \h Error! Bookmark not defined.
+82 | Hình 4.1. Biểu đồ UseCase với tác nhân là khách hàng PAGEREF _Toc224840572 \h Error! Bookmark not defined.
+83 | Hình 4.2. Biểu đồ UseCase với tác nhân là Quản trị viên PAGEREF _Toc224840573 \h Error! Bookmark not defined.
+84 | Hình 4.3. Biểu đồ tuần tự Usecase đăng nhập PAGEREF _Toc224840574 \h Error! Bookmark not defined.
+85 | Hình 4.4. Biểu đồ tuần tự Usecase đăng ký 38
+86 | Hình 4.5. Biểu đồ tuần tự Usecase quản lý danh mục PAGEREF _Toc224840576 \h Error! Bookmark not defined.
+87 | Hình 4.6. Biểu đồ tuần tự Usecase quản lý sản phẩm39
+88 | Hình 4.7. Biểu đồ tuần tự Usecase tìm kiếm sản phẩm40
+89 | Hình 4.8. Biểu đồ tuần tự Usecase đặt hàng40
+90 | Hình 4.9. Biểu đồ tuần tự Usecase thanh toán41
+91 | Hình 4.10. Biểu đồ tuần tự Usecase thống kê41
+92 | Hình 4.11. Biểu đồ tuần tự Usecase quản lý thành viên42
+93 | Hình 4.12. Biểu đồ lớp43
+94 | Hình 5.1. Biểu đồ thành phần52
+95 | Hình 5.2. Biểu đồ triển khai53
+96 | Hình 6.1. Giao diện trang chủ55
+97 | Hình 6.2. Giao diện thanh tìm kiếm55
+98 | Hình 6.3. Giao diện bộ lọc sản phẩm55
+99 | Hình 6.4. Giao diện trang đăng ký56
+100 | Hình 6.5. Giao diện trang đăng nhập56
+101 | Hình 6.6. Giao diện trang giỏ hàng và thanh toán57
+102 | Hình 6.7. Giao diện trang chi tiết sản phẩm57
+103 | Hình 6.8. Giao diện trang tin tức58
+104 | Hình 6.9. Giao diện trang cập nhật tài khoản58
+105 | Hình 6.10. Giao diện tình trạng đơn hàng59
+106 | Hình 6.11. Giao diện trang quản trị viên59
+107 | Hình 6.12. Giao diện thêm sản phẩm60
+108 | Hình 6.13. Giao diện quản lý bình luận60
+109 | Hình 6.14. Giao diện thêm danh mục60
+110 | Hình 6.15. Giao diện quản lý đơn hàng60
+111 | Hình 6.16. Giao diện quản lý khách hàng61
+112 | Hình 6.17. Giao diện thống kê các sản phẩm đã bán61
+113 | Hình 6.18. Giao diện thống kê top sản phẩm bán chạy theo năm61
+114 | Hình 6.19. Giao diện thống kê tồn kho62
+115 | Hình 6.20. Giao diện thống kê top sản phẩm được quan tâm nhất62
+116 | Hình 6.21. Giao diện biểu đồ doanh thu theo tuần62
+117 | Hình 6.22. Giao diện biểu đồ doanh thu theo tháng63
+118 | Hình 6.23. Giao diện biểu đồ doanh thu theo năm63
+119 | Hình 6.24. Giao diện biểu đồ số lượng sản phẩm đã bán theo danh mục63
+120 | 
+121 | CHƯƠNG 1: TỔNG QUAN VỀ ĐỀ TÀI
+122 | 1.1. Lý do chọn đề tài
+123 | Trong giai đoạn đẩy mạnh đầu tư phát triển hạ tầng giao thông tại Việt Nam, công tác thi công và giám sát các tuyến đường bộ ngày càng đòi hỏi sự chặt chẽ về hồ sơ, tài liệu. Một trong những yêu cầu bắt buộc theo quy trình nghiệm thu công trình là lưu trữ ảnh hiện trường theo từng vị trí lý trình — tức là vị trí kilômét cụ thể trên tuyến đường. Mỗi ngày thi công, kỹ thuật viên và giám sát viên thực địa phải chụp hàng chục đến hàng trăm ảnh tại các vị trí khác nhau, ghi lại tình trạng mặt đường, hạng mục thi công, làn xe và điều kiện hiện trường. Tổng số ảnh tích lũy trong một gói thầu kéo dài vài tháng có thể lên đến hàng nghìn tấm — một khối lượng dữ liệu đáng kể cần được lưu trữ có trật tự để phục vụ tra cứu, kiểm tra và nộp hồ sơ về sau.
+124 | Tuy nhiên, thực tế cho thấy phần lớn ảnh hiện trường được lưu theo tên mặc định do thiết bị tự đặt, thường có dạng IMG_0001.jpg, DSC_0042.jpg hay một dãy số tự tăng tương tự. Những tên này hoàn toàn không mang thông tin về vị trí hay nội dung, khiến người dùng không thể biết ảnh đó chụp ở lý trình nào, ngày nào, hay thuộc làn đường nào chỉ bằng cách nhìn vào tên file. Hậu quả là khi cần tổng hợp hồ sơ hoặc tra cứu một đoạn tuyến cụ thể, người phụ trách phải mở từng ảnh để xem nội dung — một việc làm mất rất nhiều thời gian và rất dễ gây nhầm lẫn khi số lượng ảnh lớn.
+125 | Để khắc phục vấn đề trên, giải pháp phổ biến hiện nay tại các đơn vị thi công là đổi tên file thủ công theo quy ước nội bộ, chẳng hạn đặt tên theo dạng km45+500_28-07-2026_L1TT.jpg. Công việc này tuy đơn giản nhưng lại lặp đi lặp lại, chiếm nhiều thời gian của kỹ thuật viên, và tiềm ẩn nguy cơ sai sót cao — đặc biệt khi thực hiện vào cuối ngày với hàng trăm ảnh cùng lúc. Một ký tự sai trong lý trình hay nhầm làn đường có thể dẫn đến sai lệch trong hồ sơ nghiệm thu, ảnh hưởng trực tiếp đến tiến độ và chất lượng bàn giao công trình.
+126 | Nhận thấy rằng phần lớn ảnh hiện trường chụp bằng camera giám sát hoặc điện thoại thông minh đều chứa sẵn các thông tin cần thiết ngay trên ảnh — cụ thể là lý trình kilômét, ngày giờ chụp và ký hiệu làn đường được in dưới dạng chữ overlay (chữ đè lên ảnh do thiết bị tự tạo) hoặc lưu trong metadata EXIF của file — em đề xuất hướng tiếp cận: tự động đọc các thông tin đó bằng công nghệ nhận dạng chữ quang học (OCR) và dùng kết quả để đặt lại tên file theo quy chuẩn, thay vì yêu cầu người dùng nhập tay từng ảnh một.
+127 | Công nghệ OCR (Optical Character Recognition) ngày nay đã đạt độ trưởng thành cao với các thư viện mã nguồn mở như EasyOCR hỗ trợ tiếng Việt và tiếng Anh, hoạt động hoàn toàn cục bộ trên máy người dùng mà không cần kết nối internet hay phụ thuộc dịch vụ đám mây. Đây là lợi thế quan trọng trong môi trường công trường, nơi kết nối mạng thường không ổn định. Bên cạnh đó, việc kết hợp OCR với bước xác minh kết quả đọc — dựa trên phân tích độ sáng pixel, đối chiếu nhiều lần đọc và ngưỡng độ tin cậy — giúp hạn chế đáng kể tỉ lệ nhận sai, đảm bảo chỉ những kết quả đủ rõ mới được chấp nhận tự động, còn lại được đưa vào danh sách cần kiểm tra thủ công.
+128 | Từ những phân tích trên, em quyết định xây dựng ứng dụng ChainageTag — một công cụ desktop dành cho hệ điều hành Windows, giúp người dùng tải lên thư mục ảnh hiện trường, tự động nhận diện lý trình, ngày chụp và làn đường từ từng ảnh bằng OCR, sau đó cho phép xem lại, chỉnh sửa và lưu ảnh với tên mới theo đúng quy chuẩn. Ứng dụng được thiết kế để phù hợp với người dùng không có nền tảng kỹ thuật, với giao diện trực quan và quy trình thao tác đơn giản chỉ qua vài bước bấm nút.
+129 | Đề tài này không chỉ giải quyết một bài toán thực tiễn cụ thể trong lĩnh vực giám sát thi công, mà còn là cơ hội để em nghiên cứu và ứng dụng các kỹ thuật xử lý ảnh, nhận dạng văn bản và xây dựng giao diện người dùng trong một sản phẩm phần mềm hoàn chỉnh, có thể triển khai ngay vào thực tế mà không đòi hỏi người dùng có kiến thức chuyên sâu về công nghệ thông tin.
+130 | 1.2. Mục tiêu của đề tài
+131 | Đề tài hướng đến việc xây dựng một ứng dụng desktop hoàn chỉnh có tên ChainageTag, phục vụ nhu cầu tổ chức và đặt tên ảnh hiện trường trong công tác giám sát thi công đường bộ. Cụ thể, đề tài đặt ra các mục tiêu sau:
+132 | Xây dựng module OCR tự động đọc lý trình, ngày chụp và làn đường từ ảnh hiện trường, hoạt động hoàn toàn offline.
+133 | Xây dựng cơ chế lọc kết quả theo ngưỡng độ tin cậy, hạn chế nhận sai và gắn cờ các ảnh cần kiểm tra thủ công.
+134 | Thiết kế giao diện người dùng đơn giản, phù hợp với người không có nền tảng kỹ thuật.
+135 | Tự động đặt lại tên file theo định dạng chuẩn <lý trình>_<ngày chụp>_<làn đường>.jpg.
+136 | Đánh giá hiệu quả thực tế của ứng dụng so với phương pháp đổi tên thủ công truyền thống.
+137 | 1.3. Nội dung nghiên cứu
+138 | Để đạt được các mục tiêu đề ra, đề tài tập trung nghiên cứu và thực hiện các nội dung sau:
+139 | 1. Nghiên cứu công nghệ OCR phù hợp với bài toán Tìm hiểu, so sánh và lựa chọn thư viện OCR phù hợp (EasyOCR, Tesseract, PaddleOCR,...) để nhận dạng chữ overlay trên ảnh chụp hiện trường, có hỗ trợ tiếng Việt và hoạt động offline.
+140 | 2. Phân tích đặc điểm ảnh đầu vào và xây dựng quy trình xử lý Phân tích cấu trúc chữ overlay thường gặp trên ảnh camera giám sát (vị trí, màu sắc, phông chữ), từ đó xây dựng quy trình tiền xử lý ảnh (cắt vùng, tăng tương phản,...) nhằm nâng cao tỉ lệ nhận dạng đúng.
+141 | 3. Xây dựng cơ chế lọc và xác minh kết quả OCR Nghiên cứu và triển khai các phương pháp đánh giá độ tin cậy của kết quả đọc, bao gồm: ngưỡng confidence, phân tích độ sáng vùng ảnh, đối chiếu định dạng chuẩn (lý trình, ngày tháng, ký hiệu làn đường).
+142 | 4. Thiết kế và lập trình ứng dụng desktop Xây dựng ứng dụng GUI trên Python (Tkinter/CustomTkinter) với các chức năng: nhập thư mục ảnh, hiển thị kết quả nhận dạng, cho phép chỉnh sửa thủ công, và thực hiện đổi tên hàng loạt.
+143 | 5. Kiểm thử và đánh giá Thử nghiệm ứng dụng trên bộ ảnh thực tế, xây dựng bộ ground truth để đo tỉ lệ nhận đúng, phân tích các trường hợp lỗi và đề xuất hướng cải thiện.
+144 | 1.4. Phạm vi nghiên cứu
+145 | Phạm vi không gian: Ứng dụng được xây dựng hướng đến các kỹ thuật viên, giám sát viên tại các đơn vị thi công và giám sát công trình đường bộ tại Việt Nam.
+146 | Phạm vi nội dung: Đề tài tập trung vào việc nhận dạng chữ overlay trên ảnh hiện trường bằng OCR và tự động đổi tên file theo quy chuẩn. Không bao gồm các chức năng quản lý hồ sơ, lưu trữ đám mây hay phân tích nội dung ảnh chuyên sâu.
+147 | 1.5. Bố cục của đồ án
+148 | Báo cáo được trình bày thành 5 chương chính, cụ thể như sau:
+149 | Chương 1: Tổng quan đề tài Trình bày lý do chọn đề tài, mục tiêu, nội dung nghiên cứu, phạm vi thực hiện và bố cục báo cáo.
+150 | Chương 2: Cơ sở lý thuyết và công nghệ Giới thiệu các khái niệm liên quan và các công nghệ được sử dụng trong quá trình xây dựng chương trình.
+151 | Chương 3: Phân tích và thiết kế hệ thống Phân tích yêu cầu hệ thống, xây dựng các biểu đồ và thiết kế cơ sở dữ liệu.
+152 | Chương 4: Xây dựng sản phẩm Trình bày quá trình phát triển chương trình và các giao diện chính của app desktop.
+153 | Chương 5: Hướng dẫn sử dụng Hướng dẫn cài đặt, triển khai và sử dụng chương trình.
+154 | Cuối cùng là phần Kết luận và Tài liệu tham khảo nhằm tổng kết lại kết quả đạt được và liệt kê các nguồn tài liệu đã sử dụng.
+155 | Trong chương này, đề tài đã trình bày tổng quan về lý do lựa chọn, mục tiêu, nội dung nghiên cứu và phạm vi thực hiện của ứng dụng tự động nhận dạng và đặt tên ảnh hiện trường thi công cầu đường theo lý trình bằng kỹ thuật OCR. Đây là cơ sở quan trọng để triển khai các bước phân tích, thiết kế và xây dựng hệ thống trong các chương tiếp theo.
+156 | 
+157 | 
+158 | 
+159 | 
+160 | 
+161 | 
+162 | 
+163 | 
+164 | CHƯƠNG 2: CƠ SỞ LÝ THUYẾT VÀ CÔNG NGHỆ
+165 | 2.1. Tổng quan về app desktop
+166 |      Desktop app là ứng dụng được thiết kế để cài đặt và chạy trực tiếp trên máy tính. 
+167 | Desktop app có thể hoạt động mà không cần sử dụng internet.
+168 | Truy cập được các tài nguyên của máy tính như là CPU, RAM, ổ cứng.
+169 | Giao tiếp được với máy in, máy quét và camera.
+170 | Lưu dữ liệu bố cục hoặc đồng bộ với máy chủ.
+171 | Có giao diện gồm cửa sổ, nút bấm.
+172 | 2.2. Mô hình kiến trúc hệ thống
+173 | Hệ thống website được xây dựng theo mô hình kiến trúc Standalone Application - ứng dụng độc lập CITATION Jon \l 1033 [1].
+174 |  Mô hình Standalone Application
+175 | Hệ thống xây dựng dưới dạng ứng dụng đơn khối. mã nguồn của chương trình gồm 3 nhóm: giao diện người dung, xử lý nghiệp vụ và truy cập tệp dữ liệu
+176 | Luồng hoạt động:
+177 | Người dung chọn thư mục ảnh 
+178 | Chương trình đọc và xử lý ảnh 
+179 | Trả về dữ liệu (response) để hiển thị
+180 | Người dung tự kiểm tra và sửa 
+181 | Đổi tên sao chép ảnh
+182 | 2.3. Ngôn ngữ Python – Ngôn ngữ lập trình chính
+183 | Python là ngôn ngữ lập trình cao cấp cho các mục đích lập trình đa năng. Ra mắt vào năm 1991 bởi Guido van Rossum. Đặc điểm nổi bật của Python là cấu trúc rõ ràng, dễ nhớ với cấu trúc viết mã lệnh có số lần gõ phím tối thiểu, là lựa chọn hoàn hảo cho mọi lập trình viên, từ chuyên gia hàng đầu cho đến những người mới học lập trình. Ngôn ngữ này cũng được đánh giá cao về tính chặt chẽ, mạnh mẽ, tích hợp với mọi hệ điều hành.
+184 | Tính từ phiên bản đầu ra đời 01/1994 đến nay, Python đã ra mắt 6 phiên bản
+185 | Các tính năng chính của python:
+186 | + Cú pháp đơn giản dễ học, gần gũi với ngôn ngữ tự nhiên. Giúp người học dễ học dễ viết và bảo trì
+187 | + Ngôn ngữ thông dịch: Mã nguồn thường được thực thi thông qua trình thông dịch Python mà không cần bước biên dịch thủ công như C/C++
+188 | + Chạy được đa nền tảng như window, macOS, linux,…
+189 | + Lập trình hướng đối tượng: hỗ trợ lớp, đối tượng, đa hình và đóng gói
+190 | + Thư viện phong phú như Numpy, Pandas, Matplotlip, OpenCV, Pillow, Pytorch,…
+191 | + Khả năng mở rộng và tích hợp với C/C++, API, cơ sở dữ liệu và các hệ thống khác.
+192 | + Có mã nguồn mở và miến phí bởi được phát triển bởi nhiều cộng đồng lớn, tài liệu phong phú 
+193 | 
+194 | Hình  STYLEREF 1 \s 0 SEQ Hình \* ARABIC \s 1 1:Python
+195 | 
+196 | 2.4. EasyOCR (Easy Optical Character Recognition)
+197 |  + EasyOCR là một thư viện mã nguồn mở được phát triển bằng ngôn ngữ Python, sử dụng công nghệ nhận dạng ký tự quang học (OCR) kết hợp với Deep Learning (học sâu) để phát hiện và nhận dạng văn bản từ hình ảnh.
+198 | EasyOCR được phát triển bởi Jaided AI, hỗ trợ nhận dạng văn bản trong hơn 80 ngôn ngữ, bao gồm tiếng Việt, tiếng Anh, tiếng Trung, tiếng Nhật và nhiều ngôn ngữ khác.
+199 | 
+200 | Hình  STYLEREF 1 \s 0 SEQ Hình \* ARABIC \s 1 2
+201 | + Thư viện có khả năng nhận dạng văn bản từ ảnh chụp, tài liệu được quét, biển báo, nhãn sản phẩm và các hình ảnh chứa ký tự.
+202 | Các tính năng của OCR này:
+203 | + Nhận dạng đa ngôn ngữ, Hỗ trợ hơn 80 ngôn ngữ, trong đó có tiếng Việt
+204 | + Phát hiện văn bản, Xác định tọa độ vùng chứa chữ
+205 | + Nhận dạng ký tự Chuyển nội dung ảnh thành văn bản
+206 | + Sử dụng các mô hình học sâu Deeplearning để nhận dạng
+207 | + Có thể tăng tốc xử lý bằng GPU CUDA tương thích
+208 | + Hoạt động được khi không có GPU
+209 | + Tích hợp Python
+210 | Lý do chọn EasyOCR mà không sử dụng OCR khác:
+211 | So sánh 2 OCR đó là EasyOCR và Tesseract bằng bộ dữ liệu đã làm gồm 2332 bản ghi đã được làm sạch.
+212 | 
+213 | Sau đó lấy 100 bản ghi bất kì 
+214 | 
+215 | 
+216 | Dùng 2 engine để đọc bản ghi bất kì
+217 | 
+218 | 
+219 | Ta thấy kết quả 2 engine đưa ra có sự khác nhau:
+220 | EasyOCR cho ra kết quả sát với dữ liệu mong muốn
+221 | Tesseract thì ch ora kết quả không chính xác
+222 | 
+223 | Khi so sánh 2 OCR quét 100 ảnh ta có biểu đồ trực quan
+224 | 
+225 | Qua biểu đồ ta thấy EasyOCR phù hợp hơn để áp dụng vào chương trình
+226 | 2.5. Pytorch, TorchVision
+227 | -  PyTorch và Torchvision là hai thư viện thuộc hệ sinh thái học sâu (Deep Learning), được sử dụng rộng rãi trong lĩnh vực trí tuệ nhân tạo (AI), học máy (Machine Learning) và thị giác máy tính (Computer Vision).
+228 | 
+229 | + PyTorch là một framework học sâu mã nguồn mở, cung cấp các công cụ để xây dựng, huấn luyện và triển khai mô hình mạng nơ-ron nhân tạo
+230 | + PyTorch hỗ trợ thực hiện các phép toán trên Tensor, tự động tính đạo hàm và tăng tốc tính toán bằng GPU tương thích.
+231 | + Torchvision là thư viện thuộc hệ sinh thái PyTorch, được thiết kế nhằm hỗ trợ các bài toán liên quan đến hình ảnh và thị giác máy tính.
+232 | + Torchvision cung cấp các công cụ xử lý và biến đổi ảnh, bộ dữ liệu mẫu cùng các mô hình thị giác máy tính được xây dựng sẵn.
+233 | Việc sử dụng PyTorch và Torchvision giúp hệ thống tận dụng các mô hình học sâu đã được xây dựng và huấn luyện sẵn, giảm nhu cầu phát triển thuật toán nhận dạng từ đầu. Đồng thời, hệ thống có thể thực hiện quá trình nhận dạng trên CPU hoặc GPU tương thích, tùy thuộc vào cấu hình phần cứng của máy tính.
+234 | 2.6. Pillow – Pil 
+235 | Pillow là một thư viện xử lý hình ảnh mã nguồn mở dành cho ngôn ngữ lập trình Python, được phát triển dựa trên thư viện Python Imaging Library (PIL). Thư viện cung cấp nhiều chức năng hỗ trợ đọc, chỉnh sửa, chuyển đổi và lưu trữ hình ảnh dưới các định dạng phổ biến như JPEG, PNG, BMP và TIFF.
+236 | Pillow cho phép thực hiện các thao tác xử lý ảnh cơ bản như cắt vùng ảnh, thay đổi kích thước, xoay ảnh, chuyển đổi chế độ màu và áp dụng các bộ lọc hình ảnh. Bên cạnh đó, thư viện còn hỗ trợ truy xuất siêu dữ liệu (metadata), đọc thông tin EXIF và điều chỉnh hướng hiển thị của ảnh dựa trên thông tin EXIF được lưu trong tệp.
+237 | Trong hệ thống ứng dụng Desktop xử lý ảnh, Pillow được sử dụng để hỗ trợ quá trình đọc, chuẩn hóa và xử lý hình ảnh đầu vào. Các chức năng như cắt vùng ảnh, chuyển ảnh sang thang xám và điều chỉnh hướng ảnh giúp chuẩn bị dữ liệu trước khi đưa vào các bước xử lý hoặc nhận dạng văn bản.
+238 | Ngoài ra, khả năng đọc siêu dữ liệu của Pillow giúp hệ thống khai thác các thông tin liên quan đến hình ảnh như kích thước, định dạng và thông tin EXIF khi có sẵn. Việc kết hợp Pillow với OpenCV và EasyOCR tạo điều kiện xây dựng quy trình xử lý ảnh và trích xuất văn bản linh hoạt, phù hợp với yêu cầu của ứng dụng.
+239 | Nhờ cú pháp đơn giản, khả năng tích hợp tốt với Python và các chức năng xử lý hình ảnh đa dạng, Pillow là một thư viện hữu ích trong quá trình phát triển các công cụ xử lý ảnh trên nền tảng Desktop.
+240 | 2.7. Thư viện Numpy
+241 | + NumPy (Numerical Python) là một thư viện mã nguồn mở của ngôn ngữ lập trình Python, được phát triển nhằm hỗ trợ các phép tính toán số học, xử lý mảng đa chiều và các phép toán ma trận với hiệu suất cao. Thư viện cung cấp cấu trúc dữ liệu ndarray, cho phép lưu trữ và thao tác trên các tập dữ liệu số một cách hiệu quả.
+242 | 
+243 | Một trong những đặc điểm nổi bật của NumPy là khả năng thực hiện các phép toán trực tiếp trên toàn bộ mảng dữ liệu mà không cần sử dụng nhiều vòng lặp thủ công. Bên cạnh đó, NumPy còn hỗ trợ các phép toán đại số tuyến tính, thống kê và biến đổi dữ liệu, góp phần nâng cao hiệu quả xử lý trong các ứng dụng tính toán khoa học và xử lý hình ảnh.
+244 | Trong lĩnh vực xử lý ảnh, NumPy được sử dụng để biểu diễn hình ảnh kỹ thuật số dưới dạng mảng nhiều chiều. Đối với ảnh xám, dữ liệu thường được biểu diễn bằng mảng hai chiều, trong khi ảnh màu RGB thường được biểu diễn bằng mảng ba chiều tương ứng với chiều cao, chiều rộng và các kênh màu. Thông qua cấu trúc này, chương trình có thể truy cập, phân tích và thay đổi giá trị của từng điểm ảnh.
+245 | Trong hệ thống ứng dụng Desktop xử lý ảnh, NumPy đóng vai trò hỗ trợ biểu diễn và xử lý dữ liệu hình ảnh, đồng thời tạo điều kiện trao đổi dữ liệu giữa các thư viện như Pillow, OpenCV và EasyOCR. Việc sử dụng NumPy giúp hệ thống thực hiện các thao tác tính toán trên pixel, chuyển đổi dữ liệu và chuẩn bị hình ảnh cho quá trình nhận dạng văn bản.
+246 | Nhờ khả năng xử lý mảng hiệu quả, tính linh hoạt và khả năng tích hợp với nhiều thư viện Python, NumPy là một thành phần quan trọng trong quá trình xây dựng và phát triển các ứng dụng xử lý ảnh và thị giác máy tính.
+247 | 2.8. Custom Tkinter
+248 | Tkinter là thư viện giao diện đồ họa tiêu chuẩn của ngôn ngữ lập trình Python, được sử dụng để xây dựng các ứng dụng Desktop có khả năng tương tác trực tiếp với người dùng. Thư viện cung cấp các thành phần giao diện cơ bản như cửa sổ, nút bấm, nhãn, ô nhập liệu, bảng dữ liệu, menu và hộp thoại.
+249 | 
+250 | CustomTkinter là thư viện giao diện được phát triển dựa trên Tkinter, cung cấp các thành phần giao diện có thiết kế hiện đại, hỗ trợ tùy chỉnh màu sắc, kiểu dáng và chế độ hiển thị sáng hoặc tối. Việc sử dụng CustomTkinter giúp cải thiện tính trực quan và khả năng tương tác của ứng dụng.
+251 | Trong hệ thống ứng dụng Desktop xử lý ảnh, CustomTkinter và Tkinter được sử dụng để xây dựng tầng giao diện người dùng (Presentation Layer). Các thành phần giao diện cho phép người dùng lựa chọn hình ảnh hoặc thư mục đầu vào, thiết lập các tùy chọn xử lý, khởi chạy quá trình nhận dạng và theo dõi trạng thái thực hiện.
+252 | Bên cạnh đó, hệ thống có thể sử dụng thành phần ttk.Treeview của Tkinter để hiển thị bảng kết quả xử lý, module filedialog để lựa chọn tệp hoặc thư mục và messagebox để hiển thị các thông báo liên quan đến quá trình thực thi. CustomTkinter được sử dụng để thiết kế các thành phần giao diện chính, tạo sự thống nhất về bố cục và phong cách hiển thị.
+253 | Việc kết hợp CustomTkinter và Tkinter giúp hệ thống xây dựng giao diện Desktop trực quan, dễ sử dụng và thuận tiện trong việc tích hợp với các thư viện xử lý ảnh như Pillow, NumPy và EasyOCR. Đồng thời, cách tổ chức này tạo điều kiện phân tách rõ ràng giữa tầng giao diện và các thành phần xử lý nghiệp vụ, góp phần nâng cao khả năng bảo trì và mở rộng ứng dụng.
+254 | SQLite
+255 | 
+256 | SQLite là hệ quả trị cơ sở dữ liệu (DBMS) quan hệ tương tự như Mysql, ... Đặc điểm nổi bật của SQLite so với các DBMS khác là gọn, nhẹ, đơn giản, đặt biệt không cần mô hình server-client, không cần cài đặt, cấu hình hay khởi động nên không có khái niệm user, password hay quyền hạn trong SQLite Database. Dữ liệu cũng được lưu ở một file duy nhất.
+257 | SQLite thường không được sử dụng với các hệ thống lớn nhưng với những hệ thống ở quy mô vùa và nhỏ thì SQLite không thua các DBMS khác về chức năng hay tốc độ. Vì không cần cài đặt hay cấu hình nên SQLite được sử dụng nhiều trong việc phát triển, thử nghiệm … vì tránh được những rắc rối trong quá trình cài đặt.
+258 | Tính năng:
+259 | Giao dịch trong SQLite tuân thủ theo nguyên tắc (ACID) ngay cả sau khi hệ thống treo và mất điện.
+260 | Không cấu hình:
+261 | Không cần thiết lập hoặc quản trị
+262 | SQLite hỗ trợ với đầy đủ tính năng với các khả năng nâng cao như các chỉ mục 1 phần, các chỉ mục về các biểu thức, JSON và các biểu thức bảng chung.
+263 | Một sở dữ liệu hoàn chỉnh được lưu trữ trong một tệp đa nền tảng duy nhất. Phù hợp với sử dụng dưới dạng định dạng tệp ứng dụng
+264 | Hỗ trợ các cơ sở dữ liệu có kích thước terabyte và các chuỗi có kích thước gigabyte.
+265 | API
+266 | Đơn giản dễ sử dụng
+267 | Nhanh: Trong một số trường hợp, SQLite nhanh hơn hệ thống tệp tin trực tiếp I/O.
+268 | Được viết bằng ANSI-C.
+269 | Bindings cho hàng chục ngôn ngữ khác có sẵn 1 cách riêng biệt.
+270 | Mã nguồn đầy, nguồn mở đủ có thể kiểm tra nhánh 100%.
+271 | Nền tảng đa nền tảng:
+272 | SQLite là có sẵn trên Android, *BSD, iOS, Linux, Mac, Solaris, Windows,.. Dễ dàng dịch chuyển sang các hệ thống khác.
+273 | 
+274 | 
+275 | OpenPyXL
+276 | 
+277 | openpyxl là một thư viện của ngôn ngữ lập trình Python dùng để đọc, ghi và thao tác trực tiếp với các tệp Microsoft Excel (định dạng .xlsx, .xlsm, .xltx, .xltm) phiên bản 2010 trở lên.
+278 | 
+279 | Tính năng: 
+280 | Các tính năng chính của openpyxl
+281 | Đọc và ghi file Excel: Cho phép mở file có sẵn, sửa đổi dữ liệu hoặc tạo một file Excel hoàn toàn mới từ đầu.
+282 | Định dạng và tùy biến giao diện: Hỗ trợ thay đổi font chữ, màu sắc ô, kẻ khung (border), căn chỉnh, và trộn ô.
+283 | Tạo biểu đồ (Chart): Cho phép chèn các loại biểu đồ trực quan hóa dữ liệu từ bảng tính.
+284 | Quản lý siêu dữ liệu (Metadata): Đọc và chỉnh sửa thông tin thuộc tính của tài liệu như tác giả, tiêu đề, ngày tạo.
+285 | Hoạt động độc lập: Không cần cài đặt sẵn phần mềm Microsoft Excel trên máy chủ hoặc máy tính của bạn.
+286 | Kết hợp với Pandas: Thường được sử dụng phía sau thư viện pandas để hỗ trợ xuất và phân tích dữ liệu dạng bảng ra file Excel.
+287 | 
+288 | CHƯƠNG 3: PHÂN TÍCH HỆ THỐNG
+289 | 4.1. Mô tả bài toán
+290 | Trong quá trình khảo sát hiện trường, người thực hiện thu thập nhiều ảnh tại các vị trí và thời điểm khác nhau. Các ảnh cần được tổ chức theo dự án, đợt khảo sát và các thông tin như lý trình, ngày chụp, làn đường để thuận tiện cho việc tra cứu và tổng hợp. Khi thực hiện thủ công, người sử dụng phải xem từng ảnh, đọc thông tin và đặt lại tên tệp. Công việc này mất nhiều thời gian, dễ xảy ra sai sót và gây khó khăn khi cần kiểm tra lại quá trình xử lý hoặc đối chiếu ảnh giữa các đợt khảo sát.
+291 | Bài toán đặt ra là xây dựng hệ thống ChainageTag hỗ trợ quản lý và xử lý ảnh khảo sát hiện trường. Hệ thống cho phép tạo dự án và đợt khảo sát, tiếp nhận ảnh, nhận dạng thông tin bằng OCR, hiệu chỉnh kết quả và tạo tên ảnh theo quy tắc lựa chọn. Sau khi kiểm tra, người sử dụng có thể xuất bản sao ảnh theo tên mới, tra cứu lịch sử xử lý và lập báo cáo Excel. Khi lựa chọn hai đợt khảo sát thuộc cùng dự án, hệ thống hỗ trợ đối chiếu số lượng ảnh theo lý trình và mã làn để xác định các vị trí có chênh lệch cần kiểm tra.
+292 | Dữ liệu đầu vào gồm ảnh khảo sát, thông tin dự án và đợt khảo sát, các thông tin hiệu chỉnh cùng yêu cầu xử lý của người sử dụng. Đầu ra gồm thông tin ảnh đã được lưu, bản sao ảnh theo tên mới, lịch sử xử lý và báo cáo tổng hợp.
+293 | 4.2. Quy tắc nghiệp vụ
+294 | 
+295 | 
+296 | 
+297 | 4.2 Biểu đồ phân cấp chức năng
+298 | 
+299 | Hình  STYLEREF 1 \s 0 SEQ Hình \* ARABIC \s 1 3: Biều đồ phân cấp chức năng
+300 | Mô tả chức năng lá
+301 | Chức năng 1.1. Tạo dự án
+302 | Mục đích: Tạo hồ sơ dự án để tổ chức các đợt khảo sát thuộc cùng một công việc hoặc công trình.
+303 | Đầu vào: Tên dự án do người sử dụng nhập.
+304 | Xử lý: Loại bỏ khoảng trắng ở hai đầu tên, kiểm tra tên không rỗng và lưu dự án cùng mã định danh, thời điểm tạo. Các dự án có thể trùng tên nhưng được phân biệt bằng mã.
+305 | Đầu ra: Bản ghi dự án mới trong kho dữ liệu Dự án và danh mục dự án được cập nhật; thông báo lỗi nếu tên không hợp lệ hoặc không lưu được dữ liệu.
+306 | Chức năng 1.2. Tạo đợt khảo sát
+307 | Mục đích: Tạo một đợt khảo sát để tập hợp ảnh và lịch sử xử lý theo từng lần khảo sát của dự án.
+308 | Đầu vào: Dự án đã chọn và tên đợt khảo sát mới.
+309 | Xử lý: Kiểm tra tên đợt không rỗng và không trùng tên đợt khác trong cùng dự án; lưu mã đợt, mã dự án, tên, thời điểm tạo và thiết lập ban đầu.
+310 | Đầu ra: Bản ghi đợt khảo sát mới trong kho dữ liệu Đợt khảo sát và danh mục đợt được cập nhật; thông báo nếu tên trống, trùng hoặc xảy ra lỗi lưu trữ.
+311 | Chức năng 1.3. Mở dự án và đợt khảo sát
+312 | Mục đích: Thiết lập phạm vi làm việc và khôi phục dữ liệu để người sử dụng tiếp tục xử lý một đợt đã có.
+313 | Đầu vào: Dự án và đợt khảo sát do người sử dụng lựa chọn.
+314 | Xử lý: Lưu thông tin đang làm việc trước khi chuyển đợt; đọc thông tin dự án, đợt, danh sách ảnh và thiết lập đã lưu. Nạp lại thư mục nguồn, thư mục kết quả, tùy chọn đặt tên và các thông tin ảnh đã hiệu chỉnh.
+315 | Đầu ra: Đợt khảo sát đang mở, bảng ảnh và thiết lập làm việc tương ứng; việc mở lại đợt không tự quét OCR lại các ảnh đã lưu.
+316 | Chức năng 2.1. Tiếp nhận ảnh mới
+317 | Mục đích: Xác định tập ảnh mới cần đưa vào quy trình nhận dạng của đợt khảo sát đang mở.
+318 | Đầu vào: Thư mục ảnh nguồn, yêu cầu quét và các đường dẫn ảnh đã ghi nhận trong đợt.
+319 | Xử lý: Kiểm tra đã mở đợt và chọn thư mục; liệt kê ảnh JPG, JPEG, PNG rồi loại các đường dẫn đã có trong đợt. Thông báo khi thư mục không truy cập được hoặc không có ảnh mới. Việc nhận biết ảnh đã có dựa trên đường dẫn, không so sánh nội dung ảnh.
+320 | Đầu ra: Danh sách ảnh mới chuyển sang chức năng 2.2 và thông báo tiếp nhận ảnh.
+321 | Chức năng 2.2. Nhận dạng và trích xuất
+322 | Mục đích: Tự động nhận dạng thông tin trên ảnh để giảm việc nhập liệu thủ công.
+323 | Đầu vào: Ảnh mới, thông tin EXIF nếu có và quy tắc nhận dạng, viết tắt làn.
+324 | Xử lý: Thực hiện OCR, phân tích văn bản để trích xuất lý trình, ngày và mã làn. Ưu tiên ngày từ EXIF khi có; giữ văn bản nhận dạng và thông tin cần kiểm tra để hỗ trợ người sử dụng rà soát. Thông tin không nhận dạng được được chuyển tiếp để hiệu chỉnh.
+325 | Đầu ra: Kết quả OCR, lý trình, ngày, mã làn và cảnh báo hoặc lý do cần kiểm tra, chuyển sang chức năng 2.3.
+326 | Chức năng 2.3. Hiệu chỉnh và tạo tên
+327 | Mục đích: Cho phép kiểm tra, sửa thông tin nhận dạng và xác định tên ảnh dự kiến trước khi xuất.
+328 | Đầu vào: Kết quả nhận dạng, thông tin người sử dụng sửa và thiết lập đặt tên của đợt.
+329 | Xử lý: Tiếp nhận chỉnh sửa lý trình, ngày, làn hoặc tên dự kiến. Khi tạo tên tự động, chuẩn hóa lý trình và ghép các thành phần theo thứ tự đã chọn; ngày và làn có thể bật hoặc tắt. Nếu không có lý trình hợp lệ thì không tạo được tên tự động. Tên dự kiến chưa làm thay đổi tệp ảnh nguồn.
+330 | Đầu ra: Bảng thông tin ảnh đã hiệu chỉnh, tên dự kiến để người sử dụng kiểm tra và dữ liệu chuyển sang chức năng 2.4.
+331 | Chức năng 2.4. Lưu thông tin ảnh
+332 | Mục đích: Lưu thông tin ảnh và thiết lập làm việc, đồng thời lưu dấu vết thay đổi để có thể mở lại hoặc tra cứu.
+333 | Đầu vào: Thông tin ảnh hiện hành, thiết lập của đợt và dữ liệu ảnh đã lưu để kiểm tra thay đổi.
+334 | Xử lý: Thêm ảnh mới hoặc cập nhật ảnh theo đường dẫn trong cùng đợt; chỉ ghi sự kiện xử lý khi thông tin ảnh thay đổi. Lưu kết quả sau mỗi ảnh OCR; các chỉnh sửa được tự lưu sau khoảng 0,7 giây ngừng nhập hoặc khi người sử dụng bấm Lưu thông tin.
+335 | Đầu ra: Thông tin ảnh trong kho dữ liệu thông tin ảnh , sự kiện và bản chụp thông tin trong kho dữ liệu lịch sử xử lý, thiết lập trong kho dữ liệu Đợt khảo sát cùng kết quả lưu hoặc thông báo lỗi.
+336 | Chức năng 3.1. Tiếp nhận yêu cầu xuất
+337 | Mục đích: Xác định danh sách ảnh và thư mục đích cho một yêu cầu xuất ảnh theo tên mới.
+338 | Đầu vào: Yêu cầu xuất, thông tin ảnh hiện hành, tên dự kiến, thư mục đích và xác nhận của người sử dụng.
+339 | Xử lý: Kiểm tra đã mở đợt, đã chọn thư mục đích và lưu được thông tin hiện hành; chọn các dòng có tên dự kiến không rỗng. Hiển thị số ảnh, nơi lưu để người sử dụng xác nhận. Chương trình chưa kiểm tra toàn diện các quy tắc nghiệp vụ đối với tên nhập thủ công.
+340 | Đầu ra: Danh sách ảnh cần xuất và thư mục đích chuyển sang chức năng 3.2; thông báo nếu chưa đủ điều kiện xuất.
+341 | Chức năng 3.2. Ghi nhận lần xuất
+342 | Mục đích: Ghi nhận yêu cầu xuất trước khi sao chép để vẫn theo dõi được một lần xuất bị gián đoạn.
+343 | Đầu vào: Mã đợt, thư mục đích, danh sách mã ảnh và tên yêu cầu từ chức năng 3.1.
+344 | Xử lý: Tạo bản ghi lần xuất, kiểm tra ảnh thuộc đợt đang xuất và tạo chi tiết cho từng ảnh. Mỗi chi tiết giữ bản chụp thông tin ảnh, tên yêu cầu và trạng thái ban đầu Chưa xác nhận. Nếu không ghi được lịch sử thì dừng trước bước sao chép.
+345 | Đầu ra: Lần xuất và các chi tiết trong kho dữ liệu lịch sử xuất ảnh; danh sách ảnh kèm mã chi tiết xuất chuyển sang chức năng 3.3.
+346 | Chức năng 3.3. Sao chép và đặt tên
+347 | Mục đích: Tạo bản sao ảnh mang tên mới trong thư mục kết quả, giữ nguyên ảnh nguồn.
+348 | Đầu vào: Tệp ảnh nguồn, tên yêu cầu, thư mục đích và mã chi tiết xuất.
+349 | Xử lý: Sao chép từng ảnh vào thư mục đích. Nếu tên đích đã tồn tại, thêm hậu tố _2, _3… để tìm tên chưa có. Ghi nhận đường dẫn thực tế khi sao chép thành công hoặc nội dung lỗi khi thất bại.
+350 | Đầu ra: Bản sao ảnh trong Kho dữ liệu tệp ảnh trên máy và kết quả sao chép từng ảnh chuyển sang chức năng 3.4.
+351 | Chức năng 3.4. Cập nhật kết quả xuất
+352 | Mục đích: Hoàn tất lịch sử xuất và cung cấp kết quả cho người sử dụng.
+353 | Đầu vào: Mã chi tiết xuất, kết quả sao chép, đường dẫn thực tế hoặc thông tin lỗi của từng ảnh.
+354 | Xử lý: Cập nhật chi tiết xuất thành Thành công hoặc Thất bại, kèm đường dẫn hoặc lỗi và thời điểm cập nhật; tổng hợp số ảnh thành công, thất bại. Nếu không ghi được kết quả, dừng xuất để kiểm tra lịch sử; mục chưa cập nhật có thể còn trạng thái Chưa xác nhận.
+355 | Đầu ra: Lịch sử xuất được cập nhật trong Kho dữ liệu lịch sử xuất ảnh, thông báo tổng kết và lựa chọn mở thư mục kết quả. Xuất lại không tạo thêm bản ghi ảnh trong kho dữ liệu thông tin ảnh.
+356 | Chức năng 4.1. Tiếp nhận yêu cầu tra cứu
+357 | Mục đích: Xác định phạm vi dữ liệu lịch sử mà người sử dụng muốn xem.
+358 | Đầu vào: Yêu cầu xem lịch sử và mã đợt khảo sát đang mở.
+359 | Xử lý: Kiểm tra đã chọn đợt, chờ quét OCR hoàn tất và lưu thông tin hiện hành trước khi tra cứu. Sử dụng đợt đang mở làm phạm vi; giao diện hiện tại chưa có bộ lọc lịch sử theo khoảng ngày hoặc theo người sử dụng.
+360 | Đầu ra: Phạm vi tra cứu hợp lệ chuyển sang chức năng 4.2 hoặc thông báo điều kiện chưa đáp ứng.
+361 | Chức năng 4.2. Đọc dữ liệu lịch sử
+362 | Mục đích: Tập hợp dữ liệu về quá trình ghi nhận, chỉnh sửa và xuất ảnh của đợt được yêu cầu.
+363 | Đầu vào: Mã đợt trong phạm vi tra cứu, lịch sử xử lý ở Kho dữ liệu lịch sử xử lý và lịch sử xuất ở Kho dữ liệu lịch sử xuất ảnh.
+364 | Xử lý: Đọc các sự kiện gắn với ảnh của đợt và các chi tiết thuộc những lần xuất của đợt. Khôi phục thông tin từ bản chụp tại thời điểm sự kiện hoặc lần xuất, bảo đảm lịch sử phản ánh dữ liệu lúc thực hiện, kể cả khi thông tin ảnh hiện tại đã được sửa.
+365 | Đầu ra: Hai tập dữ liệu lịch sử xử lý và lịch sử xuất chuyển sang chức năng 4.3.
+366 | Chức năng 4.3. Hiển thị lịch sử
+367 | Mục đích: Trình bày lịch sử để người sử dụng kiểm tra các thao tác và kết quả đã thực hiện.
+368 | Đầu vào: Dữ liệu lịch sử xử lý và lịch sử xuất do chức năng 4.2 cung cấp.
+369 | Xử lý: Hiển thị hai bảng: lịch sử xử lý gồm thời gian, thao tác và thông tin ảnh; lịch sử xuất gồm lần xuất, thời gian, tên yêu cầu, đường dẫn thực tế, kết quả và lỗi. Thời gian trên cửa sổ lịch sử được hiển thị theo UTC; nếu chưa có dữ liệu thì bảng không có bản ghi.
+370 | Đầu ra: Cửa sổ tra cứu lịch sử của đợt đang mở, hỗ trợ xem các bản ghi bằng thanh cuộn.
+371 | Chức năng 5.1. Xác định phạm vi báo cáo
+372 | Mục đích: Xác định đợt cần lập báo cáo, nhu cầu đối chiếu và vị trí lưu kết quả.
+373 | Đầu vào: Đợt đang mở, đợt tham chiếu tùy chọn và đường dẫn tệp Excel do người sử dụng chọn.
+374 | Xử lý: Lưu thông tin hiện hành và đọc thông tin dự án, các đợt liên quan. Nếu có đối chiếu, chỉ chấp nhận hai đợt khác nhau thuộc cùng dự án. Cho phép chọn Không đối chiếu để lập báo cáo riêng cho đợt hiện tại.
+375 | Đầu ra: Phạm vi báo cáo và nơi lưu hợp lệ chuyển sang chức năng 5.2; thông báo khi phạm vi không hợp lệ.
+376 | Chức năng 5.2. Tổng hợp dữ liệu
+377 | Mục đích: Tổng hợp dữ liệu và tình trạng tệp làm cơ sở cho thống kê, đối chiếu và lập báo cáo.
+378 | Đầu vào: Phạm vi báo cáo, thông tin ảnh trong kho dữ liệu thông tin ảnh , lịch sử xử lý trong Kho dữ liệu lịch sử xử lý , lịch sử xuất trong Kho dữ liệu lịch sử xuất ảnh và tình trạng tệp trong kho dữ liệu tệp ảnh trong máy.
+379 | Xử lý: Đọc dữ liệu các đợt được chọn và lịch sử của đợt hiện tại. Với mỗi ảnh, kiểm tra tệp nguồn hoặc ít nhất một bản xuất thành công còn tồn tại. Phân biệt số ảnh đã ghi nhận với số ảnh còn tìm thấy tệp; nhiều lần xuất của một ảnh không được tính thành nhiều ảnh khảo sát.
+380 | Đầu ra: Tập ảnh, dữ liệu lịch sử, tình trạng tệp và các số liệu tổng hợp để chức năng 5.3 xử lý tiếp.
+381 | Chức năng 5.3. Đối chiếu hai đợt
+382 | Mục đích: Xác định chênh lệch số lượng ảnh giữa hai đợt theo từng vị trí khảo sát.
+383 | Đầu vào: Dữ liệu ảnh, tình trạng tệp của đợt hiện tại và đợt tham chiếu, nếu có.
+384 | Xử lý: Chuẩn hóa lý trình về mét và mã làn để nhóm ảnh, không dùng ngày chụp làm khóa đối chiếu. Thống kê riêng ảnh thiếu hoặc sai lý trình, thiếu mã làn. So sánh số ảnh tại từng nhóm để xác định vị trí mới, chưa có ảnh, ít hơn, nhiều hơn hoặc bằng số lượng; phân biệt ảnh cần bổ sung với ảnh đã ghi nhận nhưng mất tệp. Nếu không chọn tham chiếu thì chuyển số liệu tổng hợp sang bước lập báo cáo.
+385 | Đầu ra: Số liệu báo cáo và kết quả đối chiếu nếu có, gồm danh sách vị trí cần bổ sung hoặc tìm lại tệp. Bằng số lượng chưa khẳng định đủ góc chụp hay nội dung ảnh.
+386 | Chức năng 5.4. Xuất báo cáo Excel
+387 | Mục đích: Cung cấp báo cáo Excel để người sử dụng lưu trữ, kiểm tra và phục vụ tổng hợp công việc.
+388 | Đầu vào: Thông tin dự án, đợt khảo sát, số liệu tổng hợp, dữ liệu lịch sử, kết quả đối chiếu tùy chọn và nơi lưu.
+389 | Xử lý: Tạo tệp .xlsx gồm các trang Tổng quan, Chi tiết ảnh, Lịch sử xuất và Lịch sử xử lý; thêm Đối chiếu và Cần bổ sung khi có đợt tham chiếu. Định dạng bảng, bộ lọc, tiêu đề và các số liệu cần chú ý; thời gian lịch sử trong Excel được chuyển sang giờ Việt Nam (UTC+7).
+390 | Đầu ra: Tệp báo cáo Excel và thông báo đường dẫn đã lưu hoặc lỗi xuất báo cáo. Báo cáo được tính từ dữ liệu tại thời điểm yêu cầu.
+391 | 
+392 | 
+393 | 4.3 Biểu đồ luồng dữ liệu mức ngữ cảnh
+394 | 
+395 | Hình  STYLEREF 1 \s 0 SEQ Hình \* ARABIC \s 1 4: DFD ngữ cảnh
+396 | 
+397 | 4.4 Biểu đồ luồng dữ liệu mức đỉnh
+398 | 
+399 | Hình  STYLEREF 1 \s 0 SEQ Hình \* ARABIC \s 1 5: DFD mức đỉnh chức năng 1
+400 | 
+401 | Hình  STYLEREF 1 \s 0 SEQ Hình \* ARABIC \s 1 6:DFD Mức đỉnh chức năng 2
+402 | 
+403 | Hình  STYLEREF 1 \s 0 SEQ Hình \* ARABIC \s 1 7: DFD mức đỉnh chức năng 3
+404 | 
+405 | Hình  STYLEREF 1 \s 0 SEQ Hình \* ARABIC \s 1 8:DFD mức đỉnh chức năng 4
+406 | 
+407 | Hình  STYLEREF 1 \s 0 SEQ Hình \* ARABIC \s 1 9: DFD mức đỉnh chức năng 5
+408 | Biểu đồ mức dưới đỉnh tiến trình 1
+409 | 
+410 | Hình  STYLEREF 1 \s 0 SEQ Hình \* ARABIC \s 1 10: DFD dưới đỉnh chức năng 1
+411 | Biểu đồ mức dưới đỉnh tiến trình 2
+412 | 
+413 | Hình  STYLEREF 1 \s 0 SEQ Hình \* ARABIC \s 1 11: DFD dưới đỉnh chức năng 2
+414 | 
+415 | Hình  STYLEREF 1 \s 0 SEQ Hình \* ARABIC \s 1 12: DFD dưới đỉnh chức năng 3
+416 | 
+417 | Hình  STYLEREF 1 \s 0 SEQ Hình \* ARABIC \s 1 13: DFD dưới đỉnh chức năng 4
+418 | 
+419 | Hình  STYLEREF 1 \s 0 SEQ Hình \* ARABIC \s 1 14: DFD dưới đỉnh chức năng 5
+420 | 
+421 | Hình  STYLEREF 1 \s 0 SEQ Hình \* ARABIC \s 1 15: Biểu đồ ER
+422 | 
+423 | CHƯƠNG 5: THIẾT KẾ HỆ THỐNG
+424 | 5.1. Thiết kế lớp chi tiết
+425 | Các lớp chính: 
+426 | TaiKhoan 
+427 | id_user, name, email, pass, address, tel, role 
+428 | Hành vi: đăng ký, đăng nhập, cập nhật thông tin 
+429 | SanPham 
+430 | id_pro, tensp, mota, id_dm 
+431 | Hành vi: hiển thị chi tiết, tính lượt xem 
+432 | ChiTietSanPham 
+433 | id_chitiet, cpu, ram, ssd, giasp, soluong, cardVGA, luotxem, id_pro, id_dmc 
+434 | Hành vi: cập nhật số lượng, tính tổng giá, lọc cấu hình 
+435 | DanhMuc / ChiTietDanhMuc 
+436 | id_dm, name / id, name, id_dm 
+437 | Hành vi: phân loại sản phẩm 
+438 | AnhSanPham 
+439 | id, img, id_pro 
+440 | Hành vi: hiển thị slideshow ảnh 
+441 | GioHang 
+442 | id_giohang, tongtien, id_user 
+443 | Hành vi: thêm/xoá sản phẩm, tính tổng đơn 
+444 | ChiTietGioHang 
+445 | id_ctgiohang, id_giohang, id_chitiet, soluong, total 
+446 | Hành vi: cập nhật số lượng, tính tổng 
+447 | HoaDon 
+448 | id_hoadon, nn_name, nn_address, date, trangthai, tongtien, id_user 
+449 | Hành vi: đặt hàng, cập nhật trạng thái giao hàng 
+450 | ChiTietHoaDon 
+451 | id_cthoadon, id_hoadon, id_chitiet, soluong, total 
+452 | Hành vi: thống kê doanh thu theo hoá đơn 
+453 | BinhLuan & RepBinhLuan 
+454 | id_bl, noidung, ngaybinhluan, id_user, id_pro 
+455 | id_repbl, noi_dung, date, id_user, id_bl 
+456 | Hành vi: thêm bình luận, phản hồi
+457 | 5.2. Thiết kế cơ sở dữ liệu
+458 | ● Bảng anh_sp
+459 | Bảng 5. SEQ Bảng \* ARABIC \s 1 1. Bảng anh_sp
+460 | ● Bảng binhluan
+461 | Bảng 5. SEQ Bảng \* ARABIC \s 1 2. Bảng binhluan
+462 | ● Bảng chitiet_danhmuc
+463 | Bảng 5. SEQ Bảng \* ARABIC \s 1 3. Bảng chitiet_danhmuc
+464 | ● Bảng chitiet_giohang
+465 | Bảng 5. SEQ Bảng \* ARABIC \s 1 4. Bảng chitiet_giohang
+466 | ● Bảng chitiet_hoadon
+467 | Bảng 5. SEQ Bảng \* ARABIC \s 1 5. Bảng chitiet_hoadon
+468 | ● Bảng chitiet_sanpham
+469 | Bảng 5. SEQ Bảng \* ARABIC \s 1 6. Bảng chitiet_sanpham
+470 | ● Bảng danhmuc
+471 | Bảng 5. SEQ Bảng \* ARABIC \s 1 7. Bảng danhmuc
+472 | ● Bảng giohang
+473 | Bảng 5. SEQ Bảng \* ARABIC \s 1 8. Bảng giohang
+474 | ● Bảng hoadon
+475 | Bảng 5. SEQ Bảng \* ARABIC \s 1 9. Bảng hoadon
+476 | ● Bảng rep_bl
+477 | Bảng 5.10. Bảng rep_bl
+478 | ● Bảng sanpham
+479 | Bảng 5.11. Bảng sanpham
+480 | ● Bảng taikhoan
+481 | Bảng 5.12. Bảng taikhoan
+482 | ● Bảng taikhoan_clone
+483 | Bảng 5.13. Bảng taikhoan_clone
+484 | 
+485 | 5.3. Thiết kế kiến trúc triển khai 
+486 | 5.3.1. Biểu đồ thành phần 
+487 |      Biểu đồ thành phần giúp mô tả cấu trúc hệ thống bằng cách xác định các thành phần phần mềm chính và mối quan hệ giữa chúng. Trong hệ thống LapZen, các thành phần quan trọng bao gồm: 
+488 | Các thành phần chính: 
+489 | Giao diện người dùng (UI): Cho phép khách hàng tương tác với website, tìm kiếm sản phẩm, đặt hàng. 
+490 | Thành phần xử lý yêu cầu (Backend): Xử lý logic nghiệp vụ, xác thực người dùng, quản lý đơn hàng. 
+491 | Thành phần cơ sở dữ liệu (Database): Lưu trữ thông tin sản phẩm, khách hàng, đơn hàng. 
+492 | Thành phần thanh toán (Payment Service): Tích hợp các dịch vụ thanh toán trực tuyến như PayPal, thẻ tín dụng. 
+493 | 
+494 | Hình 5.1. Biểu đồ thành phần
+495 | Mô tả hoạt động: 
+496 | Người dùng thao tác trên UI, gửi yêu cầu đến backend. 
+497 | Backend xử lý yêu cầu, truy xuất dữ liệu từ database hoặc tương tác với Payment Service nếu cần thanh toán. 
+498 | Kết quả phản hồi về UI để hiển thị cho người dùng. 
+499 | 5.3.2. Biểu đồ triển khai
+500 |      Biểu đồ triển khai mô tả kiến trúc phần cứng và cách các thành phần phần mềm được triển khai trên hệ thống thực tế. 
+501 | Các phần tử triển khai: 
+502 | Máy chủ web (Web Server): Chạy ứng dụng frontend phục vụ khách hàng. 
+503 | Máy chủ ứng dụng (Application Server): Chạy backend, xử lý logic nghiệp vụ. 
+504 | Máy chủ cơ sở dữ liệu (Database Server): Lưu trữ dữ liệu, đảm bảo truy xuất nhanh chóng. 
+505 | Máy chủ thanh toán (Payment Gateway Server): Liên kết với hệ thống thanh toán trực tuyến. 
+506 | 
+507 | Hình 5.2. Biểu đồ triển khai
+508 | Mô tả hoạt động: 
+509 | Người dùng truy cập website từ thiết bị cá nhân (laptop, điện thoại). 
+510 | Máy chủ web nhận yêu cầu, chuyển tiếp đến máy chủ ứng dụng. 
+511 | Máy chủ ứng dụng xử lý và truy vấn dữ liệu từ máy chủ cơ sở dữ liệu. 
+512 | Nếu có thanh toán, máy chủ ứng dụng gửi yêu cầu đến máy chủ thanh toán và nhận phản hồi.
+513 | Kết quả trả về máy chủ web, hiển thị cho người dùng.
+514 | 
+515 | CHƯƠNG 6: KẾT QUẢ THỰC NGHIỆM
+516 | 6.1. Môi trường triển khai
+517 |      Dự án website giới thiệu và bán máy tính xách tay cho cửa hàng LapZen đã được triển khai trong môi trường máy chủ thử nghiệm để đảm bảo tính ổn định và hiệu suất:
+518 | Hệ điều hành: Windows
+519 | Phần mềm máy chủ: XAMPP
+520 | Ngôn ngữ lập trình: PHP
+521 | Hệ quản trị cơ sở dữ liệu: MySQL
+522 | Công nghệ hỗ trợ: HTML, CSS, JavaScript, Bootstrap
+523 | Tích hợp thanh toán: MoMo
+524 | 6.2. Kết quả triển khai thử nghiệm
+525 |      Trong quá trình thử nghiệm, em đã kiểm tra hiệu suất và tính năng của hệ thống trên nhiều điều kiện khác nhau.
+526 | Chức năng hoạt động ổn định
+527 | + Giao diện hiển thị tốt.
+528 | + Tốc độ tải trang bình thường, tối ưu hóa hình ảnh và mã nguồn.
+529 | + Các modul như đăng ký, đăng nhập, giỏ hàng, thanh toán hoạt động mượt mà.
+530 | Phát hiện và khắc phục lỗi
+531 | + Xử lý lỗi khi kết nối API MoMo để đảm bảo việc thanh toán diễn ra suôn sẻ.
+532 | + Kiểm tra tương thích với các trình duyệt phổ biến như Chrome, Cốc cốc, Firefox.
+533 | Tối ưu hóa hiệu suất
+534 | + Giảm thời gian tải trang bằng cách tối ưu hóa truy vấn SQL.
+535 | 6.2.1. Giao diện Khách hàng
+536 | 6.2.1.1. Giao diện trang chủ
+537 | 
+538 | Hình 6.1. Giao diện trang chủ
+539 |        Tại trang chủ của hệ thống sẽ hiện thị cho người dùng các thông tin như sau:
+540 | Thanh tìm kiếm: Tại đây khách hàng có thể tìm kiếm theo tên sản phẩm, tên hãng.
+541 | 
+542 | Hình 6.2. Giao diện thanh tìm kiếm
+543 | Thanh điều hướng: bao gồm trang chủ, sản phẩm, tin tức, chính sách, liên hệ.
+544 | Bannar quảng cáo: Khách hàng có thể xem các chương trình của cửa hàng tại đây.
+545 | Bộ lọc sản phẩm: Khách hàng có thể lọc sản phẩm theo các tiêu chí như: thương hiệu, giá, CPU, Card GVA, RAM, ổ cứng và xếp sắp theo chúng theo các tiêu chí như: mới nhất, cũ nhất, giá tăng dần, giá giảm dần, tên từ a đến z, nhiều lượt xem nhất.
+546 | 
+547 | Hình 6.3. Giao diện bộ lọc sản phẩm
+548 | 6.2.1.2 Giao diện trang đăng ký
+549 |      Ở menu trên cùng, cạnh thanh tìm kiếm, khách hàng có thể click vào đăng ký tài khoản thành viên.
+550 |      Khách hàng lần đầu vào hệ thống, click vào đăng ký, điền các thông tin bắt buộc để tạo tài khoản mới. Sau khi điền các thông tin bắt buộc theo đúng cú pháp, tài khoản được tạo thành công!
+551 | 
+552 | Hình 6.4. Giao diện trang đăng ký
+553 |    6.2.1.3. Giao diện trang đăng nhập
+554 |      Nếu khách hàng đã có tài khoản, khách hàng tiến hàng nhập tên đăng nhập và password. Click vào đăng nhập, lúc này hệ thống báo khách hàng đăng nhập thành công.
+555 | 
+556 | Hình 6.5. Giao diện trang đăng nhập
+557 | 6.2.1.4. Giao diện trang giỏ hàng và thanh toán
+558 |      Khách hàng có thể tiến hàng thêm sản phẩm vào giỏ, tại giỏ hàng hiển thị chi tiết thông tin như: tên sản phẩm, giá, số lượng và tổng số lượng cần thanh toán.
+559 |      Sau khi thêm các sản phẩm vào giỏ hàng, khách hàng phải điền thông tin tài khoản của mình lại và tiến hàng thanh toán.
+560 | 
+561 | Hình 6.6. Giao diện trang giỏ hàng và thanh toán
+562 | 6.2.1.5. Giao diện trang chi tiết sản phẩm
+563 |      Website hiển thị chi tiết các thông tin của sản phẩm: giá, cấu hình, tình trạng, quà tặng và phần bình luận của người dùng.
+564 | 
+565 | Hình 6.7. Giao diện trang chi tiết sản phẩm
+566 | 6.2.1.6. Giao diện trang tin tức
+567 |      Website hiển thị các tin tức, khuyến mãi.
+568 | 
+569 | Hình 6.8. Giao diện trang tintuc
+570 |   6.2.1.7. Giao diện quản lý tài khoản cá nhân
+571 |     Click vào xem thông tin, khách hàng có thể xem thông tin tài khoản, đơn hàng và đăng xuất phiên đăng nhập.
+572 | 
+573 | Hình 6.9. Giao diện trang cập nhật tài khoản
+574 | 
+575 | Hình 6.10. Giao diện tình trạng đơn hàng
+576 | 6.2.2. Giao diện cho quản trị viên
+577 |      Một số chức năng quan trọng của Admin trên trang web bao gồm: quản lý sản phẩm, bình luận, danh mục, đơn hàng, khách hàng và thống kê.
+578 | Admin có thể thêm, sửa xóa sản phẩm, danh mục. Xóa bình luận và sửa, xóa thông tin khách hàng.
+579 | Admin có thể xem các thống kê như: sản phẩm đã bán, top sản phẩm bán chạy theo năm, thống kê tồn kho, biểu đồ doanh thu theo tuần, tháng, năm và biểu đồ số lượng sản phẩm đã bán theo các hãng.
+580 | 
+581 | Hình 6.11. Giao diện cho quản trị viên        
+582 | 
+583 | Hình 6.12. Giao diện thêm sản phẩm
+584 | 
+585 | Hình 6.13. Giao diện quản lý bình luận
+586 | 
+587 | Hình 6.14. Giao diện thêm danh mục
+588 | 
+589 | Hình 6.15. Giao diện quản lý đơn hàng 
+590 | 
+591 | Hình 6.16. Giao diện quản lý khách hàng
+592 | 
+593 | Hình 6.17. Giao diện thống kê các sản phẩm đã bán
+594 | 
+595 | Hình 6.18. Giao diện thống kê top sản phẩm bán chạy theo năm
+596 | 
+597 | Hình 6.19. Giao diện thống kê tồn kho
+598 | 
+599 | Hình 6.20. Giao diện thống kê top những sản phẩm được quan tâm nhất
+600 | 
+601 | Hình 6.21. Giao diện biểu đồ doanh thu theo tuần
+602 | 
+603 | Hình 6.22. Giao diện biểu đồ doanh thu theo tháng
+604 | 
+605 | Hình 6.23. Giao diện biểu đồ doanh thu theo năm
+606 | 
+607 | Hình 6.24. Giao diện biểu đồ số lượng sản phẩm đã bán theo danh mục
+608 | KẾT LUẬN
+609 |      Trong bối cảnh công nghệ phát triển không ngừng, việc xây dựng và duy trì một website bán máy tính xách tay không chỉ là một chiến lược kinh doanh mà còn là một bước tiến quan trọng nhằm tạo điều kiện thuận lợi cho khách hàng tiếp cận sản phẩm một cách nhanh chóng và tiện lợi. Qua quá trình nghiên cứu và phát triển trang web này, em đã nhận thức được sức mạnh của công nghệ và thiết kế hiện đại trong việc xây dựng một nền tảng trực tuyến thân thiện với người dùng, giúp tối ưu hóa trải nghiệm mua sắm.
+610 |      Dự án LapZen được thực hiện dưới sự hướng dẫn của giảng viên Nông Thị Oanh - Bộ môn Khoa học máy tính, từ đó em có cơ hội tiếp cận kiến thức chuyên sâu về thiết kế và vận hành một website thương mại điện tử. Sự kết hợp giữa lý thuyết và thực tiễn giúp em không chỉ hiểu rõ quy trình phát triển website mà còn có khả năng triển khai các tính năng hiện đại, mang lại trải nghiệm tối ưu cho người dùng.
+611 |      Việc đặt lên hàng đầu khả năng tương tác và trải nghiệm người dùng giúp website LapZen không chỉ trực quan mà còn thân thiện và tiện ích. Đây không chỉ là một bước quan trọng trong việc xây dựng thương hiệu mà còn giúp khách hàng dễ dàng tìm kiếm, xem sản phẩm và thực hiện các giao dịch mua hàng một cách thuận tiện.
+612 |      LapZen không chỉ đơn thuần là một website thương mại điện tử, mà còn là một nền tảng hỗ trợ khách hàng tiếp cận các sản phẩm công nghệ một cách chuyên nghiệp và thuận tiện. Ngoài việc cung cấp các sản phẩm chất lượng cao, em cam kết tiếp tục nâng cấp hệ thống, cập nhật công nghệ mới và lắng nghe ý kiến phản hồi từ khách hàng để mang lại trải nghiệm tốt nhất.
+613 |      Hơn thế nữa, em hướng đến việc tạo ra một cộng đồng trực tuyến chia sẻ thông tin, kiến thức về công nghệ, giúp khách hàng có thêm sự lựa chọn thông minh khi mua sắm laptop. Bằng sự đồng lòng và hợp tác, em tin rằng LapZen sẽ trở thành một địa chỉ tin cậy, nơi mọi người có thể tìm thấy những sản phẩm phù hợp và tối ưu hóa trải nghiệm mua sắm trực tuyến.
+614 | 
+615 | TÀI LIỆU THAM KHẢO
+616 | [1]. Trang web: https://tailieu.vn/
+617 | [2]. Trang web: https://123docz.net/trang-chu.htm 
+618 | [3]. Trang web: https://www.w3schools.com/
+619 | [4]. Welling, L., & Thomson, L. (2016). PHP & MySQL Web Development. Addison-Wesley.
+620 | 

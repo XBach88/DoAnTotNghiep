@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1430" role="img">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="570" y="175.0" width="280" height="180" rx="16" fill="#EFF6FF" stroke="#334155" stroke-width="2"/>
+<text x="691.25" y="257.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">1.1</text>
+<text x="647.75" y="291.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">Tạo dự án</text>
+<rect x="15" y="210.0" width="190" height="110" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="100.5" y="240.82" font-family="Arial, sans-serif" font-size="26" font-weight="normal">U</text>
+<text x="54.25" y="273.82" font-family="Arial, sans-serif" font-size="26" font-weight="normal">Người sử</text>
+<text x="81.0" y="306.82" font-family="Arial, sans-serif" font-size="26" font-weight="normal">dụng</text>
+<polyline points="205,237.0 235,195.0 540,195.0 570,237.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polygon points="570,237.0 559.4721568651357,231.2411356216966 567.9668611993987,225.17348966865163" fill="#334155"/>
+<polyline points="570,293.0 540,370.0 235,370.0 205,293.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polygon points="205,293.0 213.78616600074923,301.17332778048683 204.0591807772853,304.9630622831351" fill="#334155"/>
+<polyline points="1330,225.0 1580,225.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polyline points="1330,305.0 1580,305.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polyline points="1330,225.0 1330,305.0" fill="none" stroke="#334155" stroke-width="2"/>
+<text x="1438.25" y="257.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">D1</text>
+<text x="1418.75" y="290.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">Dự án</text>
+<polyline points="850,265.0 915,289.0 1285,289.0 1330,265.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polygon points="1330,265.0 1322.9221301677173,274.69039517446345 1318.0095782530493,265.4793603344609" fill="#334155"/>
+<rect x="570" y="625.0" width="280" height="180" rx="16" fill="#EFF6FF" stroke="#334155" stroke-width="2"/>
+<text x="691.25" y="707.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">1.2</text>
+<text x="608.25" y="741.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">Tạo đợt khảo sát</text>
+<rect x="15" y="660.0" width="190" height="110" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="100.5" y="690.82" font-family="Arial, sans-serif" font-size="26" font-weight="normal">U</text>
+<text x="54.25" y="723.82" font-family="Arial, sans-serif" font-size="26" font-weight="normal">Người sử</text>
+<text x="81.0" y="756.82" font-family="Arial, sans-serif" font-size="26" font-weight="normal">dụng</text>
+<polyline points="205,687.0 235,645.0 540,645.0 570,687.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polygon points="570,687.0 559.4721568651357,681.2411356216966 567.9668611993987,675.1734896686517" fill="#334155"/>
+<polyline points="570,743.0 540,820.0 235,820.0 205,743.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polygon points="205,743.0 213.78616600074923,751.1733277804868 204.0591807772853,754.9630622831352" fill="#334155"/>
+<polyline points="1330,573.0 1580,573.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polyline points="1330,653.0 1580,653.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polyline points="1330,573.0 1330,653.0" fill="none" stroke="#334155" stroke-width="2"/>
+<text x="1438.25" y="605.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">D1</text>
+<text x="1418.75" y="638.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">Dự án</text>
+<polyline points="1330,613.0 1285,637.0 915,637.0 850,697.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polygon points="850,697.0 854.3994779842153,685.8355656898165 861.4801611961108,693.5063058360364" fill="#334155"/>
+<polyline points="1330,731.0 1580,731.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polyline points="1330,811.0 1580,811.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polyline points="1330,731.0 1330,811.0" fill="none" stroke="#334155" stroke-width="2"/>
+<text x="1438.25" y="763.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">D2</text>
+<text x="1381.0" y="796.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">Đợt khảo sát</text>
+<polyline points="1330,753.0 1285,749.0 915,749.0 850,715.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polygon points="850,715.0 861.9938802086066,715.383193869463 857.1553494263594,724.6333262472884" fill="#334155"/>
+<polyline points="850,733.0 915,841.0 1285,841.0 1330,789.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polygon points="1330,789.0 1326.876108057623,800.5862547500196 1318.9823325013285,793.7551028263032" fill="#334155"/>
+<rect x="570" y="1075.0" width="280" height="180" rx="16" fill="#EFF6FF" stroke="#334155" stroke-width="2"/>
+<text x="691.25" y="1140.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">1.3</text>
+<text x="609.25" y="1174.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">Mở dự án và đợt</text>
+<text x="659.0" y="1208.14" font-family="Arial, sans-serif" font-size="27" font-weight="normal">khảo sát</text>
+<rect x="15" y="1110.0" width="190" height="110" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+<text x="100.5" y="1140.82" font-family="Arial, sans-serif" font-size="26" font-weight="normal">U</text>
+<text x="54.25" y="1173.82" font-family="Arial, sans-serif" font-size="26" font-weight="normal">Người sử</text>
+<text x="81.0" y="1206.82" font-family="Arial, sans-serif" font-size="26" font-weight="normal">dụng</text>
+<polyline points="205,1137.0 235,1095.0 540,1095.0 570,1137.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polygon points="570,1137.0 559.4721568651357,1131.2411356216967 567.9668611993987,1125.1734896686517" fill="#334155"/>
+<polyline points="570,1193.0 540,1270.0 235,1270.0 205,1193.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polygon points="205,1193.0 213.78616600074923,1201.173327780487 204.0591807772853,1204.963062283135" fill="#334155"/>
+<polyline points="1330,1007.0 1580,1007.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polyline points="1330,1087.0 1580,1087.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polyline points="1330,1007.0 1330,1087.0" fill="none" stroke="#334155" stroke-width="2"/>
+<text x="1438.25" y="1039.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">D1</text>
+<text x="1418.75" y="1072.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">Dự án</text>
+<polyline points="1330,1047.0 1285,1071.0 915,1071.0 850,1147.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polygon points="850,1147.0 853.0564489086314,1135.3957714573985 860.9898235920023,1142.1808945418604" fill="#334155"/>
+<polyline points="1330,1122.0 1580,1122.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polyline points="1330,1202.0 1580,1202.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polyline points="1330,1122.0 1330,1202.0" fill="none" stroke="#334155" stroke-width="2"/>
+<text x="1438.25" y="1154.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">D2</text>
+<text x="1381.0" y="1187.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">Đợt khảo sát</text>
+<polyline points="1330,1162.0 1285,1189.0 915,1189.0 850,1165.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polygon points="850,1165.0 861.9444044773084,1163.8462228627438 858.3285455674774,1173.6391740768695" fill="#334155"/>
+<polyline points="1330,1240.0 1580,1240.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polyline points="1330,1320.0 1580,1320.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polyline points="1330,1240.0 1330,1320.0" fill="none" stroke="#334155" stroke-width="2"/>
+<text x="1438.25" y="1272.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">D3</text>
+<text x="1375.5" y="1305.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">Thông tin ảnh</text>
+<polyline points="1330,1280.0 1285,1307.0 915,1307.0 850,1183.0" fill="none" stroke="#334155" stroke-width="2"/>
+<polygon points="850,1183.0 859.6395930565261,1190.1469046240015 850.3937044214878,1194.9935397955942" fill="#334155"/>
+<rect x="300.25" y="154.0" width="175.5" height="32" fill="white"/>
+<text x="302.25" y="175.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">Tên dự án mới</text>
+<rect x="282.25" y="329.0" width="211.5" height="32" fill="white"/>
+<text x="284.25" y="350.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">Kết quả tạo dự án</text>
+<rect x="982.25" y="249.0" width="235.5" height="34" fill="white"/>
+<text x="984.25" y="271.96" font-family="Arial, sans-serif" font-size="28" font-weight="normal">Bản ghi dự án mới</text>
+<rect x="243.25" y="604.0" width="289.5" height="32" fill="white"/>
+<text x="245.25" y="625.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">Mã dự án và tên đợt mới</text>
+<rect x="297.0" y="779.0" width="182.0" height="32" fill="white"/>
+<text x="299.0" y="800.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">Kết quả tạo đợt</text>
+<rect x="993.75" y="597.0" width="212.5" height="34" fill="white"/>
+<text x="995.75" y="619.96" font-family="Arial, sans-serif" font-size="28" font-weight="normal">Danh mục dự án</text>
+<rect x="942.25" y="709.0" width="315.5" height="34" fill="white"/>
+<text x="944.25" y="731.96" font-family="Arial, sans-serif" font-size="28" font-weight="normal">Danh mục đợt của dự án</text>
+<rect x="997.75" y="801.0" width="204.5" height="34" fill="white"/>
+<text x="999.75" y="823.96" font-family="Arial, sans-serif" font-size="28" font-weight="normal">Bản ghi đợt mới</text>
+<rect x="244.5" y="1021.0" width="287.0" height="32" fill="white"/>
+<text x="246.5" y="1042.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">Mã dự án và mã đợt cần</text>
+<rect x="366.75" y="1054.0" width="42.5" height="32" fill="white"/>
+<text x="368.75" y="1075.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">mở</text>
+<rect x="253.75" y="1196.0" width="268.5" height="32" fill="white"/>
+<text x="255.75" y="1217.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">Thông tin đợt đang mở</text>
+<rect x="274.0" y="1229.0" width="228.0" height="32" fill="white"/>
+<text x="276.0" y="1250.32" font-family="Arial, sans-serif" font-size="26" font-weight="normal">và bảng ảnh đã lưu</text>
+<rect x="945.5" y="1031.0" width="309.0" height="34" fill="white"/>
+<text x="947.5" y="1053.96" font-family="Arial, sans-serif" font-size="28" font-weight="normal">Thông tin dự án đã chọn</text>
+<rect x="923.5" y="1114.0" width="353.0" height="34" fill="white"/>
+<text x="925.5" y="1136.96" font-family="Arial, sans-serif" font-size="28" font-weight="normal">Thông tin đợt và thiết lập đã</text>
+<rect x="1078.0" y="1149.0" width="44.0" height="34" fill="white"/>
+<text x="1080.0" y="1171.96" font-family="Arial, sans-serif" font-size="28" font-weight="normal">lưu</text>
+<rect x="934.0" y="1232.0" width="332.0" height="34" fill="white"/>
+<text x="936.0" y="1254.96" font-family="Arial, sans-serif" font-size="28" font-weight="normal">Danh sách ảnh đã lưu của</text>
+<rect x="1077.0" y="1267.0" width="46.0" height="34" fill="white"/>
+<text x="1079.0" y="1289.96" font-family="Arial, sans-serif" font-size="28" font-weight="normal">đợt</text>
+</svg>

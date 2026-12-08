@@ -1,0 +1,146 @@
+{
+  "pdf_pages": 178,
+  "pdf_bytes": 4855281,
+  "questions": 73,
+  "functions": 120,
+  "annotated_lines": 2539,
+  "source_files_unchanged": true,
+  "database_unchanged": true,
+  "text_characters": 459261,
+  "thin_pages": [],
+  "chapter_pages": [
+    [
+      "1. Đọc tài liệu này thế nào khi mới bắt đầu?",
+      3
+    ],
+    [
+      "2. Chương trình giải quyết việc gì?",
+      4
+    ],
+    [
+      "3. Kiến thức lập trình tối thiểu, giải thích bằng ví dụ",
+      6
+    ],
+    [
+      "4. Bản đồ file: ai phụ trách việc gì?",
+      9
+    ],
+    [
+      "5. Từ nhấp đúp đến khi cửa sổ xuất hiện",
+      12
+    ],
+    [
+      "6. Mỗi thao tác trên màn hình gọi những hàm nào?",
+      13
+    ],
+    [
+      "7. OCR: từ điểm ảnh đến thông tin có nghĩa",
+      16
+    ],
+    [
+      "8. Cơ sở dữ liệu từ con số 0",
+      19
+    ],
+    [
+      "9. Xuất ảnh, chống trùng tên và báo cáo Excel",
+      24
+    ],
+    [
+      "10. Giao diện được bố trí và cập nhật thế nào?",
+      26
+    ],
+    [
+      "11. Kiểm thử, gỡ lỗi và cách nói về kết quả",
+      27
+    ],
+    [
+      "12. Những giới hạn cần biết trước khi hội đồng hỏi sâu",
+      28
+    ],
+    [
+      "13. Kịch bản thuyết trình và demo",
+      30
+    ],
+    [
+      "14. Hội đồng giả định: câu hỏi và câu trả lời",
+      32
+    ],
+    [
+      "15. Bài tập tự kiểm tra có đáp án",
+      42
+    ],
+    [
+      "16. Từ điển nhanh và tài liệu kiểm chứng",
+      44
+    ],
+    [
+      "Phụ lục 1. chuong_trinh/main.py",
+      45
+    ],
+    [
+      "Phụ lục 2. chuong_trinh/project_ui.py",
+      76
+    ],
+    [
+      "Phụ lục 3. chuong_trinh/project_store.py",
+      97
+    ],
+    [
+      "Phụ lục 4. chuong_trinh/ocr_engine.py",
+      109
+    ],
+    [
+      "Phụ lục 5. chuong_trinh/file_renamer.py",
+      139
+    ],
+    [
+      "Phụ lục 6. chuong_trinh/excel_report.py",
+      142
+    ],
+    [
+      "Phụ lục 7. chuong_trinh/adaptive_table.py",
+      150
+    ],
+    [
+      "Phụ lục 8. chuong_trinh/launch_app.py",
+      162
+    ],
+    [
+      "Phụ lục 9. chuong_trinh/launch.ps1",
+      164
+    ],
+    [
+      "Phụ lục 10. chuong_trinh/run.bat",
+      169
+    ],
+    [
+      "Phụ lục 11. chuong_trinh/create_shortcut.bat",
+      170
+    ],
+    [
+      "Phụ lục 12. chuong_trinh/install.bat",
+      171
+    ],
+    [
+      "Phụ lục 13. chuong_trinh/requirements.txt",
+      172
+    ],
+    [
+      "Phụ lục 14. chuong_trinh/abbreviations.json",
+      173
+    ],
+    [
+      "Phụ lục 15. chuong_trinh/xem_co_so_du_lieu.bat",
+      175
+    ],
+    [
+      "Phụ lục 16. chuong_trinh/xem_co_so_du_lieu.ps1",
+      176
+    ],
+    [
+      "Phụ lục 17. launch.ps1",
+      178
+    ]
+  ],
+  "preview_sheets": 4
+}

@@ -1,0 +1,200 @@
+{
+  "created_local": "08/12/2026 07:19",
+  "source_files": [
+    {
+      "path": "chuong_trinh/main.py",
+      "sha256": "f06aa936a070a6e7a5cfde29bce2b5a6e30b6f62a01b36effa698c27828a852d",
+      "lines": 648
+    },
+    {
+      "path": "chuong_trinh/project_ui.py",
+      "sha256": "65ca532927243763408db211a27eed9b5082185752daf8cc679e89fe137eb266",
+      "lines": 399
+    },
+    {
+      "path": "chuong_trinh/project_store.py",
+      "sha256": "5e216907f730635f5cc19d437f331a5a427b611475ccaa0bca65ad38abbae013",
+      "lines": 205
+    },
+    {
+      "path": "chuong_trinh/ocr_engine.py",
+      "sha256": "6a9f5af76b267091f5af1ae3e2dbe35e3dd807addafdadd41d16d14dbeaa8d6c",
+      "lines": 609
+    },
+    {
+      "path": "chuong_trinh/file_renamer.py",
+      "sha256": "2c1db32ec9c95e9b8f568767d121b66d451fce92cd23ebf6562a41fcc20a4bdc",
+      "lines": 62
+    },
+    {
+      "path": "chuong_trinh/excel_report.py",
+      "sha256": "b578ea9c6024290a74550b1af9b663c538480b7ef1f13c7e42051b8d1e9ce888",
+      "lines": 156
+    },
+    {
+      "path": "chuong_trinh/adaptive_table.py",
+      "sha256": "ad91cc936cc658db16b605eacf983f8579874c95ade3f36f2c16bc6c13181056",
+      "lines": 221
+    },
+    {
+      "path": "chuong_trinh/launch_app.py",
+      "sha256": "a0cfdc0ea15ba117b6827b602a1bfe54e5d9cc7ba85eb2973e351461d08e284c",
+      "lines": 31
+    },
+    {
+      "path": "chuong_trinh/launch.ps1",
+      "sha256": "53fef71f59b0142f92f8a800037651fdd19e907c8077df9dded5244b13a40a6e",
+      "lines": 99
+    },
+    {
+      "path": "chuong_trinh/run.bat",
+      "sha256": "0367b112e8e89b7b5d6ac86c4c7c2e3d570ff76e4b2213b79a8e3e68565b9340",
+      "lines": 3
+    },
+    {
+      "path": "chuong_trinh/create_shortcut.bat",
+      "sha256": "76f534904eb5a2c4c58c4e182f0a1c623c5c74f48ce79377080e043384dd1dfc",
+      "lines": 3
+    },
+    {
+      "path": "chuong_trinh/install.bat",
+      "sha256": "b2d5929bd1e7f180c52e732ccfb8fd69810d0f11e4710bc8615a7fa0b9ab8cc9",
+      "lines": 18
+    },
+    {
+      "path": "chuong_trinh/requirements.txt",
+      "sha256": "6c8e3833a0ccab206366110aef53a73f965d75275b1491fe2e5f248c96521487",
+      "lines": 4
+    },
+    {
+      "path": "chuong_trinh/abbreviations.json",
+      "sha256": "04b4302509903339ffbde4cf63692f0d04ace1c59fda131f5638d21b8b12b558",
+      "lines": 39
+    },
+    {
+      "path": "chuong_trinh/xem_co_so_du_lieu.bat",
+      "sha256": "53ee70e4018aac527c2e4b01133b105304146d06945691bb4c37aaa76efc9dc8",
+      "lines": 3
+    },
+    {
+      "path": "chuong_trinh/xem_co_so_du_lieu.ps1",
+      "sha256": "d8f02a0859166b893910927ac26f132d3c339aeed504d521b4cc81e87013e3de",
+      "lines": 31
+    },
+    {
+      "path": "launch.ps1",
+      "sha256": "ca2eddbf5055349f51a063364235ed9e6549552988de4d0625b4129e642050a6",
+      "lines": 8
+    }
+  ],
+  "coverage": {
+    "chuong_trinh/main.py": {
+      "source_lines": 648,
+      "annotated_lines": 648,
+      "functions": 21
+    },
+    "chuong_trinh/project_ui.py": {
+      "source_lines": 399,
+      "annotated_lines": 399,
+      "functions": 25
+    },
+    "chuong_trinh/project_store.py": {
+      "source_lines": 205,
+      "annotated_lines": 205,
+      "functions": 18
+    },
+    "chuong_trinh/ocr_engine.py": {
+      "source_lines": 609,
+      "annotated_lines": 609,
+      "functions": 28
+    },
+    "chuong_trinh/file_renamer.py": {
+      "source_lines": 62,
+      "annotated_lines": 62,
+      "functions": 4
+    },
+    "chuong_trinh/excel_report.py": {
+      "source_lines": 156,
+      "annotated_lines": 156,
+      "functions": 5
+    },
+    "chuong_trinh/adaptive_table.py": {
+      "source_lines": 221,
+      "annotated_lines": 221,
+      "functions": 18
+    },
+    "chuong_trinh/launch_app.py": {
+      "source_lines": 31,
+      "annotated_lines": 31,
+      "functions": 1
+    },
+    "chuong_trinh/launch.ps1": {
+      "source_lines": 99,
+      "annotated_lines": 99,
+      "functions": 0
+    },
+    "chuong_trinh/run.bat": {
+      "source_lines": 3,
+      "annotated_lines": 3,
+      "functions": 0
+    },
+    "chuong_trinh/create_shortcut.bat": {
+      "source_lines": 3,
+      "annotated_lines": 3,
+      "functions": 0
+    },
+    "chuong_trinh/install.bat": {
+      "source_lines": 18,
+      "annotated_lines": 18,
+      "functions": 0
+    },
+    "chuong_trinh/requirements.txt": {
+      "source_lines": 4,
+      "annotated_lines": 4,
+      "functions": 0
+    },
+    "chuong_trinh/abbreviations.json": {
+      "source_lines": 39,
+      "annotated_lines": 39,
+      "functions": 0
+    },
+    "chuong_trinh/xem_co_so_du_lieu.bat": {
+      "source_lines": 3,
+      "annotated_lines": 3,
+      "functions": 0
+    },
+    "chuong_trinh/xem_co_so_du_lieu.ps1": {
+      "source_lines": 31,
+      "annotated_lines": 31,
+      "functions": 0
+    },
+    "launch.ps1": {
+      "source_lines": 8,
+      "annotated_lines": 8,
+      "functions": 0
+    }
+  },
+  "database": {
+    "sha256": "b5403ce5a024e5d4ceeed079749dbe175a60b9eb20ecdaf070bbfc458b6fe8ee",
+    "sqlite_version_python": "3.51.0",
+    "counts": {
+      "projects": 2,
+      "surveys": 12,
+      "images": 786,
+      "events": 935,
+      "exports": 11,
+      "export_items": 619
+    }
+  },
+  "packages": {
+    "easyocr": "1.7.2",
+    "torch": "2.13.0+cpu",
+    "torchvision": "0.28.0+cpu",
+    "customtkinter": "6.0.0",
+    "Pillow": "12.3.0",
+    "openpyxl": "3.1.5"
+  },
+  "questions": 73,
+  "function_count": 120,
+  "total_lines": 2539
+}

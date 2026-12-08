@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-11",
+  "python": "3.13.9",
+  "os": "Windows-11-10.0.26200-SP0",
+  "sqlite": "3.51.0",
+  "packages": {
+    "easyocr": "1.7.2",
+    "torch": "2.13.0+cpu",
+    "torchvision": "0.28.0+cpu",
+    "Pillow": "12.3.0",
+    "customtkinter": "6.0.0",
+    "openpyxl": "3.1.5"
+  },
+  "tests": [
+    {
+      "suite": "test_project_store",
+      "run": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "test_ocr_regressions",
+      "run": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "test_project_ui",
+      "run": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ]
+}
